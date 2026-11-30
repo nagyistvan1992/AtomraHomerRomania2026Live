@@ -136,18 +136,18 @@ const CartDrawer = () => {
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: '100%', opacity: 0.5 }}
             transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-            className="fixed right-0 top-0 z-[70] flex h-full w-full max-w-xs flex-col bg-white shadow-2xl sm:max-w-md"
+            className="fixed right-0 top-0 z-[70] flex h-full w-full max-w-[92vw] flex-col bg-white shadow-2xl sm:max-w-md"
           >
-            <div className="flex items-center justify-between border-b border-gray-200 bg-white p-4 sm:p-6">
+            <div className="flex items-center justify-between border-b border-gray-200 bg-white px-4 py-4 sm:p-6">
               <h2 className="flex items-center text-lg font-light tracking-wide text-gray-900 sm:text-xl">
-                <ShoppingBag size={20} className="mr-2" strokeWidth={1.5} />
-                {copy.title} ({totalItems})
+                <ShoppingBag size={20} className="mr-2 flex-shrink-0" strokeWidth={1.5} />
+                <span>{copy.title} ({totalItems})</span>
               </h2>
               <button
                 onClick={closeCart}
-                className="z-10 rounded-full p-2 transition-colors duration-200 hover:bg-gray-100"
+                className="z-10 flex h-9 w-9 items-center justify-center rounded-full transition-colors duration-200 hover:bg-gray-100"
                 type="button"
-                aria-label="Close cart"
+                aria-label="Închide coșul"
               >
                 <X size={20} strokeWidth={1.5} />
               </button>
@@ -169,7 +169,7 @@ const CartDrawer = () => {
                   </motion.div>
                 </div>
               ) : (
-                <div className="space-y-4 sm:space-y-6">
+                <div className="space-y-3 sm:space-y-4">
                   <AnimatePresence initial={false}>
                     {state.items.map((item) => (
                       <motion.div
@@ -178,66 +178,80 @@ const CartDrawer = () => {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, height: 0, marginTop: 0 }}
                         transition={{ duration: 0.3 }}
-                        className="flex space-x-3 rounded-lg bg-gray-50 p-3 sm:space-x-4"
+                        className="rounded-xl border border-gray-100 bg-gray-50/80 p-3.5"
                       >
-                        <div className="relative h-14 w-14 flex-shrink-0 overflow-hidden rounded sm:h-16 sm:w-16">
-                          <img
-                            src={normalizeImageSource(item.image) || getPlaceholderImage()}
-                            alt={item.name}
-                            className="h-full w-full object-cover"
-                            onError={(event) => {
-                              const target = event.target as HTMLImageElement;
-                              target.src = getPlaceholderImage();
-                            }}
-                          />
-                          {state.lastAddedItem?.id === item.id && state.showAddAnimation && (
-                            <motion.div
-                              initial={{ opacity: 0 }}
-                              animate={{ opacity: 1 }}
-                              exit={{ opacity: 0 }}
-                              className="absolute inset-0 flex items-center justify-center bg-green-500/20"
-                            >
-                              <Check className="text-white" size={24} />
-                            </motion.div>
-                          )}
-                        </div>
+                        <div className="flex items-start gap-3">
+                          <div className="relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-lg bg-white shadow-xs">
+                            <img
+                              src={normalizeImageSource(item.image) || getPlaceholderImage()}
+                              alt={item.name}
+                              className="h-full w-full object-cover"
+                              onError={(event) => {
+                                const target = event.target as HTMLImageElement;
+                                target.src = getPlaceholderImage();
+                              }}
+                            />
+                            {state.lastAddedItem?.id === item.id && state.showAddAnimation && (
+                              <motion.div
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                exit={{ opacity: 0 }}
+                                className="absolute inset-0 flex items-center justify-center bg-green-500/20"
+                              >
+                                <Check className="text-white" size={24} />
+                              </motion.div>
+                            )}
+                          </div>
 
-                        <div className="min-w-0 flex-1">
-                          <h3 className="mb-1 line-clamp-2 text-sm font-light text-gray-900 sm:text-base">{item.name}</h3>
-                          <p className="mb-1 text-xs text-gray-500 sm:text-sm">{item.category}</p>
-                          <p className="text-sm font-light text-gray-900 sm:text-base">{item.price}</p>
-                        </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-start justify-between gap-2">
+                              <h3 className="line-clamp-2 text-sm font-normal leading-snug text-gray-900">
+                                {item.name}
+                              </h3>
+                              <button
+                                onClick={() => handleRemoveItem(item.id)}
+                                className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-gray-400 transition-colors duration-200 hover:bg-red-50 hover:text-red-600"
+                                type="button"
+                                aria-label="Elimină produsul"
+                              >
+                                <Trash2 size={15} strokeWidth={1.5} />
+                              </button>
+                            </div>
+                            <p className="mt-0.5 text-xs text-gray-500">
+                              {item.category === 'Home Collection'
+                                ? 'Colecția pentru Acasă'
+                                : item.category === 'Events Collection'
+                                  ? 'Evenimente'
+                                  : item.category === 'Accessories'
+                                    ? 'Accesorii'
+                                    : item.category}
+                            </p>
+                            <div className="mt-2.5 flex items-center justify-between gap-2">
+                              <p className="text-sm font-medium text-gray-900 sm:text-base">{item.price}</p>
+                              <div className="flex items-center rounded-full border border-gray-200 bg-white shadow-xs">
+                                <button
+                                  onClick={() => handleQuantityChange(item.id, item.quantity - 1)}
+                                  className="flex h-8 w-8 items-center justify-center rounded-full text-gray-700 transition-colors duration-200 hover:bg-gray-100"
+                                  type="button"
+                                  aria-label="Scade cantitatea"
+                                >
+                                  <Minus size={13} strokeWidth={1.75} />
+                                </button>
 
-                        <div className="flex flex-shrink-0 flex-col items-end space-y-2">
-                          <button
-                            onClick={() => handleRemoveItem(item.id)}
-                            className="p-1 text-gray-400 transition-colors duration-200 hover:text-red-600"
-                            type="button"
-                            aria-label="Remove item"
-                          >
-                            <Trash2 size={14} strokeWidth={1.5} />
-                          </button>
+                                <span className="min-w-[1.75rem] text-center text-xs font-medium text-gray-900 sm:text-sm">
+                                  {item.quantity}
+                                </span>
 
-                          <div className="flex items-center space-x-1 rounded-full border border-gray-200 bg-white sm:space-x-2">
-                            <button
-                              onClick={() => handleQuantityChange(item.id, item.quantity - 1)}
-                              className="rounded-full p-1 transition-colors duration-200 hover:bg-gray-100"
-                              type="button"
-                              aria-label="Decrease quantity"
-                            >
-                              <Minus size={12} strokeWidth={1.5} />
-                            </button>
-
-                            <span className="w-6 text-center text-xs font-light sm:w-8 sm:text-sm">{item.quantity}</span>
-
-                            <button
-                              onClick={() => handleQuantityChange(item.id, item.quantity + 1)}
-                              className="rounded-full p-1 transition-colors duration-200 hover:bg-gray-100"
-                              type="button"
-                              aria-label="Increase quantity"
-                            >
-                              <Plus size={12} strokeWidth={1.5} />
-                            </button>
+                                <button
+                                  onClick={() => handleQuantityChange(item.id, item.quantity + 1)}
+                                  className="flex h-8 w-8 items-center justify-center rounded-full text-gray-700 transition-colors duration-200 hover:bg-gray-100"
+                                  type="button"
+                                  aria-label="Crește cantitatea"
+                                >
+                                  <Plus size={13} strokeWidth={1.75} />
+                                </button>
+                              </div>
+                            </div>
                           </div>
                         </div>
                       </motion.div>
@@ -282,11 +296,11 @@ const CartDrawer = () => {
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }, 300);
                   }}
-                  className="flex w-full items-center justify-center space-x-2 rounded bg-gray-900 py-3 text-center text-sm font-light uppercase tracking-wide text-white transition-colors duration-300 hover:bg-gray-800 sm:py-4 sm:text-base"
+                  className="flex w-full items-center justify-center space-x-2 rounded-lg bg-gray-900 px-4 py-3.5 text-center text-sm font-normal uppercase tracking-wide text-white transition-colors duration-300 hover:bg-gray-800 sm:py-4 sm:text-base"
                   aria-label={copy.checkout}
                 >
                   <span>{copy.checkout}</span>
-                  <ArrowRight size={16} strokeWidth={1.5} />
+                  <ArrowRight size={16} strokeWidth={1.5} className="flex-shrink-0" />
                 </Link>
               </div>
             )}
@@ -295,7 +309,7 @@ const CartDrawer = () => {
       </AnimatePresence>
 
       <AnimatePresence>
-        {state.showAddAnimation && state.lastAddedItem && (
+        {state.showAddAnimation && state.lastAddedItem && !state.isOpen && (
           <motion.div
             initial={{ opacity: 0, y: -50, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}

@@ -26,59 +26,59 @@ const HEADER_CONTENT: Record<
         id: 'shop',
         name: 'PRODUSE',
         dropdown: [
-          { name: 'ATOMRA PENTRU ACASA', path: '/home-collection' },
+          { name: 'ATOMRA PENTRU ACASĂ', path: '/home-collection' },
           { name: 'ATOMRA PENTRU EVENIMENTE', path: '/events-collection' },
           { name: 'ACCESORII', path: '/accesorii' },
           { name: 'TOATE PRODUSELE', path: '/toate-produsele' },
         ],
       },
-      { id: 'ideas', name: 'IDEI SI INSPIRATIE', path: '/ideas' },
+      { id: 'ideas', name: 'IDEI ȘI INSPIRAȚIE', path: '/ideas' },
       {
         id: 'info',
-        name: 'ALTE INFORMATII',
+        name: 'ALTE INFORMAȚII',
         dropdown: [
           { name: 'DE CE ATOMRA?', path: '/why-atomra' },
           { name: 'BLOG', path: '/blog' },
-          { name: 'CAT DE MULTA ATOMRA AM NEVOIE?', path: '/how-much' },
+          { name: 'CÂTĂ CEARĂ AM NEVOIE?', path: '/how-much' },
           { name: 'DESPRE NOI', path: '/about' },
-          { name: 'INSTRUCTIUNI', path: '/instructions' },
+          { name: 'INSTRUCȚIUNI', path: '/instructions' },
         ],
       },
       { id: 'contact', name: 'CONTACT', path: '/contact' },
     ],
     menuLabel: 'Meniu',
-    languageLabel: 'Limba',
-    languageNames: { ro: 'Romana', hu: 'Magyar', en: 'English' },
+    languageLabel: 'Limbă',
+    languageNames: { ro: 'Română', hu: 'Magyar', en: 'English' },
   },
   hu: {
     navItems: [
       {
         id: 'shop',
-        name: 'TERMEKEK',
+        name: 'TERMÉKEK',
         dropdown: [
           { name: 'ATOMRA OTTHONRA', path: '/home-collection' },
-          { name: 'ATOMRA ESEMENYEKRE', path: '/events-collection' },
-          { name: 'KIEGESZITOK', path: '/accesorii' },
-          { name: 'OSSZES TERMEK', path: '/toate-produsele' },
+          { name: 'ATOMRA RENDEZVÉNYEKRE', path: '/events-collection' },
+          { name: 'KIEGÉSZÍTŐK', path: '/accesorii' },
+          { name: 'ÖSSZES TERMÉK', path: '/toate-produsele' },
         ],
       },
-      { id: 'ideas', name: 'OTLETEK ES INSPIRACIO', path: '/ideas' },
+      { id: 'ideas', name: 'ÖTLETEK ÉS INSPIRÁCIÓ', path: '/ideas' },
       {
         id: 'info',
-        name: 'TOVABBI INFORMACIOK',
+        name: 'TOVÁBBI INFORMÁCIÓK',
         dropdown: [
-          { name: 'MIERT ATOMRA?', path: '/why-atomra' },
+          { name: 'MIÉRT ATOMRA?', path: '/why-atomra' },
           { name: 'BLOG', path: '/blog' },
-          { name: 'MENNYI ATOMRA KELL?', path: '/how-much' },
-          { name: 'ROLUNK', path: '/about' },
-          { name: 'UTMUTATO', path: '/instructions' },
+          { name: 'MENNYI VIASZ KELL?', path: '/how-much' },
+          { name: 'RÓLUNK', path: '/about' },
+          { name: 'ÚTMUTATÓ', path: '/instructions' },
         ],
       },
       { id: 'contact', name: 'KAPCSOLAT', path: '/contact' },
     ],
-    menuLabel: 'Menu',
+    menuLabel: 'Menü',
     languageLabel: 'Nyelv',
-    languageNames: { ro: 'Romana', hu: 'Magyar', en: 'English' },
+    languageNames: { ro: 'Română', hu: 'Magyar', en: 'English' },
   },
   en: {
     navItems: [
@@ -108,7 +108,7 @@ const HEADER_CONTENT: Record<
     ],
     menuLabel: 'Menu',
     languageLabel: 'Language',
-    languageNames: { ro: 'Romana', hu: 'Magyar', en: 'English' },
+    languageNames: { ro: 'Română', hu: 'Magyar', en: 'English' },
   },
 };
 
@@ -271,8 +271,8 @@ const Header = () => {
             </Link>
           </div>
 
-          <div className="flex items-center justify-center border-t border-[#e8dfc8]/20 py-2">
-            <nav className="flex items-center space-x-12" aria-label="Navigare principală">
+          <div className="flex items-center justify-center border-t border-[#e8dfc8]/20 py-1">
+            <nav className="flex items-center space-x-6 lg:space-x-12" aria-label="Navigare principală">
               {navItems.map((item) => (
                 <div
                   key={item.id}
@@ -286,7 +286,7 @@ const Header = () => {
                         type="button"
                         onClick={() => handleDropdownToggle(item.id)}
                         aria-expanded={activeDropdown === item.id || hoveredDropdown === item.id}
-                        className={`flex items-center space-x-1 whitespace-nowrap text-sm font-light uppercase tracking-wider ${
+                        className={`flex items-center space-x-1 whitespace-nowrap py-2 text-sm font-light uppercase tracking-wider ${
                           activeDropdown === item.id || hoveredDropdown === item.id
                             ? 'text-[#1e1e1e]'
                             : 'text-[#666666] hover:text-[#333333]'
@@ -320,7 +320,7 @@ const Header = () => {
                   ) : (
                     <Link
                       to={item.path || '/'}
-                      className={`whitespace-nowrap text-sm font-light uppercase tracking-wider ${
+                      className={`inline-block whitespace-nowrap py-2 text-sm font-light uppercase tracking-wider ${
                         location.pathname === item.path ? 'text-[#1e1e1e]' : 'text-[#666666] hover:text-[#333333]'
                       }`}
                       onClick={handleLinkClick}

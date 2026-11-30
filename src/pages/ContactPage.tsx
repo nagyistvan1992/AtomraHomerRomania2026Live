@@ -210,57 +210,57 @@ const ContactPage = () => {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.5, delay: 0.4 }}
                 >
-                  <div className="luxury-card p-8 rounded-lg h-full">
-                    <h2 className="text-2xl font-light text-slate-900 mb-8">
+                  <div className="luxury-card p-5 sm:p-8 rounded-lg h-full">
+                    <h2 className="text-2xl font-light text-slate-900 mb-6 sm:mb-8">
                       {language === 'ro' ? 'Informații de contact' : 
                        language === 'hu' ? 'Kapcsolati információk' : 
                        'Contact Information'}
                     </h2>
                     
-                    <div className="space-y-8">
-                      <div className="flex items-start space-x-4">
+                    <div className="space-y-6 sm:space-y-8">
+                      <div className="flex items-start space-x-3.5 sm:space-x-4">
                         <div className="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center flex-shrink-0">
                           <Mail size={20} className="text-slate-600" />
                         </div>
-                        <div>
+                        <div className="min-w-0 flex-1">
                           <h3 className="text-lg font-light text-slate-900 mb-1">{contactInfo.email}</h3>
-                          <a href={`mailto:${CONTACT_EMAIL}`} className="text-slate-600 hover:text-slate-900 transition-colors duration-200">
+                          <a href={`mailto:${CONTACT_EMAIL}`} className="text-sm sm:text-base text-slate-600 hover:text-slate-900 transition-colors duration-200 break-all">
                             {CONTACT_EMAIL}
                           </a>
                         </div>
                       </div>
                       
-                      <div className="flex items-start space-x-4">
+                      <div className="flex items-start space-x-3.5 sm:space-x-4">
                         <div className="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center flex-shrink-0">
                           <Phone size={20} className="text-slate-600" />
                         </div>
-                        <div>
+                        <div className="min-w-0 flex-1">
                           <h3 className="text-lg font-light text-slate-900 mb-1">{contactInfo.phone}</h3>
-                          <a href={`tel:${CONTACT_PHONE}`} className="text-slate-600 hover:text-slate-900 transition-colors duration-200">
+                          <a href={`tel:${CONTACT_PHONE}`} className="text-sm sm:text-base text-slate-600 hover:text-slate-900 transition-colors duration-200">
                             {CONTACT_PHONE.replace('+40', '0')}
                           </a>
                         </div>
                       </div>
                       
-                      <div className="flex items-start space-x-4">
+                      <div className="flex items-start space-x-3.5 sm:space-x-4">
                         <div className="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center flex-shrink-0">
                           <MapPin size={20} className="text-slate-600" />
                         </div>
-                        <div>
+                        <div className="min-w-0 flex-1">
                           <h3 className="text-lg font-light text-slate-900 mb-1">{contactInfo.address}</h3>
-                          <p className="text-slate-600">
+                          <p className="text-sm sm:text-base text-slate-600">
                             {BUSINESS_ADDRESS.addressLocality}, {BUSINESS_ADDRESS.streetAddress}
                           </p>
                         </div>
                       </div>
                       
-                      <div className="flex items-start space-x-4">
+                      <div className="flex items-start space-x-3.5 sm:space-x-4">
                         <div className="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center flex-shrink-0">
                           <Clock size={20} className="text-slate-600" />
                         </div>
-                        <div>
+                        <div className="min-w-0 flex-1">
                           <h3 className="text-lg font-light text-slate-900 mb-1">{contactInfo.hours}</h3>
-                          <p className="text-slate-600">
+                          <p className="text-sm sm:text-base text-slate-600">
                             0-24h
                           </p>
                         </div>

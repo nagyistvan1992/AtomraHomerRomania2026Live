@@ -155,13 +155,13 @@ const StorefrontOverview = () => {
               {content.description}
             </p>
 
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-2.5 sm:gap-3">
               {content.proofPoints.map((point) => (
                 <div
                   key={point}
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-light text-slate-700 shadow-sm ring-1 ring-slate-200/70"
+                  className="inline-flex items-center gap-2 rounded-2xl bg-white px-3.5 py-2 text-xs sm:text-sm font-light text-slate-700 shadow-sm ring-1 ring-slate-200/70 sm:rounded-full sm:px-4"
                 >
-                  <Star size={14} strokeWidth={1.6} className="text-amber-500" />
+                  <Star size={14} strokeWidth={1.6} className="flex-shrink-0 text-amber-500" />
                   <span>{point}</span>
                 </div>
               ))}
@@ -170,13 +170,13 @@ const StorefrontOverview = () => {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 to="/toate-produsele"
-                className="inline-flex items-center justify-center rounded-full bg-slate-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-slate-800"
+                className="inline-flex items-center justify-center rounded-full bg-slate-900 px-6 py-3 text-center text-sm font-medium text-white transition hover:bg-slate-800"
               >
                 {content.primaryCta}
               </Link>
               <Link
                 to="/instructions"
-                className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+                className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3 text-center text-sm font-medium text-slate-700 transition hover:bg-slate-50"
               >
                 {content.secondaryCta}
               </Link>
@@ -184,14 +184,14 @@ const StorefrontOverview = () => {
 
             <div className="mt-8 rounded-3xl border border-slate-200 bg-white/90 p-5 shadow-sm ring-1 ring-slate-100">
               <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-slate-900 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-white">
-                <ShieldCheck size={14} strokeWidth={1.6} />
+                <ShieldCheck size={14} strokeWidth={1.6} className="flex-shrink-0" />
                 <span>{content.helperBadge}</span>
               </div>
               <h3 className="text-lg font-light text-slate-900">{content.helperTitle}</h3>
               <div className="mt-4 space-y-3">
                 {content.helperPoints.map((point) => (
                   <div key={point} className="flex items-start gap-3 text-sm leading-7 text-slate-600">
-                    <span className="mt-2 h-1.5 w-1.5 rounded-full bg-amber-500" />
+                    <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-amber-500" />
                     <span>{point}</span>
                   </div>
                 ))}

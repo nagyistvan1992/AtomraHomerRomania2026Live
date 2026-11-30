@@ -474,42 +474,59 @@ const ProductPage = () => {
         </div>
       )}
       
-      <div className="pt-32 sm:pt-36 md:pt-40 lg:pt-44 min-h-screen bg-white" ref={pageRef}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div className="pt-28 sm:pt-36 md:pt-40 lg:pt-44 min-h-screen bg-white overflow-x-hidden" ref={pageRef}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12">
           {/* Breadcrumb Navigation */}
-          <nav className={`flex items-center space-x-2 mb-4 text-sm transition-all duration-700 ${
+          <nav className={`flex flex-wrap items-center gap-x-2 gap-y-1 mb-4 text-xs sm:text-sm transition-all duration-700 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
           }`} aria-label="Breadcrumb">
             <Link 
               to="/" 
-              className="text-gray-500 hover:text-gray-700 transition-colors duration-200"
+              className="whitespace-nowrap text-gray-500 hover:text-gray-700 transition-colors duration-200"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             >
               {t('nav.home')}
             </Link>
-            <span className="text-gray-300">/</span>
+            <span className="text-gray-300" aria-hidden="true">/</span>
             <Link 
               to={getCategoryRoute(product.category)} 
-              className="text-gray-500 hover:text-gray-700 transition-colors duration-200"
+              className="whitespace-nowrap text-gray-500 hover:text-gray-700 transition-colors duration-200"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             >
-              {product.category}
+              {product.category === 'Home Collection'
+                ? 'Colecția pentru Acasă'
+                : product.category === 'Events Collection'
+                  ? 'Evenimente'
+                  : product.category === 'Accessories'
+                    ? 'Accesorii'
+                    : product.category}
             </Link>
-            <span className="text-gray-300">/</span>
-            <span className="text-gray-900 font-light">{product.name}</span>
+            <span className="text-gray-300" aria-hidden="true">/</span>
+            <span className="text-gray-900 font-light line-clamp-1 min-w-0">{product.name}</span>
           </nav>
 
           {/* Back Button */}
-          <div className={`mb-6 transition-all duration-700 ${
+          <div className={`mb-5 sm:mb-6 transition-all duration-700 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
           }`} style={{ transitionDelay: '0.1s' }}>
             <Link 
               to={getCategoryRoute(product.category)}
-              className="flex items-center space-x-2 text-gray-600 hover:text-gray-900 transition-colors duration-200 group"
+              className="inline-flex items-center space-x-2 text-sm text-gray-600 hover:text-gray-900 transition-colors duration-200 group"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             >
-              <ArrowLeft size={18} strokeWidth={1.5} className="group-hover:-translate-x-1 transition-transform duration-200" />
-              <span className="font-light">{t('nav.backToCollection', { collection: product.category })}</span>
+              <ArrowLeft size={18} strokeWidth={1.5} className="flex-shrink-0 group-hover:-translate-x-1 transition-transform duration-200" />
+              <span className="font-light">
+                {t('nav.backToCollection', {
+                  collection:
+                    product.category === 'Home Collection'
+                      ? 'Colecția pentru Acasă'
+                      : product.category === 'Events Collection'
+                        ? 'Evenimente'
+                        : product.category === 'Accessories'
+                          ? 'Accesorii'
+                          : product.category,
+                })}
+              </span>
             </Link>
           </div>
 
@@ -738,7 +755,7 @@ const ProductPage = () => {
                     className="group relative w-full overflow-hidden rounded-2xl bg-[#241F1C] hover:bg-[#322B27] px-5 py-4 sm:px-6 sm:py-5 text-[#F7F5F2] transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50 border border-[#3A332E] shadow-lg"
                     type="button"
                   >
-                    <span className="absolute -inset-1 rounded-2xl bg-[#322B27]/40 blur-md transition-all duration-700 group-hover:bg-[#443B36]/60 animate-pulse" />
+                    <span className="absolute inset-0 rounded-2xl bg-[#322B27]/40 blur-md transition-all duration-700 group-hover:bg-[#443B36]/60 animate-pulse" />
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.12),transparent_60%)] opacity-80 transition-opacity duration-300 group-hover:opacity-100" />
                     <div className="relative flex items-center justify-center gap-3.5">
                       <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 backdrop-blur-md shadow-inner">

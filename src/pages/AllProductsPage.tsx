@@ -448,7 +448,13 @@ const AllProductsPage = () => {
                               {/* Category Tag Pill */}
                               {product.category && (
                                 <div className="absolute top-3 right-3 bg-white/90 text-slate-700 text-xs py-1 px-2.5 rounded-full font-light shadow-sm backdrop-blur-sm z-10">
-                                  {product.category}
+                                  {product.category === 'Home Collection'
+                                    ? 'Colecția Acasă'
+                                    : product.category === 'Events Collection'
+                                      ? 'Evenimente'
+                                      : product.category === 'Accessories'
+                                        ? 'Accesorii'
+                                        : product.category}
                                 </div>
                               )}
                             </Link>
@@ -475,7 +481,7 @@ const AllProductsPage = () => {
                                     {renderStars(product.rating)}
                                   </div>
                                   <span className="text-sm text-slate-500 font-light">
-                                    {product.reviews} {product.reviews === 1 ? 'review' : 'reviews'}
+                                    {product.reviews} {product.reviews === 1 ? 'recenzie' : 'recenzii'}
                                   </span>
                                 </div>
                                 
@@ -549,18 +555,24 @@ const AllProductsPage = () => {
                                 <div className="flex items-center space-x-4 text-sm">
                                   {renderStars(product.rating)}
                                   <span className="text-slate-500 font-light">
-                                    {product.reviews} {product.reviews === 1 ? 'review' : 'reviews'}
+                                    {product.reviews} {product.reviews === 1 ? 'recenzie' : 'recenzii'}
                                   </span>
                                 </div>
                               </div>
                               
-                              <div className="flex items-center justify-between mt-4">
-                                <div>
-                                  <span className="text-xl font-light text-slate-900 mr-3">
+                              <div className="flex flex-wrap items-center justify-between gap-2 mt-4">
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <span className="text-xl font-light text-slate-900">
                                     {product.price.toFixed(0)} Lei
                                   </span>
                                   <span className="text-xs bg-slate-100 px-2 py-1 rounded-full text-slate-600">
-                                    {product.category}
+                                    {product.category === 'Home Collection'
+                                      ? 'Colecția Acasă'
+                                      : product.category === 'Events Collection'
+                                        ? 'Evenimente'
+                                        : product.category === 'Accessories'
+                                          ? 'Accesorii'
+                                          : product.category}
                                   </span>
                                 </div>
                                 

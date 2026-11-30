@@ -750,9 +750,9 @@ const CartPage = () => {
             </div>
             
             {shippingCost > 0 && (
-              <div className="text-xs text-amber-600 font-light bg-amber-50 p-3 rounded-lg border border-amber-100">
-                <Truck size={14} className="inline mr-1" strokeWidth={1.5} />
-                Transport gratuit pentru comenzi peste 149 Lei
+              <div className="flex items-center gap-2 text-xs text-amber-700 font-light bg-amber-50 p-3 rounded-lg border border-amber-100">
+                <Truck size={15} className="flex-shrink-0 text-amber-600" strokeWidth={1.5} />
+                <span>Transport gratuit pentru comenzi peste 149 Lei</span>
               </div>
             )}
             
@@ -766,10 +766,10 @@ const CartPage = () => {
           
           <button
             onClick={() => setStep('details')}
-            className="w-full mt-6 bg-slate-900 text-white py-3 sm:py-4 rounded-md font-light tracking-wide uppercase hover:bg-slate-800 transition-colors duration-300 flex items-center justify-center space-x-2"
+            className="w-full mt-6 bg-slate-900 text-white py-3.5 sm:py-4 px-4 rounded-md font-light tracking-wide uppercase hover:bg-slate-800 transition-colors duration-300 flex items-center justify-center space-x-2"
           >
             <span>Continuă către finalizare</span>
-            <ArrowRight size={16} strokeWidth={1.5} />
+            <ArrowRight size={16} strokeWidth={1.5} className="flex-shrink-0" />
           </button>
           
           <div className="mt-4 text-center">
@@ -852,25 +852,25 @@ const CartPage = () => {
           </div>
         )}
 
-        <div className="bg-white rounded-lg shadow-sm p-6 border border-slate-100 mb-6">
+        <div className="bg-white rounded-lg shadow-sm p-4 sm:p-6 border border-slate-100 mb-6">
           <h2 className="text-lg font-medium text-slate-900 mb-4 pb-2 border-b border-slate-100">Alege metoda de plată</h2>
-          <div className="space-y-6 mt-4">
+          <div className="space-y-5 mt-4">
             <div>
-              <label className={`flex items-center p-5 border ${paymentMethod === 'cod' ? 'border-slate-400 bg-slate-50/70' : 'border-slate-200'} rounded-lg cursor-pointer hover:bg-slate-50 transition-colors duration-200 relative group shadow-sm hover:shadow-md`}>
+              <label className={`flex items-center p-3.5 sm:p-5 border ${paymentMethod === 'cod' ? 'border-slate-400 bg-slate-50/70' : 'border-slate-200'} rounded-lg cursor-pointer hover:bg-slate-50 transition-colors duration-200 relative group shadow-sm hover:shadow-md`}>
                 <input 
                   type="radio" 
                   name="paymentMethod"
                   value="cod"
                   checked={paymentMethod === 'cod'}
                   onChange={(e) => setPaymentMethod(e.target.value as 'cod' | 'card')}
-                  className="mr-4 h-6 w-6 text-blue-700 focus:ring-blue-500 border-slate-300 transform scale-110"
+                  className="mr-3 sm:mr-4 h-5 w-5 sm:h-6 sm:w-6 flex-shrink-0 text-blue-700 focus:ring-blue-500 border-slate-300"
                 />
-                <div className="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0 bg-blue-50 rounded-full mr-2 sm:mr-4 flex items-center justify-center border border-blue-100 shadow-sm group-hover:shadow-md transition-shadow duration-200">
-                  <Truck className="w-7 h-7 text-blue-600" strokeWidth={1.5} />
+                <div className="w-10 h-10 sm:w-14 sm:h-14 flex-shrink-0 bg-blue-50 rounded-full mr-3 sm:mr-4 flex items-center justify-center border border-blue-100 shadow-sm group-hover:shadow-md transition-shadow duration-200">
+                  <Truck className="w-5 h-5 sm:w-7 sm:h-7 text-blue-600" strokeWidth={1.5} />
                 </div>
-                <div className="flex-1 min-w-0">
-                  <div className="font-medium text-slate-800 text-base sm:text-xl truncate">Plata la livrare (Ramburs)</div>
-                  <div className="text-sm sm:text-base text-slate-600 font-light mt-1 line-clamp-2 sm:line-clamp-none">Plătești cash sau cu cardul când primești produsele</div>
+                <div className="flex-1 min-w-0 pr-2">
+                  <div className="font-medium text-slate-800 text-sm sm:text-xl leading-snug">Plata la livrare (Ramburs)</div>
+                  <div className="text-xs sm:text-base text-slate-600 font-light mt-1 leading-relaxed">Plătești cash sau cu cardul când primești produsele</div>
                 </div>
                 
                 {paymentMethod === 'cod' && (
@@ -882,10 +882,10 @@ const CartPage = () => {
                       stiffness: 300, 
                       damping: 20
                     }}
-                    className="absolute -right-3 -top-3 transform scale-100 group-hover:scale-110 transition-transform duration-300"
+                    className="absolute -right-2.5 -top-2.5 sm:-right-3 sm:-top-3 transform scale-100 group-hover:scale-110 transition-transform duration-300"
                   >
-                    <div className="w-8 h-8 sm:w-9 sm:h-9 bg-green-600 rounded-full flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all duration-300 border border-green-100">
-                      <Check size={18} className="text-white" />
+                    <div className="w-7 h-7 sm:w-9 sm:h-9 bg-green-600 rounded-full flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all duration-300 border border-green-100">
+                      <Check size={16} className="text-white" />
                     </div>
                   </motion.div>
                 )}
@@ -893,27 +893,27 @@ const CartPage = () => {
             </div>
 
             <div>
-              <label className={`flex items-center p-5 border ${paymentMethod === 'card' ? 'border-slate-400 bg-slate-50/70' : 'border-slate-200'} rounded-lg cursor-pointer hover:bg-slate-50 transition-all duration-300 relative group shadow-sm hover:shadow-md ${!isStripeEnabled ? 'opacity-50' : ''}`}>
+              <label className={`flex items-center p-3.5 sm:p-5 border ${paymentMethod === 'card' ? 'border-slate-400 bg-slate-50/70' : 'border-slate-200'} rounded-lg cursor-pointer hover:bg-slate-50 transition-all duration-300 relative group shadow-sm hover:shadow-md ${!isStripeEnabled ? 'opacity-50' : ''}`}>
                 <input
                   type="radio"
                   name="paymentMethod"
                   value="card"
                   checked={paymentMethod === 'card'}
                   onChange={(e) => setPaymentMethod(e.target.value as 'cod' | 'card')}
-                  className="mr-4 h-6 w-6 text-purple-700 focus:ring-purple-500 border-slate-300 transform scale-110"
+                  className="mr-3 sm:mr-4 h-5 w-5 sm:h-6 sm:w-6 flex-shrink-0 text-purple-700 focus:ring-purple-500 border-slate-300"
                   disabled={!isStripeEnabled}
                 />
-                <div className="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0 bg-purple-50 rounded-full mr-2 sm:mr-4 flex items-center justify-center border border-purple-100 shadow-sm group-hover:shadow-md transition-all duration-300">
-                  <CreditCard className="w-7 h-7 text-purple-600" strokeWidth={1.5} />
+                <div className="w-10 h-10 sm:w-14 sm:h-14 flex-shrink-0 bg-purple-50 rounded-full mr-3 sm:mr-4 flex items-center justify-center border border-purple-100 shadow-sm group-hover:shadow-md transition-all duration-300">
+                  <CreditCard className="w-5 h-5 sm:w-7 sm:h-7 text-purple-600" strokeWidth={1.5} />
                 </div>
-                <div className="flex-1 min-w-0">
-                  <div className="font-medium text-slate-800 text-base sm:text-xl truncate">Plata cu cardul online</div>
-                  <div className="text-sm sm:text-base text-slate-600 font-light mt-1 line-clamp-2 sm:line-clamp-none">Plată securizată prin Stripe</div>
+                <div className="flex-1 min-w-0 pr-2">
+                  <div className="font-medium text-slate-800 text-sm sm:text-xl leading-snug">Plata cu cardul online</div>
+                  <div className="text-xs sm:text-base text-slate-600 font-light mt-1 leading-relaxed">Plată securizată prin Stripe</div>
                   
                   {/* Payment method icons */}
-                  <div className="flex items-center mt-2 sm:mt-4 space-x-2 sm:space-x-4">
-                    <img src={getAssetPath('/visa-card.png')} alt="Visa" className="h-6 sm:h-8 shadow-md rounded transform group-hover:scale-105 transition-transform duration-300" />
-                    <img src={getAssetPath('/mastercard.png')} alt="Mastercard" className="h-6 sm:h-8 shadow-md rounded transform group-hover:scale-105 transition-transform duration-300" />
+                  <div className="flex items-center mt-2 sm:mt-3 space-x-2 sm:space-x-3">
+                    <img src={getAssetPath('/visa-card.png')} alt="Visa" className="h-5 sm:h-8 shadow-md rounded transform group-hover:scale-105 transition-transform duration-300" />
+                    <img src={getAssetPath('/mastercard.png')} alt="Mastercard" className="h-5 sm:h-8 shadow-md rounded transform group-hover:scale-105 transition-transform duration-300" />
                   </div>
                 </div>
                 

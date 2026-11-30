@@ -383,10 +383,17 @@
     touch-action: manipulation;
   }
   
-  /* Improve tap targets */
-  nav a, button, .button, input[type="checkbox"], input[type="radio"] {
+  /* Improve tap targets without distorting inline breadcrumbs or native radio/checkbox inputs */
+  header nav a, .button {
     min-height: 44px;
     min-width: 44px;
+  }
+
+  nav[aria-label="Breadcrumb"] a {
+    display: inline-flex;
+    align-items: center;
+    padding-top: 4px;
+    padding-bottom: 4px;
   }
   
   /* Fix for mobile forms */

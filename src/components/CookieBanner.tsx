@@ -137,15 +137,15 @@ const CookieBanner: React.FC = () => {
   }[language];
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-[100] p-4 sm:p-5 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-2xl transition-all duration-300">
+    <div className="fixed bottom-0 left-0 right-0 z-[55] p-3.5 sm:p-5 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-2xl transition-all duration-300">
       <div className="max-w-6xl mx-auto">
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 sm:gap-4">
           <div className="flex items-start space-x-3 max-w-3xl">
             <div className="p-2 bg-amber-50 rounded-lg text-amber-700 flex-shrink-0 mt-0.5">
-              <Cookie size={20} strokeWidth={1.5} />
+              <Cookie size={18} strokeWidth={1.5} />
             </div>
-            <div>
-              <h2 className="text-sm font-medium text-slate-900">{content.title}</h2>
+            <div className="min-w-0">
+              <h2 className="text-xs sm:text-sm font-medium text-slate-900 leading-snug">{content.title}</h2>
               <p className="text-xs font-light text-slate-600 mt-1 leading-relaxed">
                 {content.description}{' '}
                 <Link to="/privacy-policy" className="text-slate-900 underline hover:text-slate-700 font-normal">
@@ -155,26 +155,26 @@ const CookieBanner: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto justify-end">
+          <div className="grid grid-cols-2 gap-2 w-full sm:flex sm:flex-wrap sm:items-center sm:justify-end lg:w-auto lg:flex-shrink-0">
             <button
               type="button"
               onClick={handleRejectAll}
-              className="px-3.5 py-2 rounded border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-light tracking-wide uppercase transition-colors"
+              className="flex items-center justify-center px-3 py-2.5 sm:px-3.5 sm:py-2 rounded-md border border-slate-300 text-slate-700 hover:bg-slate-50 text-[11px] sm:text-xs font-normal tracking-wide uppercase transition-colors text-center"
             >
               {content.rejectAll}
             </button>
             <button
               type="button"
               onClick={() => setShowPreferences(!showPreferences)}
-              className="px-3.5 py-2 rounded border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-light tracking-wide uppercase transition-colors inline-flex items-center space-x-1"
+              className="flex items-center justify-center gap-1 px-3 py-2.5 sm:px-3.5 sm:py-2 rounded-md border border-slate-300 text-slate-700 hover:bg-slate-50 text-[11px] sm:text-xs font-normal tracking-wide uppercase transition-colors text-center"
             >
               <span>{content.preferences}</span>
-              {showPreferences ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+              {showPreferences ? <ChevronUp size={12} className="flex-shrink-0" /> : <ChevronDown size={12} className="flex-shrink-0" />}
             </button>
             <button
               type="button"
               onClick={handleAcceptAll}
-              className="px-4 py-2 rounded bg-slate-900 text-white hover:bg-slate-800 text-xs font-light tracking-wide uppercase transition-colors"
+              className="col-span-2 sm:col-span-1 flex items-center justify-center px-4 py-2.5 sm:py-2 rounded-md bg-slate-900 text-white hover:bg-slate-800 text-xs font-normal tracking-wide uppercase transition-colors text-center"
             >
               {content.acceptAll}
             </button>

@@ -132,7 +132,7 @@ const Hero = () => {
       </div>
 
       <div className="relative z-10 w-full max-w-6xl px-4 text-center lg:px-8 xl:px-12">
-        <div className="mx-auto mb-6 inline-flex max-w-3xl items-center justify-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-white/95 backdrop-blur-xl sm:mb-8 sm:px-5">
+        <div className="mx-auto mb-6 inline-flex max-w-full items-center justify-center rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.12em] text-white/95 backdrop-blur-xl sm:mb-8 sm:px-5 sm:py-2 sm:text-[11px] sm:tracking-[0.22em]">
           {heroMeta.eyebrow}
         </div>
 
@@ -173,16 +173,16 @@ const Hero = () => {
           {t('hero.subtitle')}
         </p>
 
-        <div className="mx-auto mb-8 flex max-w-5xl flex-wrap items-center justify-center gap-3 sm:mb-10">
+        <div className="mx-auto mb-8 flex max-w-5xl flex-wrap items-center justify-center gap-2.5 sm:mb-10 sm:gap-3">
           {heroMeta.trustItems.map((item) => {
             const Icon = item.icon;
 
             return (
               <div
                 key={item.label}
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/20 px-4 py-2 text-xs text-white/90 backdrop-blur-md sm:text-sm"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/20 px-3.5 py-2 text-xs text-white/90 backdrop-blur-md sm:px-4 sm:text-sm"
               >
-                <Icon size={15} strokeWidth={1.7} />
+                <Icon size={15} strokeWidth={1.7} className="flex-shrink-0" />
                 <span>{item.label}</span>
               </div>
             );
@@ -192,7 +192,7 @@ const Hero = () => {
         <div className="relative z-20 mb-12 flex items-center justify-center lg:mb-14">
           <Link
             to="/toate-produsele"
-            className="group relative inline-flex min-w-[260px] items-center justify-center overflow-hidden rounded-3xl border border-slate-300/20 bg-slate-800/25 px-10 py-5 text-sm uppercase tracking-[0.15em] text-slate-50 shadow-2xl backdrop-blur-2xl transition-all duration-700 hover:scale-[1.02] hover:bg-slate-700/35 focus:outline-none focus:ring-2 focus:ring-slate-300/40 focus:ring-offset-4 focus:ring-offset-slate-800/20 sm:min-w-[320px] sm:px-14 sm:text-base lg:min-w-[360px] lg:px-18 lg:text-lg"
+            className="group relative inline-flex w-full max-w-[300px] items-center justify-center overflow-hidden rounded-3xl border border-slate-300/20 bg-slate-800/25 px-6 py-4 text-sm uppercase tracking-[0.14em] text-slate-50 shadow-2xl backdrop-blur-2xl transition-all duration-700 hover:scale-[1.02] hover:bg-slate-700/35 focus:outline-none focus:ring-2 focus:ring-slate-300/40 focus:ring-offset-4 focus:ring-offset-slate-800/20 sm:w-auto sm:max-w-none sm:min-w-[320px] sm:px-14 sm:py-5 sm:text-base lg:min-w-[360px] lg:px-18 lg:text-lg"
             style={{
               fontFamily: '"Inter", system-ui, sans-serif',
               fontWeight: '400',
