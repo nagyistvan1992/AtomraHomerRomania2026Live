@@ -22,13 +22,14 @@ interface SEOHeadProps {
   canonical?: string;
   noindex?: boolean;
   preloadImages?: string[];
+  lang?: 'ro' | 'hu' | 'en';
 }
 
-const DEFAULT_TITLE = 'Atomra Home Romania | Ceară Perlată din Soia & Lumânări Perlate';
+const DEFAULT_TITLE = 'Ceară Perlată & Ceară de Nisip din Soia | Atomra Home';
 const DEFAULT_DESCRIPTION =
-  'Descoperă ceara perlată 100% naturală din soia Atomra. Lumânări perlate reîncărcabile, fără parfum și fără fum, pentru casă, cadouri și evenimente.';
+  'Ceară perlată și granulată 100% din soia de la 39 Lei · fără fum și fără parfum. Fitile incluse, livrare 1–2 zile în România (gratuit peste 149 Lei).';
 const DEFAULT_KEYWORDS =
-  'ceara perlata, ceara de nisip, lumanari perlate, ceara naturala din soia, lumanari reincarcabile, ceara granulata lumanari, Romania';
+  'ceara perlata, ceara de nisip, ceara granulata pentru lumanari, nisip pentru lumanari, candle sand Romania, lumanari perlate, ceara naturala din soia';
 const PRELOAD_MARKER = 'data-atomra-seo-preload';
 
 const buildDefaultStructuredData = (description: string, url: string, image: string) =>
@@ -123,11 +124,14 @@ const SEOHead: React.FC<SEOHeadProps> = ({
   canonical,
   noindex = false,
   preloadImages = [],
+  lang = 'ro',
 }) => {
   const resolvedImage = getAbsoluteAssetUrl(image);
   const resolvedCanonical = canonical || url;
+  const ogLocale = lang === 'hu' ? 'hu_RO' : lang === 'en' ? 'en_US' : 'ro_RO';
 
   useEffect(() => {
+    document.documentElement.lang = lang;
     document.title = title;
 
     upsertMeta('name', 'description', description);
@@ -150,7 +154,7 @@ const SEOHead: React.FC<SEOHeadProps> = ({
     upsertMeta('property', 'og:url', resolvedCanonical);
     upsertMeta('property', 'og:type', type);
     upsertMeta('property', 'og:site_name', SITE_NAME);
-    upsertMeta('property', 'og:locale', 'ro_RO');
+    upsertMeta('property', 'og:locale', ogLocale);
 
     upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:title', title);
@@ -159,10 +163,19 @@ const SEOHead: React.FC<SEOHeadProps> = ({
     upsertMeta('name', 'twitter:image:alt', title);
 
     upsertLink('link[rel="canonical"]', 'canonical', resolvedCanonical);
-    upsertLink('link[rel="alternate"][hreflang="ro"]', 'alternate', resolvedCanonical, { hreflang: 'ro' });
-    upsertLink('link[rel="alternate"][hreflang="x-default"]', 'alternate', resolvedCanonical, {
-      hreflang: 'x-default',
-    });
+
+    if (lang === 'hu') {
+      upsertLink('link[rel="alternate"][hreflang="hu"]', 'alternate', resolvedCanonical, { hreflang: 'hu' });
+      upsertLink('link[rel="alternate"][hreflang="ro"]', 'alternate', `${SITE_URL}/`, { hreflang: 'ro' });
+      upsertLink('link[rel="alternate"][hreflang="x-default"]', 'alternate', `${SITE_URL}/`, {
+        hreflang: 'x-default',
+      });
+    } else {
+      upsertLink('link[rel="alternate"][hreflang="ro"]', 'alternate', resolvedCanonical, { hreflang: 'ro' });
+      upsertLink('link[rel="alternate"][hreflang="x-default"]', 'alternate', resolvedCanonical, {
+        hreflang: 'x-default',
+      });
+    }
 
     upsertStructuredData(
       structuredData || buildDefaultStructuredData(description, resolvedCanonical, resolvedImage)
@@ -196,7 +209,9 @@ const SEOHead: React.FC<SEOHeadProps> = ({
   }, [
     description,
     keywords,
+    lang,
     noindex,
+    ogLocale,
     preloadImages,
     resolvedCanonical,
     resolvedImage,

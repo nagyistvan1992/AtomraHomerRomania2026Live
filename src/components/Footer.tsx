@@ -186,6 +186,11 @@ const Footer = () => {
                   Blog &amp; ghiduri
                 </Link>
               </li>
+              <li>
+                <Link to="/homokgyertya-romania" className="text-sm font-light text-slate-600 transition-colors duration-200 hover:text-slate-900">
+                  Homokgyertya (HU)
+                </Link>
+              </li>
             </ul>
           </div>
 

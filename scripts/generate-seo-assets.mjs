@@ -74,6 +74,7 @@ const staticRoutes = [
   { path: '/why-atomra', changefreq: 'monthly', priority: '0.82', lastmod: today },
   { path: '/lumanari-refillabile', changefreq: 'weekly', priority: '0.92', lastmod: today },
   { path: '/ceara-de-nisip', changefreq: 'weekly', priority: '0.92', lastmod: today },
+  { path: '/homokgyertya-romania', changefreq: 'weekly', priority: '0.88', lastmod: today },
   { path: '/lumanari-pentru-evenimente', changefreq: 'weekly', priority: '0.92', lastmod: today },
   { path: '/lumanari-ceara-naturala', changefreq: 'weekly', priority: '0.9', lastmod: today },
   { path: '/cadouri-lumanari-premium', changefreq: 'weekly', priority: '0.88', lastmod: today },

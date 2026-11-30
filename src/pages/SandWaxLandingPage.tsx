@@ -36,9 +36,9 @@ const SandWaxLandingPage = () => {
   return (
     <>
       <SEOHead
-        title="Ceară de Nisip pentru Lumânări | 100% Soia | Atomra"
-        description="Află ce este ceara de nisip (ceara perlată) din soia, cum se folosește în orice vas și de ce oferă o ardere curată și reutilizabilă."
-        keywords="ceara de nisip, ceara de nisip pentru lumanari, ceara perlata din soia, lumanari evenimente, ceara perlata"
+        title="Ceară de Nisip & Nisip pentru Lumânări | 100% Soia | Atomra"
+        description="Ceară de nisip (ceară granulată / candle sand) 100% din soia de la 39 Lei. Fără fum, cu fitile incluse, pentru casă și evenimente. Livrare 1–2 zile."
+        keywords="ceară de nisip, nisip pentru lumânări, ceară granulată pentru lumânări, candle sand România, ceară perlată din soia"
         url={getSiteUrl('/ceara-de-nisip')}
         structuredData={structuredData}
       />
@@ -46,13 +46,14 @@ const SandWaxLandingPage = () => {
       <div className="luxury-page-bg min-h-screen pt-32 sm:pt-36 md:pt-40">
         <section className="luxury-section-light py-12 sm:py-16">
           <div className="mx-auto max-w-5xl px-6 sm:px-8 lg:px-12 text-center">
-            <p className="mb-4 text-sm uppercase tracking-[0.3em] text-slate-500">Ceară de nisip 100% din soia</p>
+            <p className="mb-4 text-sm uppercase tracking-[0.3em] text-slate-500">Ceară de nisip · Ceară granulată · Candle Sand</p>
             <h1 className="mb-6 text-4xl font-extralight tracking-tight text-slate-900 sm:text-5xl">
-              Ceară de nisip pentru decor elegant, flexibil și ușor de refăcut
+              Ceară de nisip și nisip pentru lumânări 100% din soia — decor elegant, ușor de refăcut
             </h1>
             <p className="mx-auto max-w-3xl text-lg font-light leading-relaxed text-slate-600">
-              Ceara de nisip 100% naturală din soia este una dintre cele mai practice opțiuni dacă vrei lumânări cu aspect premium,
-              ardere curată fără fum și fără rigiditatea unui produs clasic turnat într-un singur borcan.
+              Cunoscută și ca ceară granulată pentru lumânări, nisip pentru lumânări sau candle sand, ceara perlată 100%
+              naturală din soia Atomra îți oferă o ardere curată fără fum, în orice vas termorezistent — pornind de la 39 Lei,
+              cu livrare rapidă în 1–2 zile în România.
             </p>
           </div>
         </section>
@@ -78,11 +79,11 @@ const SandWaxLandingPage = () => {
         </section>
 
         <LandingProductShowcase
-          heading="Pachete de ceară de nisip 100% din soia"
-          subtitle="Alege gramajul potrivit — de la seturi gata de oferit cadou până la cutia Granule Box 750g sau sacul de 4,5 kg pentru evenimente."
+          heading="Pachete de ceară de nisip & ceară granulată 100% din soia"
+          subtitle="Alege gramajul potrivit — de la seturi cu pahar inclus (39–59 Lei) până la cutia Granule Box 750g (98 Lei) sau sacul de 4,5 kg pentru evenimente."
           productSlugs={['granule-box-750g', 'pachet-splendore-250g', 'ceara-nisip-4-5kg-evenimente']}
           blogSlugs={[
-            'ce-este-ceara-perlata-din-soia-si-cum-functioneaza',
+            'ceara-granulata-si-nisip-pentru-lumanari-candle-sand-romania',
             'cum-alegi-fitilul-si-vasul-potrivit-pentru-ceara-de-nisip',
           ]}
         />

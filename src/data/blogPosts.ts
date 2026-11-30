@@ -339,6 +339,197 @@ export const blogPosts: BlogPost[] = [
     ],
     recommendedProductSlugs: ['pachet-splendore-250g', 'granule-box-750g', 'ceara-nisip-4-5kg-evenimente'],
   },
+  {
+    slug: 'ceara-granulata-si-nisip-pentru-lumanari-candle-sand-romania',
+    title: 'Ceară granulată și nisip pentru lumânări (Candle Sand) în România: Ghid complet & preț',
+    seoTitle: 'Ceară Granulată & Nisip pentru Lumânări România | Atomra',
+    description:
+      'Ghid complet despre ceara granulată (nisip pentru lumânări / candle sand) 100% din soia în România: prețuri de la 39 Lei, utilizare și livrare 1–2 zile.',
+    category: 'Ghid de cumpărare',
+    readTimeMinutes: 5,
+    publishedAt: '2026-06-12',
+    updatedAt: '2026-11-30',
+    image: '/products/granule-box/granule-box-04-decor-vas-ceara-naturala.webp',
+    imageAlt: 'Vas decorativ umplut cu ceară granulată și nisip pentru lumânări 100% din soia Atomra',
+    quickAnswer:
+      'Ceara granulată, nisipul pentru lumânări, ceara perlată și candle sand descriu același produs modern: perle fine de ceară 100% naturală din soia pe care le torni direct în orice vas termorezistent fără topire. În România, pachetele Atomra pornesc de la 39 Lei (set cu pahar) până la 98 Lei (Granule Box 750g) și 380 Lei (sac 4,5 kg cu transport gratuit), cu livrare în 1–2 zile lucrătoare.',
+    keywords: [
+      'ceara granulata pentru lumanari',
+      'nisip pentru lumanari',
+      'candle sand romania',
+      'ceara nisip pentru lumanari',
+      'lumanare nisip pret',
+    ],
+    sections: [
+      {
+        heading: 'Ceară granulată, ceară de nisip, nisip pentru lumânări sau Candle Sand — care este diferența?',
+        paragraphs: [
+          'În căutările din România vei întâlni patru denumiri diferite — ceară granulată pentru lumânări, ceară de nisip, nisip pentru lumânări și termenul internațional candle sand. Toate se referă la ceara sub formă de micro-granule albe care se aprinde cu un fitil din bumbac introdus direct în vas.',
+          'Diferența reală dintre branduri nu stă în denumire, ci în materia primă. Multe variante ieftine conțin parafină sau amestecuri sintetice. Ceara granulată Atomra este 100% naturală din soia, complet inodoră și hipoalergenică, cu ardere curată fără fum negru.',
+        ],
+        table: {
+          headers: ['Pachet Atomra', 'Preț', 'Cantitate & fitile', 'Durată estimată', 'Cost orientativ / oră'],
+          rows: [
+            ['Pachet Essenza', '39 Lei', '150 g + 3 fitile + pahar', '25 – 35 ore', '~1,30 Lei / oră'],
+            ['Pachet Splendore', '59 Lei', '250 g + 5 fitile + pahar', '40 – 55 ore', '~1,20 Lei / oră'],
+            ['Granule Box 750g', '98 Lei', '750 g (1,34 L) + 10 fitile', '120 – 160 ore', '~0,70 Lei / oră'],
+            ['Sac Evenimente', '380 Lei', '4,5 kg (~8 L) + 60 fitile', '750 – 950 ore', '~0,45 Lei / oră'],
+          ],
+        },
+      },
+      {
+        heading: 'De ce merită să cumperi nisip pentru lumânări din stoc local în România',
+        paragraphs: [
+          'Comenzile de candle sand aduse din străinătate au frecvent costuri ridicate de transport și timpi de livrare de 7–14 zile. Comandând direct din stocul Atomra Home Romania beneficiezi de:',
+        ],
+        bullets: [
+          'Livrare rapidă în 1–2 zile lucrătoare prin curier în toată România (București, Cluj, Timișoara, Iași, Brașov, Satu Mare și orice localitate).',
+          'Transport gratuit automat la comenzi peste 149 Lei (inclusiv la sacul de 4,5 kg pentru evenimente).',
+          'Fitile din bumbac în 3 grosimi (8+ cm, 10+ cm, 13+ cm) disponibile separat la 15 Lei / set de 20 buc.',
+          'Drept de retur în 14 zile calendaristice și consultanță directă pentru calculul cantității la nunți și restaurante.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Unde găsesc ceară granulată (candle sand) 100% din soia în România?',
+        answer:
+          'Poți comanda direct online de pe atomrahomeromania.ro, cu stoc permanent în România și livrare rapidă în 1–2 zile lucrătoare oriunde în țară.',
+      },
+      {
+        question: 'Ce gramaj de nisip pentru lumânări să aleg la prima comandă?',
+        answer:
+          'Dacă vrei să testezi cu tot cu pahar decorativ inclus, alege Pachet Essenza 150g (39 Lei) sau Splendore 250g (59 Lei). Dacă ai deja vase preferate acasă, Granule Box 750g (98 Lei, cu 10 fitile) oferă cel mai bun raport preț–ore de ardere.',
+      },
+    ],
+    recommendedProductSlugs: ['granule-box-750g', 'pachet-essenza-150g', 'ceara-nisip-4-5kg-evenimente'],
+  },
+  {
+    slug: 'cum-personalizezi-ceara-perlata-cu-uleiuri-esentiale',
+    title: 'Cum personalizezi ceara perlată din soia cu uleiuri esențiale? Ghid sigur fără fum',
+    seoTitle: 'Cum Parfumezi Ceara Perlată cu Uleiuri Esențiale | Atomra',
+    description:
+      'Află cum personalizezi sigur ceara perlată din soia cu 2–4 picături de ulei esențial: doza corectă, ce uleiuri să alegi și greșeli de evitat.',
+    category: 'Personalizare & Aromă',
+    readTimeMinutes: 4,
+    publishedAt: '2026-07-04',
+    updatedAt: '2026-11-30',
+    image: '/products/granule-box/granule-box-05-lumanare-vas-ceara-perlata.webp',
+    imageAlt: 'Lumânare perlată aprinsă din ceară naturală de soia personalizată discret',
+    quickAnswer:
+      'Ceara perlată Atomra din soia este livrată 100% inodoră pentru o ardere curată și hipoalergenică. Dacă dorești aromă ocazională, adaugă 2–4 picături de ulei esențial natural în zona perlelor din jurul fitilului (la 1–2 cm de vârf, niciodată direct pe flacără) înainte de aprindere.',
+    keywords: [
+      'cum parfumezi ceara perlata',
+      'uleiuri esentiale ceara de nisip',
+      'lumanari perlate cu parfum natural',
+      'personalizare lumanari din soia',
+    ],
+    sections: [
+      {
+        heading: 'Avantajul cerii inodore: alegi aroma doar când și unde vrei',
+        paragraphs: [
+          'La o lumânare parfumată turnată clasic, ești blocat cu același miros 40 de ore la rând — iar la masă parfumul poate deranja invitații. Cu ceara perlată 100% din soia fără parfum, păstrezi lumânarea neutră în living sau la cină și o parfumezi doar în serile de relaxare, schimbând aroma după dispoziție.',
+        ],
+        table: {
+          headers: ['Diametru vas', 'Tip fitil', 'Doză recomandată de ulei', 'Momentul aplicării'],
+          rows: [
+            ['8 – 9 cm', 'Fitil Mic', '2 picături', 'Pe perlele din jurul fitilului, înainte de aprindere'],
+            ['10 – 12 cm', 'Fitil Mediu', '3 – 4 picături', 'În cercul de 1–2 cm din jurul fitilului'],
+            ['13+ cm', 'Fitil Mare', '4 – 5 picături', 'Distribuit uniform în jurul bazei fitilului'],
+          ],
+        },
+      },
+      {
+        heading: 'Reguli esențiale de siguranță la aromatizare',
+        paragraphs: [
+          'Uleiurile esențiale și parfumurile pentru lumânări sunt substanțe inflamabile în formă concentrată, de aceea respectarea câtorva reguli simple garantează o ardere curată și fără fum:',
+        ],
+        bullets: [
+          'Nu picura niciodată ulei esențial direct pe flacăra aprinsă sau pe vârful fitilului.',
+          'Folosește exclusiv uleiuri esențiale pure sau uleiuri parfumate certificate pentru lumânări (cu punct de aprindere ridicat), evitând soluțiile pe bază de alcool.',
+          'Nu exagera cu doza: 2–4 picături sunt suficiente pentru o aromă discretă și curată; excesul poate îmbiba fitilul și reduce stabilitatea flăcării.',
+          'Când vrei să schimbi aroma, scoți discul solidificat și fitilul după răcire — perlele rămase își păstrează neutralitatea.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Pot adăuga ulei esențial de lavandă, portocală sau eucalipt în ceara perlată?',
+        answer:
+          'Da, 2–4 picături de ulei esențial pur aplicate pe perlele din jurul fitilului (înainte de aprindere) oferă o notă naturală discretă pe durata topirii bazinului central.',
+      },
+      {
+        question: 'Rămâne mirosul impregnat în toată cutia de ceară?',
+        answer:
+          'Nu — deoarece aplici picăturile doar în zona centrală a vasului folosit, restul perlelor și pachetul principal rămân complet inodore.',
+      },
+    ],
+    recommendedProductSlugs: ['granule-box-750g', 'pachet-splendore-250g', 'fitile-medii-20-buc'],
+  },
+  {
+    slug: 'idei-de-decor-si-cadouri-cu-lumanari-perlate-din-soia',
+    title: 'Idei de decor și cadouri rafinate cu lumânări perlate din ceară naturală de soia',
+    seoTitle: 'Idei de Decor & Cadouri cu Lumânări Perlate | Atomra Home',
+    description:
+      '10 idei de decor pentru living, dining și cadouri cu lumânări perlate 100% din soia: seturi Essenza (39 Lei) și Splendore (59 Lei) cu pahar inclus.',
+    category: 'Decor & Cadouri',
+    readTimeMinutes: 5,
+    publishedAt: '2026-08-19',
+    updatedAt: '2026-11-30',
+    image: '/products/splendore/splendore-01-pachet.webp',
+    imageAlt: 'Set cadou Splendore 250g cu ceară perlată din soia și pahar decorativ Atomra',
+    quickAnswer:
+      'Lumânările perlate din ceară naturală de soia se integrează în orice stil de interior — minimalist, scandinav, clasic sau festiv — pentru că folosești exact vasele tale preferate. Pentru cadouri gata de oferit (casă nouă, aniversări, corporate), seturile complete Essenza 150g (39 Lei) și Splendore 250g (59 Lei) includ pahar decorativ și fitile.',
+    keywords: [
+      'idei decor lumanari perlate',
+      'cadou lumanare din soia',
+      'cadou casa noua lumanari',
+      'aranjamente lumanari living',
+    ],
+    sections: [
+      {
+        heading: 'Idei de aranjamente pe camere și stiluri de interior',
+        paragraphs: [
+          'Textura albă, fină a perlelor de soia reflectă blând lumina flăcării și arată impecabil chiar și atunci când lumânarea este stinsă. Iată combinațiile cele mai apreciate de clienții Atomra:',
+        ],
+        bullets: [
+          'Living minimalist: un bol jos din travertin sau ceramică mată (15–18 cm diametru) umplut cu ceară perlată și 2–3 fitile medii așezate simetric.',
+          'Masă de dining: 3 cilindri transparenți din sticlă de înălțimi diferite (15, 20 și 25 cm), umpluți pe 8–10 cm cu perle de soia — zero fum și zero miros lângă mâncare.',
+          'Colț cozy de seară sau birou: Pachetul Essenza 150g sau Splendore 250g pe o tavă din lemn cu câteva cărți și o ceașcă de ceai.',
+          'Baie spa acasă: două pahare din sticlă fumurie cu perle albe și 2 picături de ulei esențial de eucalipt lângă fitil.',
+          'Decor de sezon (Crăciun, Paște, toamnă): schimbi doar recipientul și elementele de pe tavă (crenguțe de brad, eucalipt, piatră naturală) — ceara albă rămâne mereu potrivită.',
+        ],
+      },
+      {
+        heading: 'Cum alegi cadoul potrivit în funcție de buget și ocazie',
+        paragraphs: [
+          'Fiind 100% naturale din soia și fără parfum sintetic, lumânările perlate elimină cel mai mare risc al unui cadou clasic — acela ca aroma aleasă să nu fie pe gustul destinatarului.',
+        ],
+        table: {
+          headers: ['Ocazie', 'Recomandare Atomra', 'Preț', 'De ce funcționează excelent'],
+          rows: [
+            ['Atenție elegantă / Secret Santa', 'Pachet Essenza 150g', '39 Lei', 'Include pahar decorativ + 3 fitile, gata de aprins'],
+            ['Casă nouă / Zi de naștere', 'Pachet Splendore 250g', '59 Lei', 'Prezență vizuală amplă, pahar inclus + 5 fitile'],
+            ['Cadou generos / Pasionați de decor', 'Granule Box 750g', '98 Lei', '1,34 L ceară soia + 10 fitile în 3 mărimi (120–160 ore)'],
+            ['Cadouri corporate (multiple seturi)', 'Essenza / Splendore', '39 – 59 Lei', 'Neutru, hipoalergenic, ambalaj curat și memorabil'],
+          ],
+        },
+      },
+    ],
+    faqs: [
+      {
+        question: 'Seturile Essenza și Splendore vin gata de oferit cadou?',
+        answer:
+          'Da, ambele pachete conțin ceara perlată 100% din soia, fitilele din bumbac și paharul decorativ din sticlă — destinatarul poate aprinde lumânarea imediat ce deschide cutia.',
+      },
+      {
+        question: 'Pot combina două pachete ca să obțin transport gratuit?',
+        answer:
+          'Da! Orice comandă peste 149 Lei beneficiază automat de transport gratuit prin curier rapid în toată România (de exemplu Granule Box 750g + Pachet Splendore 250g = 157 Lei, livrare gratuită).',
+      },
+    ],
+    recommendedProductSlugs: ['pachet-essenza-150g', 'pachet-splendore-250g', 'granule-box-750g'],
+  },
 ];
 
 export const getBlogPostBySlug = (slug: string): BlogPost | undefined =>

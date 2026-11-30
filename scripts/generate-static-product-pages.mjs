@@ -229,8 +229,17 @@ const renderStaticEntryHtml = ({
   structuredData,
   preloadImageUrl,
   bodyHtml = '',
+  lang = 'ro',
 }) => {
   let html = baseIndexHtml;
+
+  if (lang !== 'ro') {
+    html = html.replace(/<html\s+lang="ro"/i, `<html lang="${escapeHtml(lang)}"`);
+    html = html.replace(
+      /<meta\s+property="og:locale"\s+content="ro_RO"\s*\/?>/i,
+      `<meta property="og:locale" content="${lang === 'hu' ? 'hu_RO' : 'en_US'}" />`
+    );
+  }
 
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
   html = html.replace(
@@ -281,14 +290,31 @@ const renderStaticEntryHtml = ({
     /<link\s+rel="canonical"[\s\S]*?\/?>/i,
     `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`
   );
-  html = html.replace(
-    /<link\s+rel="alternate"\s+hreflang="ro"[\s\S]*?\/?>/i,
-    `<link rel="alternate" hreflang="ro" href="${escapeHtml(canonicalUrl)}" />`
-  );
-  html = html.replace(
-    /<link\s+rel="alternate"\s+hreflang="x-default"[\s\S]*?\/?>/i,
-    `<link rel="alternate" hreflang="x-default" href="${escapeHtml(canonicalUrl)}" />`
-  );
+
+  if (lang === 'hu') {
+    html = html.replace(
+      /<link\s+rel="alternate"\s+hreflang="ro"[\s\S]*?\/?>/i,
+      `<link rel="alternate" hreflang="ro" href="${SITE_URL}/" />`
+    );
+    html = html.replace(
+      /<link\s+rel="alternate"\s+hreflang="hu"[\s\S]*?\/?>/i,
+      `<link rel="alternate" hreflang="hu" href="${escapeHtml(canonicalUrl)}" />`
+    );
+    html = html.replace(
+      /<link\s+rel="alternate"\s+hreflang="x-default"[\s\S]*?\/?>/i,
+      `<link rel="alternate" hreflang="x-default" href="${SITE_URL}/" />`
+    );
+  } else {
+    html = html.replace(
+      /<link\s+rel="alternate"\s+hreflang="ro"[\s\S]*?\/?>/i,
+      `<link rel="alternate" hreflang="ro" href="${escapeHtml(canonicalUrl)}" />`
+    );
+    html = html.replace(/\s*<link\s+rel="alternate"\s+hreflang="hu"[\s\S]*?\/?>/i, '');
+    html = html.replace(
+      /<link\s+rel="alternate"\s+hreflang="x-default"[\s\S]*?\/?>/i,
+      `<link rel="alternate" hreflang="x-default" href="${escapeHtml(canonicalUrl)}" />`
+    );
+  }
 
   if (structuredData) {
     html = html.replace(
@@ -314,8 +340,8 @@ const renderStaticEntryHtml = ({
 
 // 0. Enrich root dist/index.html with semantic initial HTML for non-JS crawlers & AI search engines
 const homeBodyHtml = `<main style="max-width:1080px;margin:0 auto;padding:48px 24px;font-family:Inter,system-ui,sans-serif">
-  <h1>Lumânări Perlate din Ceară Naturală de Soia — Atomra Home Romania</h1>
-  <p>Ceară de nisip 100% naturală din soia, fără parfum sintetic și fără fum — torni perlele în orice vas termorezistent, introduci fitilul din bumbac și creezi o lumânare nouă de fiecare dată. Livrare rapidă în toată România și transport gratuit la comenzi peste 149 Lei.</p>
+  <h1>Lumânări Perlate &amp; Ceară de Nisip din Soia 100% Naturală — Atomra Home Romania</h1>
+  <p>Ceară perlată, ceară granulată și nisip pentru lumânări (candle sand) 100% naturală din soia, fără parfum sintetic și fără fum — de la 39 Lei, cu fitile incluse și livrare rapidă în 1–2 zile în România (transport gratuit peste 149 Lei).</p>
   <h2>Produse populare</h2>
   <ul>${catalogProducts
     .filter((p) => p.in_stock)
@@ -328,6 +354,7 @@ const homeBodyHtml = `<main style="max-width:1080px;margin:0 auto;padding:48px 2
   <ul>${blogPosts
     .map((post) => `<li><a href="/blog/${escapeHtml(post.slug)}">${escapeHtml(post.title)}</a></li>`)
     .join('')}</ul>
+  <p><a href="/homokgyertya-romania">Homokgyertya &amp; gyöngygyertya Romániában (Magyar oldal)</a></p>
 </main>`;
 
 await writeFile(
@@ -367,9 +394,17 @@ const staticRouteMeta = [
   },
   {
     route: '/ceara-de-nisip',
-    title: 'Ceară de Nisip pentru Lumânări | 100% Soia | Atomra',
+    title: 'Ceară de Nisip & Nisip pentru Lumânări | 100% Soia | Atomra',
     description:
-      'Află ce este ceara de nisip (ceara perlată) din soia, cum se folosește în orice vas și de ce oferă o ardere curată și reutilizabilă.',
+      'Ceară de nisip (ceară granulată / candle sand) 100% din soia de la 39 Lei. Fără fum, cu fitile incluse, pentru casă și evenimente. Livrare 1–2 zile.',
+  },
+  {
+    route: '/homokgyertya-romania',
+    lang: 'hu',
+    title: 'Homokgyertya & Gyöngygyertya Romániában | 100% Szója | Atomra',
+    description:
+      'Homokgyertya (gyöngygyertya) 100% természetes szójaviaszból Romániában, 39 Leitől. Füst- és illatmentes, 1–2 napos kiszállítással (149 Lei felett ingyenes).',
+    image: '/products/granule-box/granule-box-01-principal.webp',
   },
   {
     route: '/lumanari-refillabile',
@@ -505,9 +540,10 @@ for (const meta of staticRouteMeta) {
   const canonicalUrl = toAbsoluteUrl(SITE_URL, meta.route);
   const imageUrl = meta.image ? toAbsoluteUrl(SITE_URL, meta.image) : SITE_OG_IMAGE_URL;
   const heading = meta.title.split('|')[0].trim();
+  const isHu = meta.lang === 'hu';
   const breadcrumb = JSON.stringify(
     createBreadcrumbData([
-      { name: 'Acasă', url: `${SITE_URL}/` },
+      { name: isHu ? 'Főoldal' : 'Acasă', url: `${SITE_URL}/` },
       { name: heading, url: canonicalUrl },
     ])
   );
@@ -529,7 +565,7 @@ for (const meta of staticRouteMeta) {
           .join('')}</ul>`;
 
   const routeBodyHtml = `<main style="max-width:1040px;margin:0 auto;padding:48px 24px;font-family:Inter,system-ui,sans-serif">
-    <nav aria-label="Breadcrumb"><a href="/">Acasă</a> / <span>${escapeHtml(heading)}</span></nav>
+    <nav aria-label="Breadcrumb"><a href="/">${isHu ? 'Főoldal' : 'Acasă'}</a> / <span>${escapeHtml(heading)}</span></nav>
     <h1>${escapeHtml(heading)}</h1>
     <p>${escapeHtml(meta.description)}</p>
     ${extraLinks}
@@ -542,6 +578,7 @@ for (const meta of staticRouteMeta) {
     imageUrl,
     structuredData: breadcrumb,
     bodyHtml: routeBodyHtml,
+    lang: meta.lang || 'ro',
   });
 
   const targetDir = path.join(distDir, meta.route.replace(/^\//, ''));

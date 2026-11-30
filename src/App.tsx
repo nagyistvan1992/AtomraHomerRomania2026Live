@@ -41,6 +41,7 @@ const RefillableGuidePage = lazy(() => import('./pages/RefillableGuidePage'));
 const RefillableVsClassicPage = lazy(() => import('./pages/RefillableVsClassicPage'));
 const SoyVsSandWaxPage = lazy(() => import('./pages/SoyVsSandWaxPage'));
 const EventDecorComparisonPage = lazy(() => import('./pages/EventDecorComparisonPage'));
+const HungarianSandWaxLandingPage = lazy(() => import('./pages/HungarianSandWaxLandingPage'));
 const LegacyProductRoute = lazy(() => import('./routes/LegacyProductRoute'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
@@ -97,6 +98,7 @@ function App() {
                 <Route path="/why-atomra" element={<WhyAtomraPage />} />
                 <Route path="/lumanari-refillabile" element={<RefillableCandlesLandingPage />} />
                 <Route path="/ceara-de-nisip" element={<SandWaxLandingPage />} />
+                <Route path="/homokgyertya-romania" element={<HungarianSandWaxLandingPage />} />
                 <Route path="/lumanari-pentru-evenimente" element={<EventCandlesLandingPage />} />
                 <Route path="/lumanari-nunta" element={<Navigate to="/lumanari-pentru-evenimente" replace />} />
                 <Route path="/lumanare-nunta" element={<Navigate to="/lumanari-pentru-evenimente" replace />} />

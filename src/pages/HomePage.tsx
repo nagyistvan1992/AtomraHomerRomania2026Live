@@ -30,11 +30,11 @@ const HomePage = () => {
   const getLocalizedSEO = () => {
     const seoData = {
       ro: {
-        title: 'Atomra Home | Ceară Perlată din Soia & Lumânări Perlate',
+        title: 'Ceară Perlată & Ceară de Nisip din Soia | Atomra Home',
         description:
-          'Ceară perlată 100% naturală din soia Atomra. Lumânări perlate reîncărcabile, fără parfum și fără fum, pentru casă și evenimente. Livrare 1–2 zile RO.',
+          'Ceară perlată și granulată 100% din soia de la 39 Lei · fără fum și fără parfum. Fitile incluse, livrare 1–2 zile în România (gratuit peste 149 Lei).',
         keywords:
-          'ceară perlată, ceară de nisip, lumânări perlate, ceară naturală din soia, lumânări reîncărcabile, rezerve ceară naturală, lumânări fără parfum, lumânări hipoalergenice, cadou lumânare naturală, decor mese nuntă lumânări, România',
+          'ceară perlată, ceară de nisip, ceară granulată pentru lumânări, nisip pentru lumânări, candle sand România, lumânări perlate, ceară naturală din soia, lumânări reîncărcabile',
       },
       hu: {
         title: 'Atomra Home Romania | Gyöngyviasz & Újratölthető Szójaviasz Gyertyák',
