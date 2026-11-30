@@ -11,22 +11,22 @@ import { generateBreadcrumbStructuredData } from '../utils/seoUtils';
 const galleryImages = [
   {
     src: getAssetPath('/photoshoot-image (11).webp'),
-    alt: 'Atomra candle styling idea with elegant pearls',
+    alt: 'Idee de decor cu lumânare perlată Atomra din ceară naturală de soia',
     link: '/product/granule-box-750g',
   },
   {
     src: getAssetPath('/7_a312f04c-8c83-41b7-835e-4097a635502f_1024x1024.webp'),
-    alt: 'Colored vessel styled with Atomra wax pearls',
+    alt: 'Vas decorativ stilizat cu perle de ceară naturală din soia Atomra',
     link: '/product/pachet-splendore-250g',
   },
   {
     src: getAssetPath('/accessories-category.webp'),
-    alt: 'Atomra event table styling',
+    alt: 'Aranjament de masă pentru evenimente cu ceară perlată Atomra',
     link: '/product/ceara-nisip-4-5kg-evenimente',
   },
   {
     src: getAssetPath('/CandleSand-6 copy.webp'),
-    alt: 'Reading corner candle styling',
+    alt: 'Decor luminos de colț de lectură cu ceară de nisip din soia',
     link: '/product/pachet-essenza-150g',
   },
 ];
@@ -35,7 +35,7 @@ const IdeasPage = () => {
   const { language } = useLanguage();
   const breadcrumbStructuredData = generateBreadcrumbStructuredData([
     { name: 'Acasă', url: getSiteUrl('/') },
-    { name: 'Idei si inspiratie', url: getSiteUrl('/ideas') },
+    { name: 'Idei de decor', url: getSiteUrl('/ideas') },
   ]);
 
   useEffect(() => {
@@ -44,48 +44,48 @@ const IdeasPage = () => {
 
   const content = {
     ro: {
-      seoTitle: 'Idei si inspiratie | Atomra Home Romania',
+      seoTitle: 'Idei de Decor cu Lumânări Perlate | Inspirație Atomra',
       seoDescription:
-        'Descopera idei de styling pentru acasa, cadouri si evenimente folosind sistemul reincarcabil de perle de ceara Atomra.',
+        'Descoperă idei creative de aranjamente interioare și decoruri festive folosind perle de ceară naturală din soia în vase din sticlă sau ceramică.',
       seoKeywords:
-        'idei decor lumanari, inspiratie lumanari, ceara perlata, decor evenimente, Atomra',
-      title: 'Idei si inspiratie',
+        'idei decor lumânări perlate, inspirație lumânări din soia, ceară de nisip decor, decor mese evenimente, Atomra Home Romania',
+      title: 'Idei și inspirație',
       subtitle:
-        'Cateva moduri simple si elegante de a integra perlele de ceara Atomra in casa, la mese festive sau in cadouri cu personalitate.',
-      featuredTitle: 'Porneste de la un vas simplu',
+        'Câteva moduri simple și elegante de a integra perlele de ceară din soia Atomra în casă, la mese festive sau în cadouri cu personalitate.',
+      featuredTitle: 'Pornește de la un vas simplu',
       featuredText:
-        'Frumusetea sistemului nostru sta in libertate. Poti porni de la un recipient pe care il ai deja si il poti transforma intr-o piesa noua, curata si usor de reimprospatat de fiecare data.',
+        'Frumusețea sistemului nostru stă în libertate. Poți porni de la un recipient pe care îl ai deja și îl poți transforma într-o piesă nouă, curată și ușor de reîmprospătat de fiecare dată.',
       featuredCta: 'Vezi Granule Box',
       sections: [
         {
-          title: 'Pentru acasa',
-          text: 'Foloseste vase joase pentru living, recipiente transparente pentru dining si piese mici pentru noptiere sau baie. Cateva puncte de lumina bine asezate schimba imediat atmosfera.',
+          title: 'Pentru acasă',
+          text: 'Folosește vase joase pentru living, recipiente transparente pentru dining și piese mici pentru noptiere sau baie. Câteva puncte de lumină bine așezate schimbă imediat atmosfera.',
           icon: Home,
-          cta: 'Exploreaza decorul de acasa',
+          cta: 'Explorează decorul de acasă',
           link: '/home-collection',
         },
         {
-          title: 'Pentru mese si evenimente',
-          text: 'Alterneaza inaltimi diferite, grupeaza recipiente in numar impar si pastreaza o paleta cromatica simpla pentru un rezultat aerisit si elegant.',
+          title: 'Pentru mese și evenimente',
+          text: 'Alternează înălțimi diferite, grupează recipiente în număr impar și păstrează o paletă cromatică simplă pentru un rezultat aerisit și elegant.',
           icon: PartyPopper,
-          cta: 'Vezi colectia pentru evenimente',
+          cta: 'Vezi colecția pentru evenimente',
           link: '/events-collection',
         },
         {
           title: 'Pentru cadouri memorabile',
-          text: 'Combina perle de ceara, fitiluri si un recipient special intr-un set personal. Este un cadou util, frumos si usor de adaptat fiecarui stil.',
+          text: 'Combină perle de ceară, fitile și un recipient special într-un set personal. Este un cadou util, frumos și ușor de adaptat fiecărui stil.',
           icon: Sparkles,
-          cta: 'Descopera toate produsele',
+          cta: 'Descoperă toate produsele',
           link: '/toate-produsele',
         },
       ],
-      galleryTitle: 'Galerie de inspiratie',
+      galleryTitle: 'Galerie de inspirație',
       galleryText:
-        'Selectia de mai jos arata cat de versatil poate deveni acelasi produs atunci cand schimbi vasul, proportia si contextul.',
+        'Selecția de mai jos arată cât de versatil poate deveni același produs atunci când schimbi vasul, proporția și contextul.',
       galleryCta: 'Vezi produsul',
-      closingTitle: 'Un sistem creat pentru joaca si rafinament',
+      closingTitle: 'Un sistem creat pentru creativitate și rafinament',
       closingText:
-        'Nu trebuie sa urmezi reguli rigide. Incepe cu un vas care iti place, alege cantitatea potrivita, testeaza pozitionarea fitilului si construieste treptat un decor care sa para al tau.',
+        'Nu trebuie să urmezi reguli rigide. Începe cu un vas care îți place, alege cantitatea potrivită, testează poziționarea fitilului și construiește treptat un decor care să pară al tău.',
     },
     hu: {
       seoTitle: 'Otletek es inspiracio | Atomra Home Romania',

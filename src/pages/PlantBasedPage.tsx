@@ -14,61 +14,61 @@ const PlantBasedPage = () => {
 
   const content = {
     ro: {
-      seoTitle: 'Lumanari pe baza de plante | Atomra Home Romania',
+      seoTitle: '100% Ceară Vegetală Naturală din Soia | Atomra Home',
       seoDescription:
-        'Afla de ce alegem ceara vegetala: ardere mai curata, ingrediente atent selectate si o experienta mai prietenoasa cu casa si cu mediul.',
+        'Detalii despre ceara naturală din soia folosită de Atomra: fără parafină, biodegradabilă, hipoalergenică și cu ardere curată.',
       seoKeywords:
-        'ceara vegetala, lumanari naturale, lumanari pe baza de plante, ceara de soia, Atomra',
-      title: 'Lumanari pe baza de plante',
+        'ceară vegetală din soia, lumânări naturale din soia, lumânări fără parafină, ceară perlată biodegradabilă, Atomra Home Romania',
+      title: '100% ceară vegetală naturală din soia',
       subtitle:
-        'La Atomra lucram cu ceara vegetala pentru o experienta mai curata, mai calma si mai coerenta cu ideea de ritual reutilizabil.',
+        'La Atomra lucrăm exclusiv cu ceară 100% naturală din soia pentru o ardere curată, fără fum și fără parafină.',
       intro:
-        'Pentru noi, alegerea unei baze vegetale nu tine doar de marketing. Este o decizie care influenteaza felul in care arde produsul, cum se simte in spatiul tau si ce fel de obiect lasam in urma.',
-      benefitsTitle: 'De ce alegem ceara vegetala',
+        'Pentru noi, alegerea unei baze 100% vegetale din soia nu ține doar de marketing. Este o decizie care influențează felul în care arde lumânarea, calitatea aerului din casa ta și amprenta asupra mediului.',
+      benefitsTitle: 'De ce alegem ceara naturală din soia',
       benefits: [
         {
-          title: 'Ardere mai curata',
-          description: 'Mai putin fum, mai putine depuneri si o prezenta mai placuta in spatiile in care vrei liniste si confort.',
+          title: 'Ardere curată, fără fum negru',
+          description: 'Fără funingine și fără parafină derivată din petrol — ideală pentru spațiile în care vrei aer curat, liniște și confort.',
           icon: Wind,
           color: 'text-blue-600',
         },
         {
-          title: 'Origine mai responsabila',
-          description: 'Pornim de la surse regenerabile si construim un produs care se potriveste firesc cu ideea de refill si reutilizare.',
+          title: 'Origine 100% vegetală și biodegradabilă',
+          description: 'Pornim din surse regenerabile din soia și construim un produs care se potrivește firesc cu ideea de reîncărcare și reutilizare.',
           icon: Leaf,
           color: 'text-green-600',
         },
         {
-          title: 'Temperatura de topire echilibrata',
-          description: 'Ajuta la o ardere constanta si la o experienta mai controlata, mai ales in sistemele noastre cu perle de ceara.',
+          title: 'Temperatură de topire echilibrată',
+          description: 'Ajută la o ardere lentă, constantă și economică, mai ales în formatul nostru cu perle de ceară din soia.',
           icon: ThermometerSun,
           color: 'text-amber-600',
         },
         {
-          title: 'Parfum mai bine integrat',
-          description: 'Structura cerii vegetale sustine o eliberare mai placuta a parfumului, fara senzatia grea a unui miros agresiv.',
+          title: '100% inodoră și hipoalergenică',
+          description: 'Fără parfum sintetic — ideală pentru mese festive, restaurante și persoane sensibile, cu opțiunea de a adăuga 2–3 picături de ulei esențial natural.',
           icon: Droplets,
           color: 'text-violet-600',
         },
         {
-          title: 'Mai bland pentru rutina de acasa',
-          description: 'Este o alegere pe care o preferam atunci cand produsul devine parte dintr-un ritual zilnic si nu doar un obiect decorativ.',
+          title: 'Mai blândă pentru rutina de acasă',
+          description: 'Este alegerea sigură atunci când lumânările fac parte din ritualul zilnic al familiei, nu doar din decor.',
           icon: Heart,
           color: 'text-rose-600',
         },
       ],
-      blendTitle: 'Nu doar un ingredient, ci un sistem',
+      blendTitle: 'Nu doar un ingredient, ci un sistem complet',
       blendText:
-        'Performanta unei lumanari bune nu vine dintr-un singur cuvant de pe eticheta. Conteaza raportul dintre ceara, recipient, fitil, volum si modul de utilizare. De aceea construim fiecare produs ca pe un sistem complet, nu ca pe un simplu recipient umplut.',
-      principlesTitle: 'Ce urmarim in fiecare produs',
+        'Performanța unei lumânări curate nu vine dintr-un singur cuvânt de pe etichetă. Contează puritatea cerii din soia, diametrul vasului, grosimea fitilului din bumbac și modul de utilizare. De aceea construim fiecare produs ca pe un sistem reîncărcabil complet.',
+      principlesTitle: 'Ce urmărim în fiecare produs',
       principles: [
-        'o textura stabila si usor de folosit',
-        'o ardere curata si predictibila',
-        'compatibilitate buna cu recipientele refillable',
-        'o experienta eleganta, fara exces vizual sau olfactiv',
+        'o textură perlată stabilă, albă și ușor de turnat',
+        'o ardere curată, fără fum și fără parafină',
+        'compatibilitate cu orice recipient termorezistent reîncărcabil',
+        'o experiență elegantă, 100% fără parfum sintetic',
       ],
       closing:
-        'Cand alegi Atomra, alegi mai mult decat un parfum frumos. Alegi o forma de lumina care respecta spatiul, obiectul si ritmul in care vrei sa traiesti acasa.',
+        'Când alegi Atomra, alegi o lumină naturală din soia care respectă aerul din casa ta, recipientele tale preferate și mediul.',
     },
     hu: {
       seoTitle: 'Novenyi alapu gyertyak | Atomra Home Romania',

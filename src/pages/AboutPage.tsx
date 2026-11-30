@@ -26,9 +26,9 @@ const AboutPage = () => {
     ro: {
       title: 'Despre noi',
       subtitle: 'Povestea din spatele Atomra Home Romania',
-      seoTitle: 'Despre noi | Atomra Home Romania',
+      seoTitle: 'Despre Noi | Povestea Atomra Home Romania',
       seoDescription:
-        'Descoperă povestea Atomra Home Romania, valorile noastre și modul în care construim o experiență mai curată, mai frumoasă și mai sustenabilă pentru iubitorii de lumânări.',
+        'Află povestea Atomra Home Romania și misiunea noastră de a oferi lumânări perlate curate, reîncărcabile și 100% naturale din soia.',
       storyTitle: 'Cum a început',
       storyParagraphs: [
         'Atomra Home Romania a apărut din dorința de a transforma gestul simplu de a aprinde o lumânare într-o experiență mai elegantă, mai sigură și mai sustenabilă.',

@@ -75,6 +75,61 @@
       "permanent": true
     },
     {
+      "source": "/politica-de-retur",
+      "destination": "/refund-policy",
+      "permanent": true
+    },
+    {
+      "source": "/politica-de-confidentialitate",
+      "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/termeni-si-conditii",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/despre-noi",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/colectia-acasa",
+      "destination": "/home-collection",
+      "permanent": true
+    },
+    {
+      "source": "/colectia-evenimente",
+      "destination": "/events-collection",
+      "permanent": true
+    },
+    {
+      "source": "/instructiuni",
+      "destination": "/instructions",
+      "permanent": true
+    },
+    {
+      "source": "/cat-am-nevoie",
+      "destination": "/how-much",
+      "permanent": true
+    },
+    {
+      "source": "/idei-decor",
+      "destination": "/ideas",
+      "permanent": true
+    },
+    {
+      "source": "/angro",
+      "destination": "/wholesale",
+      "permanent": true
+    },
+    {
+      "source": "/de-ce-atomra",
+      "destination": "/why-atomra",
+      "permanent": true
+    },
+    {
       "source": "/cookie-policy",
       "destination": "/privacy-policy",
       "permanent": true

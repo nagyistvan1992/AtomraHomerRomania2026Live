@@ -21,9 +21,9 @@ const WhyAtomraPage = () => {
     ro: {
       title: 'De ce Atomra',
       subtitle: 'Cinci motive pentru care experiența noastră cu ceară perlată este diferită.',
-      seoTitle: 'De ce Atomra | Atomra Home Romania',
+      seoTitle: 'De Ce Atomra? | Ceară Perlată Naturală din Soia',
       seoDescription:
-        'Află de ce lumânările și produsele Atomra sunt diferite: refillabile, curate, premium și gândite pentru decor contemporan.',
+        'Descoperă avantajele sistemului Atomra: 100% ceară de soia, ardere fără fum, fără parfum sintetic, siguranță sporită și zero risipă de vase.',
       features: [
         {
           title: 'Ceară mai curată',
@@ -167,7 +167,7 @@ const WhyAtomraPage = () => {
       <SEOHead
         title={content.seoTitle}
         description={content.seoDescription}
-        keywords="de ce atomra, why atomra, miért atomra, refillable candles, ceară perlată, premium candles"
+        keywords="de ce Atomra, ceară perlată naturală din soia, lumânări reîncărcabile România, ceară de nisip fără fum, lumânări fără parfum"
         url={getSiteUrl('/why-atomra')}
         structuredData={breadcrumbStructuredData}
       />

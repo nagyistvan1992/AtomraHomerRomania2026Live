@@ -15,82 +15,82 @@ const ComingSoonPage = () => {
 
   const content = {
     ro: {
-      title: 'In curand',
+      title: 'În curând',
       subtitle:
-        'Pregatim lansari noi pentru casa, cadouri si colectii sezoniere construite in jurul aceluiasi ritual calm si elegant Atomra.',
+        'Pregătim lansări noi pentru casă, cadouri și colecții sezoniere construite în jurul aceluiași ritual calm și elegant Atomra.',
       description:
-        'Lucram la produse noi, seturi curatoriate si idei de cadou care sa completeze colectia actuala de perle de ceara, recipiente si accesorii.',
-      back: 'Inapoi acasa',
-      upcomingTitle: 'Ce urmeaza',
+        'Lucrăm la produse noi, seturi curatoriate și idei de cadou care să completeze colecția actuală de perle de ceară din soia, recipiente și accesorii.',
+      back: 'Înapoi acasă',
+      upcomingTitle: 'Ce urmează',
       upcomingItems: [
         {
-          title: 'Editii sezoniere',
-          text: 'Colectii gandite pentru sarbatori, seri de vara si decoruri intime de sezon.',
+          title: 'Ediții sezoniere',
+          text: 'Colecții gândite pentru sărbători, seri de vară și decoruri intime de sezon.',
           icon: CalendarDays,
         },
         {
           title: 'Seturi de cadou',
-          text: 'Pachete gata de oferit, cu selectie de perle, fitiluri si recipiente elegante.',
+          text: 'Pachete gata de oferit, cu selecție de perle din soia, fitile și recipiente elegante.',
           icon: Gift,
         },
         {
           title: 'Accente naturale',
-          text: 'Piese inspirate din materiale simple, texturi curate si parfumuri echilibrate.',
+          text: 'Piese inspirate din materiale simple, texturi curate și lumină naturală fără fum.',
           icon: Leaf,
         },
       ],
-      promiseTitle: 'Promisiunea noastra',
+      promiseTitle: 'Promisiunea noastră',
       promise:
-        'Indiferent de colectie, pastram aceleasi principii: ingrediente atent selectate, design calm, reutilizare usoara si o experienta care sa ramana frumoasa si dupa prima ardere.',
-      ctaTitle: 'Vrei sa afli primul?',
+        'Indiferent de colecție, păstrăm aceleași principii: ceară 100% naturală din soia, design calm, reutilizare ușoară și o experiență care rămâne frumoasă și după prima ardere.',
+      ctaTitle: 'Vrei să afli primul?',
       ctaText:
-        'Pana la lansare, poti explora colectiile existente sau ne poti scrie daca ai nevoie de recomandari pentru casa ori evenimente.',
-      shopCta: 'Vezi colectiile',
-      contactCta: 'Contacteaza-ne',
-      seoTitle: 'In curand | Atomra Home Romania',
+        'Până la lansare, poți explora colecțiile existente sau ne poți scrie dacă ai nevoie de recomandări pentru casă ori evenimente.',
+      shopCta: 'Vezi colecțiile',
+      contactCta: 'Contactează-ne',
+      seoTitle: 'În curând | Atomra Home Romania',
       seoDescription:
-        'Afla ce pregateste Atomra Home Romania: colectii noi, seturi de cadou si lansari sezoniere pentru decoruri elegante si reutilizabile.',
+        'Află ce pregătește Atomra Home Romania: colecții noi, seturi de cadou și lansări sezoniere din ceară perlată naturală din soia.',
       seoKeywords:
-        'in curand, colectii noi, lumanari reutilizabile, ceara vegetala, decor elegant, cadouri Atomra',
+        'în curând, colecții noi, lumânări reîncărcabile, ceară din soia, decor elegant, cadouri Atomra',
     },
     hu: {
       title: 'Hamarosan',
       subtitle:
-        'Uj otthoni kollekciokat, ajandekcsomagokat es szezonalis megjeleneseket keszitunk ugyanazzal a letisztult Atomra hangulattal.',
+        'Új otthoni kollekciókat, ajándékcsomagokat és szezonális megjelenéseket készítünk ugyanazzal a letisztult Atomra hangulattal.',
       description:
-        'Uj termekeken, curated szetteken es ajandekotleteken dolgozunk, amelyek jol kiegeszitik a jelenlegi gyongyviasszal, tartokkal es kiegeszitokkel epulo vilagot.',
-      back: 'Vissza a fooldalra',
-      upcomingTitle: 'Mi kovetkezik',
+        'Új termékeken, válogatott szetteken és ajándékötleteken dolgozunk, amelyek jól kiegészítik a jelenlegi szójaviasz gyöngyökből, tartókból és kiegészítőkből álló kínálatot.',
+      back: 'Vissza a főoldalra',
+      upcomingTitle: 'Mi következik',
       upcomingItems: [
         {
-          title: 'Szezonalis kiadasok',
-          text: 'Kollekciok unnepekre, nyari estekre es meghitt szezonalis enteriorokhoz.',
+          title: 'Szezonális kiadások',
+          text: 'Kollekciók ünnepekre, nyári estékre és meghitt szezonális enteriőrökhöz.',
           icon: CalendarDays,
         },
         {
-          title: 'Ajandek szettek',
-          text: 'Atgondolt csomagok viaszgyongyokkel, kanocokkal es elegans tartokkal.',
+          title: 'Ajándékszettek',
+          text: 'Átgondolt csomagok szójaviasz gyöngyökkel, kanócokkal és elegáns tartókkal.',
           icon: Gift,
         },
         {
-          title: 'Termeszetes reszletek',
-          text: 'Egyszeru anyagok, tiszta texturak es finoman kiegyensulyozott hangulatok.',
+          title: 'Természetes részletek',
+          text: 'Egyszerű anyagok, tiszta textúrák és füstmentes, nyugodt gyertyafény.',
           icon: Leaf,
         },
       ],
-      promiseTitle: 'Amit megigerunk',
+      promiseTitle: 'Amit megígérünk',
       promise:
-        'Barmelyik uj kollekcio is erkezzen, ugyanazokat az alapokat tartjuk meg: gondosan valogatott alapanyagok, nyugodt design, konnyu ujratoltes es tartos elmeny.',
-      ctaTitle: 'Szeretnel elsokent ertesulni?',
+        'Bármelyik új kollekció is érkezzen, ugyanazokat az alapokat tartjuk meg: 100% természetes szójaviasz, nyugodt design, könnyű újratöltés és tartós élmény.',
+      ctaTitle: 'Szeretnél elsőként értesülni?',
       ctaText:
-        'A megjelenesig nezd meg aktualis kollekcioinkat, vagy irj nekunk, ha otthoni vagy esemenyes ajanlasra van szukseged.',
-      shopCta: 'Kollekciok megnezese',
+        'A megjelenésig nézd meg aktuális kollekcióinkat, vagy írj nekünk, ha otthoni vagy rendezvényes ajánlásra van szükséged.',
+      shopCta: 'Kollekciók megtekintése',
       contactCta: 'Kapcsolat',
       seoTitle: 'Hamarosan | Atomra Home Romania',
       seoDescription:
-        'Nezd meg, min dolgozik az Atomra Home Romania: uj kollekciok, ajandekszettek es szezonalis megjelenesek elegans, ujratoltheto gyertyavilaghoz.',
+        'Nézd meg, min dolgozik az Atomra Home Romania: új kollekciók, ajándékszettek és szezonális szójaviasz gyöngygyertya megjelenések.',
       seoKeywords:
-        'hamarosan, uj kollekcio, ujratoltheto gyertya, novenyi viasz, elegans dekor, Atomra',
+        'hamarosan, új kollekció, újratölthető gyertya, szójaviasz, elegáns dekor, Atomra',
     },
     en: {
       title: 'Coming Soon',

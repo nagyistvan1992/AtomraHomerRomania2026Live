@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Mail, Phone, MapPin, Send, Clock } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import SEOHead from '../components/SEOHead';
@@ -78,11 +78,11 @@ const ContactPage = () => {
   // Get page title based on language
   const getPageTitle = () => {
     if (language === 'ro') {
-      return 'Contact | Atomra Home Romania';
+      return 'Contact & Comenzi | Atomra Home Romania';
     } else if (language === 'hu') {
-      return 'Kapcsolat | Atomra Home Romania';
+      return 'Kapcsolat & Rendelések | Atomra Home Romania';
     } else {
-      return 'Contact | Atomra Home Romania';
+      return 'Contact & Orders | Atomra Home Romania';
     }
   };
 
@@ -154,8 +154,8 @@ const ContactPage = () => {
     <>
       <SEOHead
         title={getPageTitle()}
-        description="Contactează echipa Atomra Home Romania pentru întrebări despre produse, comenzi sau colaborări. Suntem aici să te ajutăm."
-        keywords="contact, atomra, lumânări, ceară naturală, asistență clienți, întrebări"
+        description="Contactează echipa Atomra Home Romania din Satu Mare pentru comenzi, recomandări de cantitate pentru evenimente sau colaborări HoReCa."
+        keywords="contact Atomra Home Romania, comenzi ceară perlată Satu Mare, lumânări evenimente România, colaborări HoReCa, asistență clienți"
         url={getSiteUrl('/contact')}
         structuredData={contactStructuredData}
       />

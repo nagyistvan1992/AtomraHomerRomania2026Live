@@ -13,16 +13,16 @@ const ScentsPage = () => {
 
   const content = {
     ro: {
-      title: 'Despre parfumurile Atomra',
-      subtitle: 'O privire clară asupra atmosferei pe care vrem să o construim.',
-      seoTitle: 'Parfumurile Atomra | Atomra Home Romania',
+      title: 'Lumânări fără parfum & personalizare cu uleiuri esențiale',
+      subtitle: 'Ceara perlată Atomra este 100% inodoră din natură — dar o poți aromatiza opțional oricând dorești.',
+      seoTitle: 'Lumânări Fără Parfum & Personalizare cu Uleiuri | Atomra',
       seoDescription:
-        'Descoperă cum gândim universul olfactiv Atomra: note curate, combinații elegante și idei pentru personalizarea atmosferei din casa ta.',
+        'De ce ceara noastră perlată este 100% inodoră și cum o poți personaliza opțional cu uleiuri esențiale atunci când dorești aromă.',
       intro:
-        'Pentru noi, parfumul nu este doar un detaliu. Este elementul care schimbă ritmul unei seri, completează decorul și transformă o lumânare într-o stare.',
-      naturalTitle: 'Ce urmărim',
+        'Ceara noastră perlată 100% naturală din soia nu conține parfum sintetic, fiind hipoalergenică și ideală pentru mese festive, restaurante și persoane sensibile. Dacă dorești o notă discretă de aromă, poți adăuga 2–3 picături de ulei esențial natural în jurul fitilului înainte de aprindere.',
+      naturalTitle: 'De ce fără parfum sintetic',
       naturalDescription:
-        'Punem accent pe senzații curate, echilibru și o prezență olfactivă plăcută. Ne interesează parfumurile care completează spațiul, nu îl încarcă.',
+        'Punem accent pe o ardere curată, fără fum și fără mirosuri artificiale care să încarce spațiul. Astfel ai libertate totală: lumină pură la cină sau aromaterapie delicată când vrei relaxare.',
       benefitsTitle: 'Ce ne dorim de la o aromă bună',
       benefits: [
         'Să fie ușor de integrat în viața de zi cu zi',
@@ -247,7 +247,7 @@ const ScentsPage = () => {
       <SEOHead
         title={content.seoTitle}
         description={content.seoDescription}
-        keywords="parfumuri atomra, scents, illatok, candle scents, atmosferă, home fragrance"
+        keywords="lumânări fără parfum, ceară perlată inodoră, ceară din soia uleiuri esențiale, lumânări hipoalergenice România, Atomra Home Romania"
         url={getSiteUrl('/scents')}
       />
 

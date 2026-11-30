@@ -18,76 +18,76 @@ type LegalPageContent = {
 const PAGE_CONTENT: Record<Language, Record<LegalVariant, LegalPageContent>> = {
   ro: {
     privacy: {
-      title: 'Politica de confidentialitate',
-      intro: 'Colectam doar datele necesare pentru procesarea comenzilor, comunicarea cu clientii si livrarea produselor.',
+      title: 'Politica de confidențialitate',
+      intro: 'Colectăm doar datele necesare pentru procesarea comenzilor, comunicarea cu clienții și livrarea produselor.',
       sections: [
         {
           heading: 'Ce date folosim',
-          body: 'Numele, emailul, telefonul, adresa de livrare si detaliile comenzii sunt folosite strict pentru relationarea comerciala si pentru a-ti trimite produsele.'
+          body: 'Numele, emailul, telefonul, adresa de livrare și detaliile comenzii sunt folosite strict pentru relaționarea comercială și pentru a-ți trimite produsele.'
         },
         {
-          heading: 'Cum protejam datele',
-          body: 'Datele sunt tratate confidential, iar accesul la ele este limitat la procesele necesare pentru operarea magazinului, facturare si suport.'
+          heading: 'Cum protejăm datele',
+          body: 'Datele sunt tratate confidențial, iar accesul la ele este limitat la procesele necesare pentru operarea magazinului, facturare și suport.'
         },
         {
-          heading: 'Solicitari legate de date',
-          body: 'Pentru intrebari legate de prelucrarea datelor sau pentru actualizarea informatiilor tale, ne poti contacta direct prin pagina de contact.'
+          heading: 'Solicitări legate de date',
+          body: 'Pentru întrebări legate de prelucrarea datelor sau pentru actualizarea informațiilor tale, ne poți contacta direct prin pagina de contact.'
         }
       ]
     },
     terms: {
-      title: 'Termeni si conditii',
-      intro: 'Prin plasarea unei comenzi pe site, confirmi ca datele oferite sunt corecte si ca ai citit conditiile generale ale procesului de achizitie.',
+      title: 'Termeni și condiții',
+      intro: 'Prin plasarea unei comenzi pe site, confirmi că datele oferite sunt corecte și că ai citit condițiile generale ale procesului de achiziție.',
       sections: [
         {
-          heading: 'Comenzi si livrare',
-          body: 'Comenzile sunt procesate in ordinea primirii, iar termenii de livrare pot varia in functie de disponibilitatea produselor si de localitate.'
+          heading: 'Comenzi și livrare',
+          body: 'Comenzile sunt procesate în ordinea primirii, iar termenii de livrare pot varia în funcție de disponibilitatea produselor și de localitate (de regulă 1–2 zile lucrătoare în România).'
         },
         {
-          heading: 'Preturi si plata',
-          body: 'Preturile afisate pe site sunt exprimate in Lei. Plata se poate face prin metodele active in checkout la momentul plasarii comenzii.'
+          heading: 'Prețuri și plată',
+          body: 'Prețurile afișate pe site sunt exprimate în Lei (RON). Plata se poate face online cu cardul sau la livrare (ramburs), conform opțiunilor active în checkout.'
         },
         {
-          heading: 'Suport clienti',
-          body: 'Daca ai nevoie de clarificari privind o comanda, retur sau disponibilitate, ne poti scrie folosind datele de contact afisate pe site.'
+          heading: 'Suport clienți',
+          body: 'Dacă ai nevoie de clarificări privind o comandă, retur sau disponibilitate, ne poți scrie folosind datele de contact afișate pe site.'
         }
       ]
     }
   },
   hu: {
     privacy: {
-      title: 'Adatvedelmi tajekoztato',
-      intro: 'Csak a rendelesek feldolgozasahoz, az ugyfelkapcsolathoz es a kiszallitas megszervezesehez szukseges adatokat kezeljuk.',
+      title: 'Adatvédelmi tájékoztató',
+      intro: 'Csak a rendelések feldolgozásához, az ügyfélkapcsolathoz és a kiszállítás megszervezéséhez szükséges adatokat kezeljük.',
       sections: [
         {
-          heading: 'Milyen adatokat kezelunk',
-          body: 'A nevet, email-cimet, telefonszamot, szallitasi cimet es a rendeles adatait kizarolag a vasarlas lebonyolitasahoz hasznaljuk.'
+          heading: 'Milyen adatokat kezelünk',
+          body: 'A nevet, email-címet, telefonszámot, szállítási címet és a rendelés adatait kizárólag a vásárlás lebonyolításához használjuk.'
         },
         {
-          heading: 'Adatvedelem',
-          body: 'Az adatokat bizalmasan kezeljuk, es csak azok a folyamatok fernek hozza, amelyek a rendelesek, a szamlazas vagy az ugyfelszolgalat miatt szuksegesek.'
+          heading: 'Adatvédelem',
+          body: 'Az adatokat bizalmasan kezeljük, és csak azok a folyamatok férnek hozzá, amelyek a rendelések, a számlázás vagy az ügyfélszolgálat miatt szükségesek.'
         },
         {
-          heading: 'Kapcsolatfelvetel',
-          body: 'Ha adatkezelessel kapcsolatos kerdesed van, vagy modositani szeretned az adataidat, vedd fel velunk a kapcsolatot az oldalon megadott elerhetosegeken.'
+          heading: 'Kapcsolatfelvétel',
+          body: 'Ha adatkezeléssel kapcsolatos kérdésed van, vagy módosítani szeretnéd az adataidat, vedd fel velünk a kapcsolatot az oldalon megadott elérhetőségeken.'
         }
       ]
     },
     terms: {
-      title: 'Felhasznalasi feltetelek',
-      intro: 'A rendeles elkuldesevel megerosited, hogy a megadott adatok helyesek, es elfogadod a vasarlashoz kapcsolodo altalanos felteteleket.',
+      title: 'Felhasználási feltételek',
+      intro: 'A rendelés elküldésével megerősíted, hogy a megadott adatok helyesek, és elfogadod a vásárláshoz kapcsolódó általános feltételeket.',
       sections: [
         {
-          heading: 'Rendeles es szallitas',
-          body: 'A rendeleseket beerkezesi sorrendben dolgozzuk fel, a szallitasi ido pedig a termekek elerhetosegetol es a celterulettol fugghet.'
+          heading: 'Rendelés és szállítás',
+          body: 'A rendeléseket beérkezési sorrendben dolgozzuk fel, a szállítási idő pedig a termékek elérhetőségétől és a célterülettől függően általában 1–2 munkanap Romániában.'
         },
         {
-          heading: 'Arak es fizetes',
-          body: 'Az oldalon feltuntetett arak Lei penznemben ertendok. A fizetes a checkoutban eppen aktiv modszerekkel tortenik.'
+          heading: 'Árak és fizetés',
+          body: 'Az oldalon feltüntetett árak Lei (RON) pénznemben értendők. A fizetés a pénztárban elérhető módokkal (online kártya vagy utánvét) történik.'
         },
         {
-          heading: 'Ugyfelszolgalat',
-          body: 'Ha kerdesed van a rendeleseddel, az elallassal vagy a keszlettel kapcsolatban, irj nekunk a weboldalon feltuntetett elerhetosegeken.'
+          heading: 'Ügyfélszolgálat',
+          body: 'Ha kérdésed van a rendeléseddel, az elállással vagy a készlettel kapcsolatban, írj nekünk a weboldalon feltüntetett elérhetőségeken.'
         }
       ]
     }

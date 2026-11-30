@@ -15,63 +15,63 @@ const RefillablePage = () => {
 
   const content = {
     ro: {
-      seoTitle: 'Lumanari reincarcabile si reutilizabile | Atomra Home Romania',
+      seoTitle: 'Sistem Reîncărcabil pentru Lumânări | Atomra Home',
       seoDescription:
-        'Descopera cum functioneaza sistemul Atomra reincarcabil: recipient reutilizat, perle de ceara usor de completat si un decor care ramane mereu proaspat.',
+        'Cum funcționează sistemul reîncărcabil Atomra care transformă orice vas din casa ta într-o lumânare elegantă de fiecare dată.',
       seoKeywords:
-        'lumanari reincarcabile, lumanari reutilizabile, ceara perlata, refill decor, Atomra',
-      title: 'Reincarcabile si reutilizabile',
+        'sistem reîncărcabil lumânări, lumânări reutilizabile România, ceară perlată din soia, refill lumânări, Atomra Home Romania',
+      title: 'Lumânări reîncărcabile și reutilizabile',
       subtitle:
-        'Construim un sistem in care recipientul ramane, fitilul se schimba, iar perlele de ceara pot fi completate usor ori de cate ori vrei sa reimprospatezi decorul.',
+        'Construim un sistem în care recipientul rămâne, fitilul se schimbă, iar perlele de ceară din soia pot fi completate ușor ori de câte ori vrei să reîmprospătezi decorul.',
       intro:
-        'Aceasta abordare face produsul mai flexibil, mai economic si mai firesc pentru un stil de viata in care obiectele bune merita pastrate si refolosite.',
-      stepsTitle: 'Cum functioneaza',
+        'Această abordare face lumânarea mai flexibilă, mai economică și mai firească pentru un stil de viață în care obiectele frumoase merită păstrate și refolosite.',
+      stepsTitle: 'Cum funcționează',
       steps: [
         {
           title: 'Alegi recipientul',
-          text: 'Poti folosi un vas din colectiile noastre sau unul pe care il ai deja si care se potriveste stilului tau.',
+          text: 'Poți folosi un pahar din pachetele noastre sau orice vas termorezistent pe care îl ai deja acasă.',
           icon: Sparkles,
         },
         {
-          title: 'Adaugi perlele si fitilul',
-          text: 'Torni cantitatea dorita, fixezi fitilul in zona centrala si pregatesti piesa pentru aprindere.',
+          title: 'Adaugi perlele și fitilul',
+          text: 'Torni cantitatea dorită de ceară perlată din soia, fixezi fitilul în centru și lumânarea este gata de aprins.',
           icon: RefreshCw,
         },
         {
-          title: 'Reimprospatezi oricand',
-          text: 'Dupa utilizare, completezi stratul superior si schimbi fitilul atunci cand este nevoie.',
+          title: 'Reîmprospătezi oricând',
+          text: 'După utilizare și răcire, îndepărtezi discul solidificat, completezi stratul superior și schimbi fitilul când este nevoie.',
           icon: Recycle,
         },
       ],
-      benefitsTitle: 'De ce functioneaza atat de bine',
+      benefitsTitle: 'De ce funcționează atât de bine',
       benefits: [
         {
-          title: 'Mai putina risipa',
-          text: 'Pastrezi recipientul si inlocuiesti doar ce este necesar pentru o noua folosire.',
+          title: 'Mai puțină risipă',
+          text: 'Păstrezi recipientul și înlocuiești doar ceara consumată și fitilul, fără borcane aruncate.',
           icon: Recycle,
         },
         {
-          title: 'Mai multa libertate vizuala',
-          text: 'Poti schimba usor recipientul, inaltimea, culoarea sau stilul general al aranjamentului.',
+          title: 'Mai multă libertate vizuală',
+          text: 'Poți schimba ușor recipientul, înălțimea, forma sau stilul general al aranjamentului de la un sezon la altul.',
           icon: Palette,
         },
         {
-          title: 'Mai bun pe termen lung',
-          text: 'Refill-ul devine, de multe ori, o varianta mai avantajoasa decat cumpararea constanta a unor piese complet noi.',
+          title: 'Mai avantajos pe termen lung',
+          text: 'Reîncărcarea cu ceară perlată din soia oferă un cost mai mic pe oră de ardere față de lumânările clasice turnate.',
           icon: DollarSign,
         },
       ],
       ideasTitle: 'Idei de recipiente',
       ideas: [
         'pahare elegante sau cupe joase pentru dining',
-        'vase de sticla colorata pentru accente luminoase',
-        'boluri ceramice mici pentru colturi cozy',
+        'vase de sticlă colorată pentru accente luminoase',
+        'boluri ceramice mici pentru colțuri cozy',
         'recipiente simple, minimaliste, pentru birou sau baie',
       ],
       closing:
-        'Reincarcabil nu inseamna compromis. Inseamna sa poti pastra partea frumoasa a obiectului si sa reinnoiesti doar ceea ce tine de utilizare.',
+        'Reîncărcabil nu înseamnă compromis. Înseamnă să păstrezi partea frumoasă a obiectului și să reînnoiești doar ceea ce se consumă.',
       primaryCta: 'Vezi toate produsele',
-      secondaryCta: 'Inspiratie pentru acasa',
+      secondaryCta: 'Inspirație pentru acasă',
     },
     hu: {
       seoTitle: 'Ujratoltheto es ujrahasznalhato gyertyak | Atomra Home Romania',

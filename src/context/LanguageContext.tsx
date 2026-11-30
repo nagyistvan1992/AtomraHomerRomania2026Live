@@ -342,6 +342,9 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
   };
 
   useEffect(() => {
+    if (typeof window !== 'undefined' && window.location.pathname === '/homokgyertya-romania') {
+      return;
+    }
     document.documentElement.lang = language;
   }, [language]);
 

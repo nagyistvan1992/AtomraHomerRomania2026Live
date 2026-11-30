@@ -40,6 +40,7 @@ type LanguageContent = {
   messagePlaceholder: string;
   featureTitles: [string, string, string];
   featureDescriptions: [string, string, string];
+  seoTitle: string;
   seoDescription: string;
   seoKeywords: string;
 };
@@ -54,15 +55,15 @@ const WholesalePage = () => {
   const contentByLanguage: Record<'ro' | 'hu' | 'en', LanguageContent> = {
     ro: {
       title: 'Vânzări Angro',
-      subtitle: 'Devino partener Atomra și oferă clienților tăi produse premium din ceară naturală.',
-      description: 'Oferim soluții angro pentru magazine, designeri de interior, organizatori de evenimente și alte afaceri care vor produse curate, premium și memorabile.',
+      subtitle: 'Devino partener Atomra și oferă clienților tăi produse premium din ceară naturală din soia.',
+      description: 'Oferim soluții angro pentru magazine, designeri de interior, organizatori de evenimente, restaurante și hoteluri care vor produse curate, premium și memorabile.',
       benefitsTitle: 'Beneficii pentru Parteneri',
       benefits: [
         'Prețuri competitive pentru comenzi în volum mare',
-        'Produse premium din ceară naturală',
+        'Produse premium din ceară naturală din soia 100%',
         'Opțiuni de personalizare pentru brandul tău',
         'Suport dedicat pentru parteneri',
-        'Livrare rapidă și fiabilă',
+        'Livrare rapidă și fiabilă în toată România',
         'Materiale de marketing și suport comercial'
       ],
       requirementsTitle: 'Cerințe pentru Parteneri',
@@ -103,8 +104,9 @@ const WholesalePage = () => {
         'Livrare rapidă și predictibilă pentru comenzile angro.',
         'Structuri de preț adaptate volumului și tipului de colaborare.'
       ],
-      seoDescription: 'Devino partener Atomra și oferă clienților tăi produse premium din ceară naturală. Contactează-ne pentru oportunități de vânzare angro.',
-      seoKeywords: 'wholesale, vânzări angro, parteneriat, ceară naturală, lumânări, volume mari, business'
+      seoTitle: 'Vânzări Angro, Nunți & HoReCa | Atomra Home Romania',
+      seoDescription: 'Ofertă dedicată pentru organizatori de evenimente, restaurante, hoteluri și florării: ceară perlată din soia la sac și fitile în cantități mari.',
+      seoKeywords: 'vânzări angro ceară perlată, ceară de nisip en-gros România, lumânări nunți HoReCa, ceară naturală din soia sac, parteneriat Atomra'
     },
     hu: {
       title: 'Nagykereskedelem',
@@ -157,17 +159,18 @@ const WholesalePage = () => {
         'Gyors és kiszámítható szállítás nagykereskedelmi megrendelésekhez.',
         'Az együttműködés típusához és a volumenhez igazított árstruktúra.'
       ],
-      seoDescription: 'Lépj partnerségre az Atomrával és kínálj prémium természetes viasztermékeket ügyfeleidnek.',
-      seoKeywords: 'nagykereskedelem, partnerseg, termeszetes viasz, gyertyak, uzleti rendeles'
+      seoTitle: 'Nagykereskedelem, Esküvők & HoReCa | Atomra Home Romania',
+      seoDescription: 'Lépj partnerségre az Atomrával és kínálj prémium természetes szójaviasz termékeket ügyfeleidnek.',
+      seoKeywords: 'nagykereskedelem, partnerség, természetes szójaviasz, gyöngygyertya, üzleti rendelés'
     },
     en: {
       title: 'Wholesale',
-      subtitle: 'Become an Atomra partner and offer premium natural wax products to your customers.',
+      subtitle: 'Become an Atomra partner and offer premium natural soy wax products to your customers.',
       description: 'We provide wholesale solutions for stores, interior designers, event planners, and other businesses looking for clean, premium, memorable products.',
       benefitsTitle: 'Partner Benefits',
       benefits: [
         'Competitive pricing for larger orders',
-        'Premium natural wax products',
+        'Premium natural soy wax products',
         'Customization options for your brand',
         'Dedicated partner support',
         'Fast and reliable shipping',
@@ -211,8 +214,9 @@ const WholesalePage = () => {
         'Fast and predictable delivery for wholesale orders.',
         'Pricing structures adapted to volume and partnership type.'
       ],
-      seoDescription: 'Become an Atomra partner and offer premium natural wax products to your customers.',
-      seoKeywords: 'wholesale, partnership, natural wax, candles, bulk orders, business'
+      seoTitle: 'Wholesale, Weddings & HoReCa | Atomra Home Romania',
+      seoDescription: 'Become an Atomra partner and offer premium natural soy wax products to your customers.',
+      seoKeywords: 'wholesale, partnership, natural soy wax, pearled candles, bulk orders, business'
     }
   };
 
@@ -221,7 +225,7 @@ const WholesalePage = () => {
   return (
     <>
       <SEOHead
-        title={`${content.title} | ${CONTACT_EMAIL}`}
+        title={content.seoTitle}
         description={content.seoDescription}
         keywords={content.seoKeywords}
         url={getSiteUrl('/wholesale')}

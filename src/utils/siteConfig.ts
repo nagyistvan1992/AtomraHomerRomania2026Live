@@ -9,7 +9,7 @@ export const SOCIAL_LINKS = [
   'https://www.instagram.com/atomra_home_romania/',
 ];
 export const BUSINESS_ADDRESS = {
-  streetAddress: 'str. Mesteacanului, nr. 1B',
+  streetAddress: 'Str. Mesteacănului, nr. 1B',
   addressLocality: 'Satu Mare',
   addressRegion: 'Satu Mare',
   addressCountry: 'RO',

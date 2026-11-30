@@ -15,78 +15,78 @@ const InstructionsPage = () => {
 
   const content = {
     ro: {
-      seoTitle: 'Instructiuni | Atomra Home Romania',
+      seoTitle: 'Instrucțiuni de Utilizare Ceară Perlată | Atomra Home',
       seoDescription:
-        'Ghid clar pentru folosirea perlelor de ceara Atomra: pregatirea recipientului, alegerea fitilului, intretinere si siguranta.',
+        'Cum se folosește corect ceara perlată și cum alegi fitilul potrivit (8 cm, 10 cm, 13 cm) pentru o ardere sigură și curată.',
       seoKeywords:
-        'instructiuni lumanari, ceara perlata, ghid fitil, siguranta lumanari, Atomra',
-      title: 'Instructiuni',
+        'instrucțiuni ceară perlată, cum folosești ceara de nisip, ghid alegere fitil, siguranță lumânări din soia, Atomra Home Romania',
+      title: 'Instrucțiuni de utilizare',
       subtitle:
-        'Tot ce ai nevoie pentru a folosi corect sistemul Atomra, de la prima aprindere pana la reimprospatarea recipientului.',
-      howTitle: 'Cum se foloseste',
+        'Tot ce ai nevoie pentru a folosi corect sistemul Atomra, de la prima aprindere până la reîmprospătarea recipientului.',
+      howTitle: 'Cum se folosește',
       steps: [
         {
           title: 'Alege recipientul',
-          text: 'Foloseste un vas rezistent la caldura, curat si complet uscat. Sticla, ceramica si metalul sunt cele mai potrivite alegeri.',
+          text: 'Folosește un vas rezistent la căldură, curat și complet uscat. Sticla, ceramica și metalul sunt cele mai potrivite alegeri.',
           image: getAssetPath('/DSC_2075_710x.webp'),
         },
         {
-          title: 'Adauga perlele de ceara',
-          text: 'Umple recipientul pana la aproximativ 1-2 cm sub marginea superioara, pentru a pastra un aspect elegant si o ardere controlata.',
+          title: 'Adaugă perlele de ceară',
+          text: 'Umple recipientul până la aproximativ 1–2 cm sub marginea superioară, pentru a păstra un aspect elegant și o ardere controlată.',
           image: getAssetPath('/DSC_2075_710x.webp'),
         },
         {
-          title: 'Fixeaza fitilul',
-          text: 'Pozitioneaza fitilul in centru, suficient de adanc incat sa stea stabil, cu aproximativ 1 cm ramas deasupra stratului de ceara.',
+          title: 'Fixează fitilul',
+          text: 'Poziționează fitilul în centru, suficient de adânc încât să stea stabil, cu aproximativ 0,5–1 cm rămas deasupra stratului de ceară.',
           image: getAssetPath('/DSC_2082_710x.webp'),
         },
         {
-          title: 'Aprinde si observa',
-          text: 'La prima folosire, lasa flacara sa creeze un mic bazin uniform in jurul fitilului. Acest lucru ajuta la o experienta mai curata si mai stabila.',
+          title: 'Aprinde și bucură-te de lumină',
+          text: 'La prima folosire, lasă flacăra să creeze un mic bazin uniform în jurul fitilului. După stingere și răcire, discul solidificat se ridică ușor, iar vasul arată ca nou.',
           image: getAssetPath('/regregrg_cedf33bb-8bb4-4797-899b-f9d3cb8f33f7_710x.webp'),
         },
       ],
-      careTitle: 'Intretinere si siguranta',
+      careTitle: 'Întreținere și siguranță',
       careItems: [
-        'Nu lasa niciodata lumanarea aprinsa nesupravegheata.',
-        'Tine recipientul departe de textile, perdele, copii si animale.',
-        'Scurteaza fitilul la aproximativ 5-6 mm inainte de o noua aprindere.',
-        'Lasa recipientul sa se raceasca complet inainte sa il muti sau sa il completezi.',
-        'Daca flacara devine prea mare sau instabila, stinge lumanarea si ajusteaza fitilul.',
+        'Nu lăsa niciodată lumânarea aprinsă nesupravegheată.',
+        'Ține recipientul departe de textile, perdele, copii și animale.',
+        'Scurtează fitilul la aproximativ 5–6 mm înainte de o nouă aprindere.',
+        'Lasă recipientul să se răcească complet înainte să îl muți sau să îl completezi.',
+        'Dacă flacăra devine prea mare sau instabilă, stinge lumânarea și ajustează fitilul.',
       ],
       wickTitle: 'Alegerea fitilului',
       wickIntro:
-        'Dimensiunea fitilului influenteaza direct felul in care se topeste ceara. Ca punct de pornire:',
+        'Dimensiunea fitilului influențează direct diametrul topirii. Recomandările noastre pentru vase termorezistente:',
       wickSizes: [
         {
-          name: 'Fitil mic',
-          description: 'Pentru recipiente de aproximativ 5-8 cm diametru.',
-          note: 'Bun pentru pahare mici, cupe joase sau decor discret.',
+          name: 'Fitil mic (8+ cm)',
+          description: 'Pentru recipiente de minimum 8 cm diametru.',
+          note: 'Ideal pentru pahare mici, cupe joase sau decor discret.',
         },
         {
-          name: 'Fitil mediu',
-          description: 'Pentru recipiente de aproximativ 8-12 cm diametru.',
-          note: 'Alegerea cea mai versatila pentru uz zilnic.',
+          name: 'Fitil mediu (10+ cm)',
+          description: 'Pentru recipiente de minimum 10 cm diametru.',
+          note: 'Alegerea cea mai versatilă pentru uz zilnic și mese festive.',
         },
         {
-          name: 'Fitil mare',
-          description: 'Pentru recipiente de aproximativ 12-15 cm diametru.',
-          note: 'Potrivit pentru vase late sau piese centrale.',
+          name: 'Fitil mare (13+ cm)',
+          description: 'Pentru recipiente de minimum 13 cm diametru.',
+          note: 'Potrivit pentru vase late sau piese centrale de impact.',
         },
       ],
       troubleshootingTitle: 'Probleme frecvente',
       troubleshooting: [
         {
-          issue: 'Flacara este prea mica',
-          solution: 'Verifica daca fitilul este centrat sau incearca o varianta usor mai groasa.',
+          issue: 'Flacăra este prea mică',
+          solution: 'Verifică dacă fitilul este centrat și lasă 5–8 mm deasupra perlelor sau alege un fitil ușor mai gros.',
         },
         {
-          issue: 'Flacara este prea mare',
-          solution: 'Scurteaza fitilul si asigura-te ca recipientul nu este expus la curent.',
+          issue: 'Flacăra este prea mare',
+          solution: 'Scurtează fitilul la 5 mm și asigură-te că recipientul nu este expus la curent de aer.',
         },
         {
-          issue: 'Topirea este neuniforma',
-          solution: 'Repozitioneaza fitilul si, la vase foarte late, foloseste mai multe fitiluri.',
+          issue: 'Topirea este neuniformă',
+          solution: 'Repoziționează fitilul exact în centru și, la vase foarte late, folosește mai multe fitile la minimum 8 cm distanță.',
         },
       ],
     },

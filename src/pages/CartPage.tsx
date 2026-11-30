@@ -18,6 +18,7 @@ type CustomerDetails = {
   email: string;
   phone: string;
   address: string;
+  county: string;
   city: string;
   postalCode: string;
 };
@@ -35,6 +36,7 @@ const loadSavedCustomerDetails = (): CustomerDetails => {
         email: typeof parsed.email === 'string' ? parsed.email : '',
         phone: typeof parsed.phone === 'string' ? parsed.phone : '',
         address: typeof parsed.address === 'string' ? parsed.address : '',
+        county: typeof parsed.county === 'string' ? parsed.county : '',
         city: typeof parsed.city === 'string' ? parsed.city : '',
         postalCode: typeof parsed.postalCode === 'string' ? parsed.postalCode : '',
       };
@@ -47,6 +49,7 @@ const loadSavedCustomerDetails = (): CustomerDetails => {
     email: '',
     phone: '',
     address: '',
+    county: '',
     city: '',
     postalCode: '',
   };
@@ -90,6 +93,7 @@ const DetailsStep = React.memo(({ initialDetails, initialNotes, onBack, onContin
     email: initialDetails.email || saved.email,
     phone: initialDetails.phone || saved.phone,
     address: initialDetails.address || saved.address,
+    county: initialDetails.county || saved.county,
     city: initialDetails.city || saved.city,
     postalCode: initialDetails.postalCode || saved.postalCode,
   }));
@@ -111,6 +115,7 @@ const DetailsStep = React.memo(({ initialDetails, initialNotes, onBack, onContin
     draftDetails.email.trim().length > 0 &&
     draftDetails.phone.trim().length > 0 &&
     draftDetails.address.trim().length > 0 &&
+    draftDetails.county.trim().length > 0 &&
     draftDetails.city.trim().length > 0;
 
   return (
@@ -166,7 +171,7 @@ const DetailsStep = React.memo(({ initialDetails, initialNotes, onBack, onContin
               onChange={(e) => updateField('phone', e.target.value)}
               className="w-full px-4 py-3 border border-slate-200 rounded-md focus:ring-1 focus:ring-slate-400 focus:border-slate-400 font-light text-slate-800"
               required
-              placeholder="Numărul de telefon"
+              placeholder="ex: 0751 801 025"
             />
           </div>
 
@@ -184,10 +189,24 @@ const DetailsStep = React.memo(({ initialDetails, initialNotes, onBack, onContin
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-2">
-                Oraș *
+                Județ *
+              </label>
+              <input
+                type="text"
+                value={draftDetails.county}
+                onChange={(e) => updateField('county', e.target.value)}
+                className="w-full px-4 py-3 border border-slate-200 rounded-md focus:ring-1 focus:ring-slate-400 focus:border-slate-400 font-light text-slate-800"
+                required
+                placeholder="ex: Satu Mare, Cluj"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-2">
+                Localitate / Oraș *
               </label>
               <input
                 type="text"
@@ -195,21 +214,20 @@ const DetailsStep = React.memo(({ initialDetails, initialNotes, onBack, onContin
                 onChange={(e) => updateField('city', e.target.value)}
                 className="w-full px-4 py-3 border border-slate-200 rounded-md focus:ring-1 focus:ring-slate-400 focus:border-slate-400 font-light text-slate-800"
                 required
-                placeholder="Orașul"
+                placeholder="Localitatea"
               />
             </div>
 
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-2">
-                Cod poștal *
+                Cod poștal
               </label>
               <input
                 type="text"
                 value={draftDetails.postalCode}
                 onChange={(e) => updateField('postalCode', e.target.value)}
                 className="w-full px-4 py-3 border border-slate-200 rounded-md focus:ring-1 focus:ring-slate-400 focus:border-slate-400 font-light text-slate-800"
-                required
-                placeholder="Codul poștal"
+                placeholder="ex: 440120"
               />
             </div>
           </div>
@@ -370,9 +388,13 @@ const CartPage = () => {
     email: customerDetails.email.trim(),
     phone: customerDetails.phone.trim(),
     address: customerDetails.address.trim(),
+    county: customerDetails.county.trim(),
     city: customerDetails.city.trim(),
     postalCode: customerDetails.postalCode.trim() || '000000',
   });
+
+  const formatCityWithCounty = (city: string, county: string) =>
+    county ? `${city}, jud. ${county}` : city;
 
   const sanitizeOrderItems = () =>
     state.items.map((item) => ({
@@ -408,6 +430,7 @@ const CartPage = () => {
 
   const sendOrderEmails = async (orderNum: string, explicitDetails?: CustomerDetails) => {
     const details = explicitDetails || sanitizeCustomerDetails();
+    const formattedCity = formatCityWithCounty(details.city, details.county);
     const emailPayload = {
       orderData: {
         orderId: orderNum,
@@ -415,7 +438,7 @@ const CartPage = () => {
         customerName: details.name,
         customerEmail: details.email,
         customerPhone: details.phone,
-        customerAddress: `${details.address}, ${details.city}, ${details.postalCode}`,
+        customerAddress: `${details.address}, ${formattedCity}, ${details.postalCode}`,
         items: sanitizeOrderItems().map(item => ({
           name: item.name,
           quantity: item.quantity,
@@ -465,7 +488,7 @@ const CartPage = () => {
         customer_email: details.email,
         customer_phone: details.phone,
         customer_address: details.address,
-        customer_city: details.city,
+        customer_city: formatCityWithCounty(details.city, details.county),
         customer_postal_code: details.postalCode,
         items: sanitizeOrderItems(),
         subtotal: subtotalAmount,
@@ -1051,8 +1074,11 @@ const CartPage = () => {
               <p><span className="text-slate-500">Email:</span> {customerDetails.email}</p>
               <p><span className="text-slate-500">Telefon:</span> {customerDetails.phone}</p>
               <p><span className="text-slate-500">Adresa:</span> {customerDetails.address}</p>
-              <p><span className="text-slate-500">Oraș:</span> {customerDetails.city}, {customerDetails.postalCode}</p>
-              <p><span className="text-slate-500">Metoda de plată:</span> {paymentMethod === 'cod' ? 'Plata la livrare' : 'Card'}</p>
+              {customerDetails.county && (
+                <p><span className="text-slate-500">Județ:</span> {customerDetails.county}</p>
+              )}
+              <p><span className="text-slate-500">Localitate:</span> {customerDetails.city}{customerDetails.postalCode ? `, ${customerDetails.postalCode}` : ''}</p>
+              <p><span className="text-slate-500">Metoda de plată:</span> {paymentMethod === 'cod' ? 'Plată la livrare (Ramburs)' : 'Plată cu cardul online'}</p>
             </div>
           </motion.div>
           
