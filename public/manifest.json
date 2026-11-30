@@ -1,21 +1,21 @@
 {
   "name": "Atomra Home Romania",
   "short_name": "Atomra",
-  "description": "Refillable candles powered by wax pearls. Clean, eco-friendly, customizable.",
-  "start_url": ".",
+  "description": "Lumânări perlate reîncărcabile din ceară naturală de soia. Curate, fără parfum sintetic, reutilizabile.",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#1e293b",
+  "theme_color": "#1e1b18",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "AtomraICON WHITE TRANSP.png",
+      "src": "/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "AtomraICON WHITE TRANSP.png",
+      "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"

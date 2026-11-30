@@ -28,7 +28,7 @@ const RefillableGuidePage = () => {
   }, []);
 
   const structuredData = `[${generateBreadcrumbStructuredData([
-    { name: 'Home', url: getSiteUrl('/') },
+    { name: 'Acasă', url: getSiteUrl('/') },
     { name: 'Ghid', url: getSiteUrl('/ghid/cum-functioneaza-lumanarile-refillabile') },
     {
       name: 'Cum funcționează lumânările refillabile',

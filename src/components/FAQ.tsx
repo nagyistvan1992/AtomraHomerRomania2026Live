@@ -1,42 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { getFaqItems } from '../data/faq';
 
 const FAQ = () => {
-  const [openItems, setOpenItems] = useState<number[]>([]);
-  const [visibleItems, setVisibleItems] = useState<boolean[]>([]);
-  const sectionRef = useRef<HTMLDivElement>(null);
   const { language } = useLanguage();
   const faqItems = getFaqItems(language);
-  const faqItemCount = faqItems.length;
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            Array.from({ length: faqItemCount }).forEach((_, index) => {
-              setTimeout(() => {
-                setVisibleItems((prev) => {
-                  const next = [...prev];
-                  next[index] = true;
-                  return next;
-                });
-              }, index * 100);
-            });
-          }
-        });
-      },
-      { threshold: 0.2 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, [faqItemCount]);
+  const [openItems, setOpenItems] = useState<number[]>(() => (faqItems[0] ? [faqItems[0].id] : []));
 
   const toggleItem = (id: number) => {
     setOpenItems((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
@@ -72,7 +42,7 @@ const FAQ = () => {
   const contactText = getContactText();
 
   return (
-    <section className="py-20 sm:py-24 lg:py-32 luxury-section-light" ref={sectionRef}>
+    <section className="py-20 sm:py-24 lg:py-32 luxury-section-light">
       <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12">
         <div className="text-center mb-16 sm:mb-20">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extralight text-slate-900 mb-6 tracking-tight">
@@ -85,47 +55,52 @@ const FAQ = () => {
           <div className="w-16 h-px bg-slate-300 mx-auto mb-6"></div>
           <p className="text-lg text-slate-600 max-w-2xl mx-auto font-light leading-relaxed">
             {language === 'ro'
-              ? 'Găsește răspunsuri la cele mai frecvente întrebări despre produsele Atomra și experiența noastră refillabilă.'
+              ? 'Găsește răspunsuri la cele mai frecvente întrebări despre ceara perlată din soia Atomra și sistemul nostru reîncărcabil.'
               : language === 'hu'
                 ? 'Találj válaszokat a leggyakoribb kérdésekre az Atomra termékekről és az újratölthető rendszerről.'
-                : 'Find answers to the most common questions about Atomra candles and our eco-friendly products.'}
+                : 'Find answers to the most common questions about Atomra pearled soy wax candles and our refillable system.'}
           </p>
         </div>
 
         <div className="space-y-4">
-          {faqItems.map((item, index) => (
-            <div
-              key={item.id}
-              className={`luxury-card rounded-lg overflow-hidden transition-all duration-700 ${
-                visibleItems[index] ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-              }`}
-              style={{ transitionDelay: `${index * 80}ms` }}
-            >
-              <button
-                className="w-full px-6 py-5 text-left flex items-center justify-between hover:bg-white/40 transition-colors duration-300"
-                onClick={() => toggleItem(item.id)}
-                aria-expanded={openItems.includes(item.id)}
-              >
-                <div className="flex items-center gap-4">
-                  <span className="text-xl" aria-hidden="true">
-                    {item.icon}
-                  </span>
-                  <span className="text-base sm:text-lg font-light text-slate-900">{item.question}</span>
-                </div>
-                {openItems.includes(item.id) ? (
-                  <ChevronUp className="text-slate-500" size={18} />
-                ) : (
-                  <ChevronDown className="text-slate-500" size={18} />
-                )}
-              </button>
+          {faqItems.map((item) => {
+            const isOpen = openItems.includes(item.id);
+            const panelId = `faq-answer-${item.id}`;
 
-              {openItems.includes(item.id) && (
-                <div className="px-6 pb-6">
+            return (
+              <div
+                key={item.id}
+                className="luxury-card rounded-lg overflow-hidden transition-all duration-300"
+              >
+                <button
+                  type="button"
+                  className="w-full px-6 py-5 text-left flex items-center justify-between hover:bg-white/40 transition-colors duration-300"
+                  onClick={() => toggleItem(item.id)}
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                >
+                  <div className="flex items-center gap-4">
+                    <span className="text-xl" aria-hidden="true">
+                      {item.icon}
+                    </span>
+                    <span className="text-base sm:text-lg font-light text-slate-900">{item.question}</span>
+                  </div>
+                  {isOpen ? (
+                    <ChevronUp className="text-slate-500 flex-shrink-0" size={18} />
+                  ) : (
+                    <ChevronDown className="text-slate-500 flex-shrink-0" size={18} />
+                  )}
+                </button>
+
+                <div
+                  id={panelId}
+                  className={isOpen ? 'px-6 pb-6 block' : 'hidden'}
+                >
                   <p className="pl-10 text-sm sm:text-base font-light leading-7 text-slate-600">{item.answer}</p>
                 </div>
-              )}
-            </div>
-          ))}
+              </div>
+            );
+          })}
         </div>
 
         <div className="mt-12 luxury-card rounded-lg p-8 text-center">

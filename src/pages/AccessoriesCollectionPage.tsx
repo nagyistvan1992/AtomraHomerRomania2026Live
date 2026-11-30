@@ -9,77 +9,34 @@ import AddToCartButton from '../components/AddToCartButton';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getPlaceholderImage, getPreferredImage } from '../utils/imageSources';
 import { getSiteUrl } from '../utils/siteConfig';
-import { generateBreadcrumbStructuredData } from '../utils/seoUtils';
+import { generateBreadcrumbStructuredData, generateItemListStructuredData } from '../utils/seoUtils';
 import type { CatalogProduct as Product } from '../data/catalog';
 
 const AccessoriesCollectionPage = () => {
-  const breadcrumbStructuredData = generateBreadcrumbStructuredData([
-    { name: 'Home', url: getSiteUrl('/') },
-    { name: 'Accesorii', url: getSiteUrl('/accesorii') },
-  ]);
-  const [visibleProducts, setVisibleProducts] = useState<boolean[]>([]);
-  const [accessories, setAccessories] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const initialProducts = getCatalogProductsByCategory('accessories') as Product[];
+  const [accessories] = useState<Product[]>(initialProducts);
+  const [visibleProducts] = useState<boolean[]>(() => new Array(initialProducts.length).fill(true));
+  const [loading] = useState(false);
+  const [error] = useState<string | null>(null);
   const [hoveredProduct, setHoveredProduct] = useState<string | null>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
   useLanguage();
 
-  // Scroll to top when component mounts
+  const structuredData = `[${generateBreadcrumbStructuredData([
+    { name: 'Acasă', url: getSiteUrl('/') },
+    { name: 'Accesorii & Fitile', url: getSiteUrl('/accesorii') },
+  ])},${generateItemListStructuredData(
+    'Fitile și Accesorii pentru Lumânări Perlate',
+    accessories.map((product) => ({
+      name: product.name,
+      url: getSiteUrl(`/product/${product.slug}`),
+      image: getPreferredImage(product.images, getPlaceholderImage()),
+    }))
+  )}]`;
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
-
-  useEffect(() => {
-    const fetchAccessories = async () => {
-      try {
-        setLoading(true);
-        setError(null);
-        const uniqueProducts = getCatalogProductsByCategory('accessories') as Product[];
-
-        setAccessories([]);
-        setTimeout(() => {
-          setAccessories(uniqueProducts);
-          setVisibleProducts(new Array(uniqueProducts.length).fill(false));
-        }, 10);
-      } catch (err) {
-        console.error('Error loading accessories collection:', err);
-        setError('Failed to load products');
-        setAccessories([]);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchAccessories();
-  }, []);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            accessories.forEach((_, index) => {
-              setTimeout(() => {
-                setVisibleProducts(prev => {
-                  const newVisible = [...prev];
-                  newVisible[index] = true;
-                  return newVisible;
-                });
-              }, index * 60);
-            });
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, [accessories]);
 
   const renderStars = (rating: number) => {
     return (
@@ -104,18 +61,7 @@ const AccessoriesCollectionPage = () => {
   if (loading) {
     return (
       <div className="luxury-page-bg luxury-floating-elements min-h-screen pt-32 sm:pt-36 md:pt-40 lg:pt-44">
-        <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-          <div className="absolute top-32 left-16 w-1 h-1 bg-slate-300/20 rounded-full animate-luxury-float"></div>
-          <div className="absolute top-48 right-24 w-0.5 h-0.5 bg-slate-200/30 rounded-full animate-luxury-float" style={{ animationDelay: '2s' }}></div>
-          <div className="absolute bottom-32 left-1/4 w-0.5 h-0.5 bg-slate-300/25 rounded-full animate-luxury-float" style={{ animationDelay: '4s' }}></div>
-          <div className="absolute bottom-48 right-1/4 w-1 h-1 bg-slate-200/20 rounded-full animate-luxury-float" style={{ animationDelay: '1s' }}></div>
-        </div>
-        
         <div className="flex items-center justify-center h-64">
-          <div className="w-20 h-20 relative">
-            <div className="absolute inset-0 rounded-full border-t-2 border-slate-200 animate-spin"></div>
-            <div className="absolute inset-0 rounded-full border-t-2 border-l-2 border-slate-800 animate-spin"></div>
-          </div>
           <p className="mt-4 text-slate-600 font-light">Se încarcă produsele...</p>
         </div>
       </div>
@@ -148,54 +94,44 @@ const AccessoriesCollectionPage = () => {
   return (
     <>
       <SEOHead
-        title="Accesorii pentru lumânări | Atomra Home Romania"
-        description="Descoperă accesoriile noastre premium pentru lumânări din ceară naturală. Tot ce ai nevoie pentru a întreține și a completa experiența Atomra."
-        keywords="accesorii lumânări, fitile, recipiente, ustensile lumânări, întreținere lumânări"
+        title="Fitile din Bumbac & Accesorii Lumânări Perlate | Atomra"
+        description="Fitile pre-cerate din bumbac natural (mici, medii, mari — seturi de 20 buc) pentru lumânări perlate din ceară de soia. Ardere stabilă 15–20 ore per fitil."
+        keywords="fitile lumânări perlate, fitile ceară de nisip, fitile bumbac precerate, accesorii lumânări reîncărcabile"
         url={getSiteUrl('/accesorii')}
-        structuredData={breadcrumbStructuredData}
+        structuredData={structuredData}
       />
-      
+
       <div className="luxury-page-bg luxury-floating-elements min-h-screen">
-        {/* Luxury floating decorative elements */}
         <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
           <div className="absolute top-32 left-16 w-1 h-1 bg-slate-300/20 rounded-full animate-luxury-float"></div>
           <div className="absolute top-48 right-24 w-0.5 h-0.5 bg-slate-200/30 rounded-full animate-luxury-float" style={{ animationDelay: '2s' }}></div>
           <div className="absolute bottom-32 left-1/4 w-0.5 h-0.5 bg-slate-300/25 rounded-full animate-luxury-float" style={{ animationDelay: '4s' }}></div>
           <div className="absolute bottom-48 right-1/4 w-1 h-1 bg-slate-200/20 rounded-full animate-luxury-float" style={{ animationDelay: '1s' }}></div>
         </div>
-      
+
         <div className="pt-32 sm:pt-36 md:pt-40 lg:pt-44 relative z-10">
-          {/* Header Section */} 
           <section className="py-6 sm:py-8 bg-white">
             <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
               <div className="mb-6">
-                <Link  
-                  to="/"  
-                  className="flex items-center space-x-2 text-slate-600 hover:text-slate-800 transition-colors duration-200 group" 
-                  onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} 
-                > 
+                <Link
+                  to="/"
+                  className="flex items-center space-x-2 text-slate-600 hover:text-slate-800 transition-colors duration-200 group"
+                  onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                >
                   <ArrowLeft size={18} strokeWidth={1.5} className="group-hover:-translate-x-1 transition-transform duration-200" />
                   <span className="font-light">Înapoi la pagina principală</span>
-                </Link> 
+                </Link>
               </div>
-            
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="text-center mb-12"
-              >
-                <motion.h1 
-                  className="text-3xl sm:text-4xl lg:text-5xl font-extralight text-slate-900 mb-4 tracking-tight"
-                >
-                  Accesorii
-                </motion.h1>
+
+              <div className="text-center mb-12">
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extralight text-slate-900 mb-4 tracking-tight">
+                  Fitile și Accesorii pentru Lumânări Perlate
+                </h1>
                 <div className="w-16 h-px bg-slate-300 mx-auto mb-4"></div>
                 <p className="text-lg text-slate-600 max-w-2xl mx-auto font-light leading-relaxed">
-                  Unelte și recipiente esențiale pentru a-ți completa experiența cu lumânările.
-                  Tot ce ai nevoie pentru a întreține și a pune frumos în valoare produsele Atomra.
+                  Fitile pre-cerate din bumbac natural în 3 grosimi (pentru vase de 8 cm, 10 cm și 13+ cm), compatibile cu toată gama de ceară perlată din soia Atomra.
                 </p>
-              </motion.div>
+              </div>
             </div>
           </section>
 

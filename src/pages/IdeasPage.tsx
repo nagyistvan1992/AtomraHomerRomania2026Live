@@ -34,7 +34,7 @@ const galleryImages = [
 const IdeasPage = () => {
   const { language } = useLanguage();
   const breadcrumbStructuredData = generateBreadcrumbStructuredData([
-    { name: 'Home', url: getSiteUrl('/') },
+    { name: 'Acasă', url: getSiteUrl('/') },
     { name: 'Idei si inspiratie', url: getSiteUrl('/ideas') },
   ]);
 
@@ -208,7 +208,7 @@ const IdeasPage = () => {
           <section className="luxury-section-light py-6 sm:py-8">
             <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 text-center">
               <motion.h1
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 0 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
                 className="mb-6 text-4xl font-extralight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl"

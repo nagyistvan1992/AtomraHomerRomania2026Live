@@ -28,7 +28,7 @@ const HandmadeCandlesLandingPage = () => {
   }, []);
 
   const structuredData = `[${generateBreadcrumbStructuredData([
-    { name: 'Home', url: getSiteUrl('/') },
+    { name: 'Acasă', url: getSiteUrl('/') },
     { name: 'Lumanari handmade', url: getSiteUrl('/lumanari-handmade') },
   ])},${generateFAQStructuredData(faqItems)}]`;
 

@@ -2,25 +2,40 @@
 <html lang="ro">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="%BASE_URL%AtomraICON WHITE TRANSP.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1e1b18" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    
-    <link rel="dns-prefetch" href="//api.stripe.com">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,300;0,400;0,600;1,400&display=swap" media="print" onload="this.media='all'">
+    <meta name="apple-mobile-web-app-title" content="Atomra" />
+
+    <!-- Favicons & PWA Manifest -->
+    <link rel="icon" href="%BASE_URL%favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="48x48" href="%BASE_URL%favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%apple-touch-icon.png" />
+    <link rel="manifest" href="%BASE_URL%manifest.json" />
+
+    <link rel="dns-prefetch" href="//api.stripe.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,300;0,400;0,600;1,400&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
     <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,300;0,400;0,600;1,400&display=swap">
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,300;0,400;0,600;1,400&display=swap"
+      />
     </noscript>
 
     <!-- Critical CSS inline -->
     <style>
-      /* Critical above-the-fold styles */
-      body { 
-        margin: 0; 
-        font-family: 'Noto Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      body {
+        margin: 0;
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         line-height: 1.6;
         color: #1e293b;
         background: #ffffff;
@@ -28,8 +43,7 @@
         -moz-osx-font-smoothing: grayscale;
         text-rendering: optimizeLegibility;
       }
-      
-      /* Critical layout styles */
+
       .hero-section {
         min-height: 100vh;
         display: flex;
@@ -38,7 +52,7 @@
         position: relative;
         overflow: hidden;
       }
-      
+
       .header {
         position: fixed;
         top: 32px;
@@ -48,62 +62,85 @@
         backdrop-filter: blur(32px);
         -webkit-backdrop-filter: blur(32px);
       }
-      
-      /* Prevent layout shift */
+
       img {
         max-width: 100%;
         height: auto;
       }
-      
     </style>
-    
-    <title>Atomra Home Romania | Lumânări reîncărcabile din ceară naturală</title>
-    <meta name="description" content="Descoperă lumânările reîncărcabile Atomra din ceară naturală. Produse elegante pentru casă, evenimente și cadouri parfumate." />
-    
+
+    <title>Atomra Home Romania | Ceară Perlată din Soia &amp; Lumânări Perlate</title>
+    <meta
+      name="description"
+      content="Descoperă ceara perlată 100% naturală din soia Atomra. Lumânări perlate reîncărcabile, fără parfum și fără fum, pentru casă, cadouri și evenimente. Livrare rapidă în România."
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+
     <!-- Open Graph -->
-    <meta property="og:title" content="Atomra Home Romania | Lumânări reîncărcabile din ceară naturală" />
-    <meta property="og:description" content="Descoperă lumânările reîncărcabile Atomra din ceară naturală. Produse elegante pentru casă, evenimente și cadouri parfumate." />
-    <meta property="og:image" content="https://www.atomrahomeromania.ro/photoshoot-image%20(11).webp" />
-    <meta property="og:url" content="https://www.atomrahomeromania.ro" />
+    <meta property="og:title" content="Atomra Home Romania | Ceară Perlată din Soia &amp; Lumânări Perlate" />
+    <meta
+      property="og:description"
+      content="Descoperă ceara perlată 100% naturală din soia Atomra. Lumânări perlate reîncărcabile, fără parfum și fără fum, pentru casă, cadouri și evenimente."
+    />
+    <meta property="og:image" content="https://www.atomrahomeromania.ro/og-default.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Atomra Home Romania - Ceară perlată naturală din soia și lumânări reîncărcabile" />
+    <meta property="og:url" content="https://www.atomrahomeromania.ro/" />
     <meta property="og:type" content="website" />
-    
+    <meta property="og:site_name" content="Atomra Home Romania" />
+    <meta property="og:locale" content="ro_RO" />
+
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Atomra Home Romania | Lumânări reîncărcabile din ceară naturală" />
-    <meta name="twitter:description" content="Descoperă lumânările reîncărcabile Atomra din ceară naturală. Produse elegante pentru casă, evenimente și cadouri parfumate." />
-    <meta name="twitter:image" content="https://www.atomrahomeromania.ro/photoshoot-image%20(11).webp" />
-    
+    <meta name="twitter:title" content="Atomra Home Romania | Ceară Perlată din Soia &amp; Lumânări Perlate" />
+    <meta
+      name="twitter:description"
+      content="Descoperă ceara perlată 100% naturală din soia Atomra. Lumânări perlate reîncărcabile, fără parfum și fără fum, pentru casă, cadouri și evenimente."
+    />
+    <meta name="twitter:image" content="https://www.atomrahomeromania.ro/og-default.jpg" />
+    <meta name="twitter:image:alt" content="Atomra Home Romania - Ceară perlată naturală din soia" />
+
+    <!-- Canonical & Hreflang -->
+    <link rel="canonical" href="https://www.atomrahomeromania.ro/" />
+    <link rel="alternate" hreflang="ro" href="https://www.atomrahomeromania.ro/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.atomrahomeromania.ro/" />
+
     <!-- Structured Data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "OnlineStore",
-      "name": "Atomra Home Romania",
-      "description": "Magazin online de ceară perlată naturală și lumânări reîncărcabile fără parfum.",
-      "url": "https://www.atomrahomeromania.ro",
-      "logo": "https://www.atomrahomeromania.ro/AtomraICON%20WHITE%20TRANSP.png",
-      "image": "https://www.atomrahomeromania.ro/photoshoot-image%20(11).webp",
-      "currenciesAccepted": "RON",
-      "paymentAccepted": "Cash, Credit Card",
-      "priceRange": "$$",
-      "areaServed": {
-        "@type": "Country",
-        "name": "Romania"
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Satu Mare",
-        "addressCountry": "RO"
+    <script type="application/ld+json" data-atomra-seo-ld="true">
+      {
+        "@context": "https://schema.org",
+        "@type": "OnlineStore",
+        "name": "Atomra Home Romania",
+        "description": "Magazin online oficial din România pentru ceară perlată naturală din soia, ceară de nisip și lumânări perlate reîncărcabile fără parfum.",
+        "url": "https://www.atomrahomeromania.ro/",
+        "logo": "https://www.atomrahomeromania.ro/icon-512.png",
+        "image": "https://www.atomrahomeromania.ro/og-default.jpg",
+        "email": "atomrahomeromania@gmail.com",
+        "telephone": "+40751801025",
+        "currenciesAccepted": "RON",
+        "paymentAccepted": "Cash, Credit Card",
+        "priceRange": "$$",
+        "areaServed": {
+          "@type": "Country",
+          "name": "Romania"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "str. Mesteacanului, nr. 1B",
+          "addressLocality": "Satu Mare",
+          "addressRegion": "Satu Mare",
+          "addressCountry": "RO"
+        },
+        "sameAs": [
+          "https://www.facebook.com/profile.php?id=61561996989234",
+          "https://www.instagram.com/atomra_home_romania/"
+        ]
       }
-    }
     </script>
-    
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://www.atomrahomeromania.ro" />
-    
-    <!-- Alternate language versions -->
-    <link rel="alternate" hrefLang="ro" href="https://www.atomrahomeromania.ro" />
-    <link rel="alternate" hrefLang="x-default" href="https://www.atomrahomeromania.ro" />
   </head>
   <body>
     <div id="root"></div>

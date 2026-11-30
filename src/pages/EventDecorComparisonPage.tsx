@@ -28,7 +28,7 @@ const EventDecorComparisonPage = () => {
   }, []);
 
   const structuredData = `[${generateBreadcrumbStructuredData([
-    { name: 'Home', url: getSiteUrl('/') },
+    { name: 'Acasă', url: getSiteUrl('/') },
     { name: 'Comparație', url: getSiteUrl('/comparatie/decor-eveniment-cu-lumanari-refillabile') },
     {
       name: 'Decor eveniment cu lumânări refillabile',

@@ -10,6 +10,7 @@ import { getPlaceholderImage, getPreferredImage } from '../utils/imageSources';
 import { getCatalogCategories, getCatalogProducts } from '../lib/catalog';
 import type { CatalogProduct as Product } from '../data/catalog';
 import { getSiteUrl } from '../utils/siteConfig';
+import { generateBreadcrumbStructuredData, generateItemListStructuredData } from '../utils/seoUtils';
 
 const AllProductsPage = () => {
   const [visibleProducts, setVisibleProducts] = useState<boolean[]>([]);
@@ -202,13 +203,26 @@ const AllProductsPage = () => {
     );
   }
 
+  const catalogStructuredData = `[${generateBreadcrumbStructuredData([
+    { name: 'Acasă', url: getSiteUrl('/') },
+    { name: 'Toate produsele', url: getSiteUrl('/toate-produsele') },
+  ])},${generateItemListStructuredData(
+    'Catalog complet Atomra Home Romania',
+    products.map((product) => ({
+      name: product.name,
+      url: getSiteUrl(`/product/${product.slug}`),
+      image: getPreferredImage(product.images, getPlaceholderImage()),
+    }))
+  )}]`;
+
   return (
     <>
       <SEOHead
-        title="Toate produsele | Lumânări din ceară naturală | Atomra Home Romania"
-        description="Descoperă întreaga noastră colecție de lumânări din ceară naturală și accesorii premium. Produse personalizabile, elegante și sustenabile pentru orice ocazie."
-        keywords="lumânări, ceară naturală, ceară de soia, lumânări reîncărcabile, lumânări ecologice, lumânări personalizabile, accesorii lumânări"
+        title="Toate Produsele | Ceară Perlată din Soia & Fitile | Atomra"
+        description="Descoperă întreaga gamă Atomra Home Romania: ceară de nisip 100% naturală din soia, pachete cadou cu pahar decorativ, sac 4.5 kg pentru evenimente și fitile din bumbac."
+        keywords="ceară perlată, ceară de nisip, lumânări perlate, ceară naturală din soia, lumânări reîncărcabile, fitile lumânări"
         url={getSiteUrl('/toate-produsele')}
+        structuredData={catalogStructuredData}
       />
       
       <div className="luxury-page-bg luxury-floating-elements min-h-screen">

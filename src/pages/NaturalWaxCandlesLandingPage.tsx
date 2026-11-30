@@ -28,7 +28,7 @@ const NaturalWaxCandlesLandingPage = () => {
   }, []);
 
   const structuredData = `[${generateBreadcrumbStructuredData([
-    { name: 'Home', url: getSiteUrl('/') },
+    { name: 'Acasă', url: getSiteUrl('/') },
     { name: 'Lumanari naturale din ceara de soia', url: getSiteUrl('/lumanari-ceara-naturala') },
   ])},${generateFAQStructuredData(faqItems)}]`;
 

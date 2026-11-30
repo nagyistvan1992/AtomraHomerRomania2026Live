@@ -28,7 +28,7 @@ const SandWaxLandingPage = () => {
   }, []);
 
   const structuredData = `[${generateBreadcrumbStructuredData([
-    { name: 'Home', url: getSiteUrl('/') },
+    { name: 'Acasă', url: getSiteUrl('/') },
     { name: 'Ceară de nisip', url: getSiteUrl('/ceara-de-nisip') },
   ])},${generateFAQStructuredData(faqItems)}]`;
 

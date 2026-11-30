@@ -21,13 +21,36 @@ const CookieBanner: React.FC = () => {
     marketing: false,
   });
 
+  const updateConsentSignals = (prefs: CookiePreferences) => {
+    const win = window as Window & {
+      gtag?: (...args: unknown[]) => void;
+      dataLayer?: unknown[];
+    };
+
+    if (typeof win.gtag === 'function') {
+      win.gtag('consent', 'update', {
+        analytics_storage: prefs.analytics ? 'granted' : 'denied',
+        ad_storage: prefs.marketing ? 'granted' : 'denied',
+        ad_user_data: prefs.marketing ? 'granted' : 'denied',
+        ad_personalization: prefs.marketing ? 'granted' : 'denied',
+      });
+    }
+  };
+
   useEffect(() => {
     try {
       const saved = localStorage.getItem(COOKIE_CONSENT_KEY);
       if (!saved) {
         setIsVisible(true);
+      } else {
+        const parsed = JSON.parse(saved) as CookiePreferences;
+        updateConsentSignals({
+          necessary: true,
+          analytics: Boolean(parsed.analytics),
+          marketing: Boolean(parsed.marketing),
+        });
       }
-    } catch (e) {
+    } catch {
       setIsVisible(true);
     }
   }, []);
@@ -41,7 +64,10 @@ const CookieBanner: React.FC = () => {
           timestamp: new Date().toISOString(),
         })
       );
-    } catch (e) {}
+    } catch {
+      // ignore storage errors in private browsing
+    }
+    updateConsentSignals(prefs);
     setIsVisible(false);
   };
 
@@ -64,12 +90,12 @@ const CookieBanner: React.FC = () => {
       title: 'Respectăm confidențialitatea datelor tale (EU GDPR)',
       description:
         'Folosim cookie-uri necesare pentru funcționarea coșului și securitatea magazinului. Cookie-urile analitice și de marketing sunt opționale.',
-      acceptAll: 'Aceptă toate',
+      acceptAll: 'Acceptă toate',
       rejectAll: 'Respinge toate',
       preferences: 'Preferințe',
       savePreferences: 'Salvează preferințele',
       necessary: 'Necesare (Strict obligatorii)',
-      necessaryDesc: 'Imprescindibile pentru funcționarea coșului de cumpărături și sesiunii.',
+      necessaryDesc: 'Esențiale pentru funcționarea coșului de cumpărături și a sesiunii.',
       analytics: 'Analitice (Opțional)',
       analyticsDesc: 'Ne ajută să înțelegem cum folosești site-ul pentru a-l îmbunătăți.',
       marketing: 'Marketing (Opțional)',

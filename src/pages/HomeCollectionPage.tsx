@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Star, ArrowLeft, ShoppingCart, AlertCircle, RefreshCw } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
@@ -9,76 +9,33 @@ import AddToCartButton from '../components/AddToCartButton';
 import { motion } from 'framer-motion';
 import { getPlaceholderImage, getPreferredImage } from '../utils/imageSources';
 import { getSiteUrl } from '../utils/siteConfig';
-import { generateBreadcrumbStructuredData } from '../utils/seoUtils';
+import { generateBreadcrumbStructuredData, generateItemListStructuredData } from '../utils/seoUtils';
 import type { CatalogProduct as Product } from '../data/catalog';
 
 const HomeCollectionPage = () => {
-  const breadcrumbStructuredData = generateBreadcrumbStructuredData([
-    { name: 'Home', url: getSiteUrl('/') },
-    { name: 'Home Collection', url: getSiteUrl('/home-collection') },
-  ]);
-  const [visibleProducts, setVisibleProducts] = useState<boolean[]>([]);
-  const [homeProducts, setHomeProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const initialProducts = getCatalogProductsByCategory('home-collection') as Product[];
+  const [homeProducts] = useState<Product[]>(initialProducts);
+  const [visibleProducts] = useState<boolean[]>(() => new Array(initialProducts.length).fill(true));
+  const [loading] = useState(false);
+  const [error] = useState<string | null>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
   useLanguage();
 
-  // Scroll to top when component mounts
+  const structuredData = `[${generateBreadcrumbStructuredData([
+    { name: 'Acasă', url: getSiteUrl('/') },
+    { name: 'Colecția pentru acasă', url: getSiteUrl('/home-collection') },
+  ])},${generateItemListStructuredData(
+    'Colecția pentru acasă — Lumânări Perlate din Soia',
+    homeProducts.map((product) => ({
+      name: product.name,
+      url: getSiteUrl(`/product/${product.slug}`),
+      image: getPreferredImage(product.images, getPlaceholderImage()),
+    }))
+  )}]`;
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
-
-  useEffect(() => {
-    const fetchHomeProducts = async () => {
-      try {
-        setLoading(true);
-        setError(null);
-        const uniqueProducts = getCatalogProductsByCategory('home-collection') as Product[];
-
-        setHomeProducts([]);
-        setTimeout(() => {
-          setHomeProducts(uniqueProducts);
-          setVisibleProducts(new Array(uniqueProducts.length).fill(false));
-        }, 10);
-      } catch (err) {
-        console.error('Error loading home collection:', err);
-        setError('Failed to load products');
-        setHomeProducts([]);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchHomeProducts();
-  }, []);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            homeProducts.forEach((_, index) => {
-              setTimeout(() => {
-                setVisibleProducts(prev => {
-                  const newVisible = [...prev];
-                  newVisible[index] = true;
-                  return newVisible;
-                });
-              }, index * 80);
-            });
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, [homeProducts]);
 
   const renderRating = (rating: number) => {
     return (
@@ -103,18 +60,7 @@ const HomeCollectionPage = () => {
   if (loading) {
     return (
       <div className="luxury-page-bg luxury-floating-elements min-h-screen pt-32 sm:pt-36 md:pt-40 lg:pt-44">
-        <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-          <div className="absolute top-32 left-16 w-1 h-1 bg-slate-300/20 rounded-full animate-luxury-float"></div>
-          <div className="absolute top-48 right-24 w-0.5 h-0.5 bg-slate-200/30 rounded-full animate-luxury-float" style={{ animationDelay: '2s' }}></div>
-          <div className="absolute bottom-32 left-1/4 w-0.5 h-0.5 bg-slate-300/25 rounded-full animate-luxury-float" style={{ animationDelay: '4s' }}></div>
-          <div className="absolute bottom-48 right-1/4 w-1 h-1 bg-slate-200/20 rounded-full animate-luxury-float" style={{ animationDelay: '1s' }}></div>
-        </div>
-        
         <div className="flex items-center justify-center h-64">
-          <div className="w-20 h-20 relative">
-            <div className="absolute inset-0 rounded-full border-t-2 border-slate-200 animate-spin"></div>
-            <div className="absolute inset-0 rounded-full border-t-2 border-l-2 border-slate-800 animate-spin"></div>
-          </div>
           <p className="mt-4 text-slate-600 font-light">Se încarcă produsele...</p>
         </div>
       </div>
@@ -147,11 +93,11 @@ const HomeCollectionPage = () => {
   return (
     <>
       <SEOHead
-        title="Colecția pentru acasă | Lumânări din ceară naturală | Atomra Home Romania"
-        description="Descoperă colecția noastră de lumânări din ceară naturală pentru casă. Produse reîncărcabile, personalizabile și sustenabile care schimbă atmosfera căminului tău."
-        keywords="lumânări pentru casă, ceară naturală, ceară de soia, lumânări reîncărcabile, lumânări pentru decor, atmosferă, lumânări ecologice"
+        title="Colecția pentru Acasă | Lumânări Perlate din Soia | Atomra"
+        description="Ceară perlată 100% naturală din soia și seturi cu pahar decorativ (Essenza 150g, Splendore 250g, Granule Box 750g). Fără parfum, reîncărcabile, livrare rapidă în România."
+        keywords="ceară perlată, ceară de nisip, lumânări perlate pentru casă, ceară naturală din soia, lumânări reîncărcabile, set cadou lumânare"
         url={getSiteUrl('/home-collection')}
-        structuredData={breadcrumbStructuredData}
+        structuredData={structuredData}
       />
     
       <div className="luxury-page-bg luxury-floating-elements min-h-screen">

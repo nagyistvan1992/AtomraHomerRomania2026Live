@@ -33,24 +33,6 @@ const toAbsoluteUrl = (siteUrl, resourcePath) => {
   return new URL(resourcePath.replace(/^\//, ''), `${siteUrl}/`).href;
 };
 
-const toMerchantDescription = (product) => {
-  const categoryLabels = {
-    'home-collection': 'casa si decor elegant',
-    'events-collection': 'nunti si evenimente speciale',
-    accessories: 'lumanari perlate si accesorii utile',
-  };
-
-  const categoryText = categoryLabels[product.category_slug] ?? 'decor premium';
-  return compactText(
-    [
-      `${compactText(product.name)} de la Atomra Home Romania.`,
-      `Produs din categoria ${categoryText}.`,
-      `Pret: ${Number(product.price).toFixed(0)} RON.`,
-      product.in_stock ? 'Disponibil online cu livrare in Romania.' : 'Momentan indisponibil online.',
-    ].join(' '),
-  );
-};
-
 const loadTypeScriptModule = async (relativePath) => {
   const absolutePath = path.join(projectRoot, relativePath);
   const source = await readFile(absolutePath, 'utf8');
@@ -67,12 +49,35 @@ const loadTypeScriptModule = async (relativePath) => {
 };
 
 const { catalogProducts } = await loadTypeScriptModule('src/data/catalog.ts');
-const { SITE_NAME, SITE_URL } = await loadTypeScriptModule('src/utils/siteConfig.ts');
+const { SITE_NAME, SITE_URL, SITE_OG_IMAGE_URL } = await loadTypeScriptModule('src/utils/siteConfig.ts');
 
 const baseIndexHtml = await readFile(path.join(distDir, 'index.html'), 'utf8');
+const nextYear = new Date().getFullYear() + 1;
 
-const createProductStructuredData = (product, description, productUrl, imageUrl) =>
-  JSON.stringify({
+const createBreadcrumbData = (items) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: item.name,
+    item: item.url,
+  })),
+});
+
+const createProductStructuredData = (product, description, productUrl) => {
+  const categoryNameMap = {
+    'home-collection': 'Colecția pentru acasă',
+    'events-collection': 'Colecția pentru evenimente',
+    accessories: 'Accesorii',
+  };
+  const categoryPathMap = {
+    'home-collection': '/home-collection',
+    'events-collection': '/events-collection',
+    accessories: '/accesorii',
+  };
+
+  const productSchema = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
@@ -81,7 +86,7 @@ const createProductStructuredData = (product, description, productUrl, imageUrl)
     url: productUrl,
     sku: product.id,
     mpn: product.slug,
-    category: product.category,
+    category: categoryNameMap[product.category_slug] ?? product.category,
     brand: {
       '@type': 'Brand',
       name: SITE_NAME,
@@ -91,9 +96,9 @@ const createProductStructuredData = (product, description, productUrl, imageUrl)
       url: productUrl,
       price: product.price,
       priceCurrency: 'RON',
+      priceValidUntil: `${nextYear}-12-31`,
       availability: product.in_stock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
       itemCondition: 'https://schema.org/NewCondition',
-      image: imageUrl,
       seller: {
         '@type': 'Organization',
         name: SITE_NAME,
@@ -141,84 +146,327 @@ const createProductStructuredData = (product, description, productUrl, imageUrl)
             '@type': 'AggregateRating',
             ratingValue: product.rating,
             reviewCount: product.reviews,
+            bestRating: 5,
+            worstRating: 1,
           },
         }
       : {}),
+  };
+
+  const breadcrumbSchema = createBreadcrumbData([
+    { name: 'Acasă', url: `${SITE_URL}/` },
+    {
+      name: categoryNameMap[product.category_slug] ?? product.category,
+      url: toAbsoluteUrl(SITE_URL, categoryPathMap[product.category_slug] ?? '/toate-produsele'),
+    },
+    { name: product.name, url: productUrl },
+  ]);
+
+  return JSON.stringify([productSchema, breadcrumbSchema]);
+};
+
+const renderStaticEntryHtml = ({
+  title,
+  description,
+  canonicalUrl,
+  imageUrl = SITE_OG_IMAGE_URL,
+  ogType = 'website',
+  structuredData,
+  preloadImageUrl,
+}) => {
+  let html = baseIndexHtml;
+
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
+  html = html.replace(
+    /<meta\s+name="description"[\s\S]*?\/?>/i,
+    `<meta name="description" content="${escapeHtml(description)}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:title"[\s\S]*?\/?>/i,
+    `<meta property="og:title" content="${escapeHtml(title)}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:description"[\s\S]*?\/?>/i,
+    `<meta property="og:description" content="${escapeHtml(description)}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:image"[\s\S]*?\/?>/i,
+    `<meta property="og:image" content="${escapeHtml(imageUrl)}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:image:alt"[\s\S]*?\/?>/i,
+    `<meta property="og:image:alt" content="${escapeHtml(title)}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:url"[\s\S]*?\/?>/i,
+    `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:type"[\s\S]*?\/?>/i,
+    `<meta property="og:type" content="${escapeHtml(ogType)}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:title"[\s\S]*?\/?>/i,
+    `<meta name="twitter:title" content="${escapeHtml(title)}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:description"[\s\S]*?\/?>/i,
+    `<meta name="twitter:description" content="${escapeHtml(description)}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:image"[\s\S]*?\/?>/i,
+    `<meta name="twitter:image" content="${escapeHtml(imageUrl)}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:image:alt"[\s\S]*?\/?>/i,
+    `<meta name="twitter:image:alt" content="${escapeHtml(title)}" />`
+  );
+  html = html.replace(
+    /<link\s+rel="canonical"[\s\S]*?\/?>/i,
+    `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`
+  );
+  html = html.replace(
+    /<link\s+rel="alternate"\s+hreflang="ro"[\s\S]*?\/?>/i,
+    `<link rel="alternate" hreflang="ro" href="${escapeHtml(canonicalUrl)}" />`
+  );
+  html = html.replace(
+    /<link\s+rel="alternate"\s+hreflang="x-default"[\s\S]*?\/?>/i,
+    `<link rel="alternate" hreflang="x-default" href="${escapeHtml(canonicalUrl)}" />`
+  );
+
+  if (structuredData) {
+    html = html.replace(
+      /<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/i,
+      `<script type="application/ld+json" data-atomra-seo-ld="true">${structuredData}</script>`
+    );
+  }
+
+  // Safely inject image preload WITHOUT touching Vite's stylesheet preload link!
+  if (preloadImageUrl) {
+    const ext = preloadImageUrl.toLowerCase().endsWith('.webp') ? ' type="image/webp"' : '';
+    const preloadTag = `    <link rel="preload" href="${escapeHtml(preloadImageUrl)}" as="image"${ext} fetchpriority="high" />\n  </head>`;
+    html = html.replace(/<\/head>/i, preloadTag);
+  }
+
+  return html;
+};
+
+// 1. Static route-specific HTML entry pages for all indexable non-product pages
+const staticRouteMeta = [
+  {
+    route: '/toate-produsele',
+    title: 'Toate Produsele | Ceară Perlată din Soia & Fitile | Atomra Home',
+    description:
+      'Descoperă întreaga gamă Atomra Home Romania: ceară de nisip din soia 100% naturală, pachete cadou cu pahar decorativ, sac 4.5 kg pentru evenimente și fitile din bumbac.',
+  },
+  {
+    route: '/home-collection',
+    title: 'Colecția pentru Acasă | Lumânări Perlate din Soia | Atomra Home',
+    description:
+      'Ceară perlată 100% naturală din soia și seturi cu pahar decorativ (Essenza 150g, Splendore 250g, Granule Box 750g). Fără parfum sintetic, reîncărcabile, livrare rapidă în România.',
+    image: '/home-category-home.webp',
+  },
+  {
+    route: '/events-collection',
+    title: 'Lumânări Perlate pentru Evenimente & Nunți | Atomra Home Romania',
+    description:
+      'Pachete profesionale de ceară perlată din soia (4.5 kg + 60 fitile cadou) pentru nunți, botezuri, mese festive și restaurante. Fără fum și fără parfum, transport gratuit.',
+    image: '/home-category-events.webp',
+  },
+  {
+    route: '/accesorii',
+    title: 'Fitile din Bumbac & Accesorii Lumânări Perlate | Atomra Home',
+    description:
+      'Fitile pre-cerate din bumbac (mici, medii, mari — seturi de 20 buc) pentru lumânări perlate din ceară de soia. Ardere stabilă 15–20 ore per fitil.',
+    image: '/accessories-category.webp',
+  },
+  {
+    route: '/ceara-de-nisip',
+    title: 'Ceară de Nisip pentru Lumânări | 100% Soia Naturală | Atomra',
+    description:
+      'Află ce este ceara de nisip (ceara perlată) din soia, cum se folosește în orice vas și de ce oferă o ardere mai curată și reutilizabilă pentru casă și evenimente.',
+  },
+  {
+    route: '/lumanari-refillabile',
+    title: 'Lumânări Perlate Reîncărcabile în România | Atomra Home',
+    description:
+      'Lumânări perlate reîncărcabile din ceară naturală de soia. Refolosește recipientele preferate fără risipă, fără fum și fără parfum sintetic.',
+  },
+  {
+    route: '/lumanari-pentru-evenimente',
+    title: 'Decor Lumânări Nuntă și Evenimente | Ceară Perlată | Atomra',
+    description:
+      'Decor elegant pentru mese de nuntă, botez și evenimente corporate cu lumânări perlate fără fum și fără miros din ceară naturală de soia.',
+  },
+  {
+    route: '/lumanari-ceara-naturala',
+    title: 'Lumânări din Ceară Naturală de Soia 100% | Atomra Home Romania',
+    description:
+      'Alege lumânări din ceară 100% naturală de soia fără parafină, fără toxine și fără fum negru. Ideale pentru casă, mese festive și cadouri.',
+  },
+  {
+    route: '/cadouri-lumanari-premium',
+    title: 'Idei Cadou Lumânare Perlată | Seturi Cadou Premium | Atomra',
+    description:
+      'Seturi cadou rafinate cu ceară perlată naturală din soia, fitile și pahar decorativ. Ideale pentru casă nouă, aniversări și cadouri corporate.',
+  },
+  {
+    route: '/lumanari-handmade',
+    title: 'Lumânări Artizanale & Personalizabile din Ceară Perlată | Atomra',
+    description:
+      'Creează-ți propria lumânare cu aspect artizanal în vasele preferate folosind ceară perlată 100% naturală din soia și fitile din bumbac.',
+  },
+  {
+    route: '/ghid/cum-functioneaza-lumanarile-refillabile',
+    title: 'Cum Funcționează Lumânările Perlate Reîncărcabile | Ghid Atomra',
+    description:
+      'Ghid pas cu pas despre cum folosești ceara perlată din soia: alegerea vasului, a grosimii fitilului, aprinderea și reîmprospătarea lumânării.',
+  },
+  {
+    route: '/comparatie/lumanari-refillabile-vs-clasice',
+    title: 'Lumânări Perlate Reîncărcabile vs. Lumânări Clasice | Atomra',
+    description:
+      'Comparație clară între lumânările perlate din soia și lumânările clasice din parafină: curățenie, siguranță, cost pe oră și reutilizare.',
+  },
+  {
+    route: '/comparatie/ceara-de-soia-vs-ceara-de-nisip',
+    title: 'Ceară de Soia Turnată vs. Ceară Perlată (de Nisip) | Atomra',
+    description:
+      'Înțelege diferența dintre lumânările turnate și formatul granulat (ceară de nisip din soia) pentru decor de casă și evenimente.',
+  },
+  {
+    route: '/comparatie/decor-eveniment-cu-lumanari-refillabile',
+    title: 'Decor de Eveniment cu Lumânări Perlate vs. Clasice | Atomra',
+    description:
+      'Analiză practică pentru organizatori de nunți și restaurante: timp de pregătire, curățarea vazelor și reutilizarea cerii perlate.',
+  },
+  {
+    route: '/blog',
+    title: 'Blog & Ghiduri Ceară Perlată | Atomra Home Romania',
+    description:
+      'Articole practice despre ceara perlată naturală din soia, idei de decor pentru casă și sfaturi pentru mese de nuntă elegante.',
+  },
+  {
+    route: '/ideas',
+    title: 'Idei de Decor cu Lumânări Perlate | Inspirație Atomra',
+    description:
+      'Descoperă idei creative de aranjamente interioare și decoruri festive folosind perle de ceară naturală din soia în vase din sticlă sau ceramică.',
+  },
+  {
+    route: '/about',
+    title: 'Despre Noi | Povestea Atomra Home Romania',
+    description:
+      'Află povestea Atomra Home Romania și misiunea noastră de a oferi lumânări perlate curate, reîncărcabile și 100% naturale din soia.',
+  },
+  {
+    route: '/contact',
+    title: 'Contact & Comenzi | Atomra Home Romania',
+    description:
+      'Contactează echipa Atomra Home Romania din Satu Mare pentru comenzi, recomandări de cantitate pentru evenimente sau colaborări HoReCa.',
+  },
+  {
+    route: '/wholesale',
+    title: 'Vânzări Angro, Nunți & HoReCa | Atomra Home Romania',
+    description:
+      'Ofertă dedicată pentru organizatori de evenimente, restaurante, hoteluri și florării: ceară perlată din soia la sac și fitile în cantități mari.',
+  },
+  {
+    route: '/why-atomra',
+    title: 'De Ce Atomra? | Ceară Perlată Naturală din Soia',
+    description:
+      'Descoperă avantajele sistemului Atomra: 100% ceară de soia, ardere fără fum, fără parfum sintetic, siguranță sporită și zero risipă de vase.',
+  },
+  {
+    route: '/instructions',
+    title: 'Instrucțiuni de Utilizare Ceară Perlată | Atomra Home',
+    description:
+      'Cum se folosește corect ceara perlată și cum alegi fitilul potrivit (8 cm, 10 cm, 13 cm) pentru o ardere sigură și curată.',
+  },
+  {
+    route: '/how-much',
+    title: 'Câtă Ceară Perlată Am Nevoie? | Calculator & Ghid Atomra',
+    description:
+      'Calculează exact cantitatea de ceară perlată necesară în funcție de dimensiunea și numărul recipientelor tale pentru acasă sau nuntă.',
+  },
+  {
+    route: '/scents',
+    title: 'Lumânări Fără Parfum & Personalizare cu Uleiuri | Atomra',
+    description:
+      'De ce ceara noastră perlată este 100% inodoră și cum o poți personaliza opțional cu uleiuri esențiale atunci când dorești aromă.',
+  },
+  {
+    route: '/plant-based',
+    title: '100% Ceară Vegetală Naturală din Soia | Atomra Home',
+    description:
+      'Detalii despre ceara naturală din soia folosită de Atomra: fără parafină, biodegradabilă, hipoalergenică și cu ardere curată.',
+  },
+  {
+    route: '/refillable',
+    title: 'Sistem Reîncărcabil pentru Lumânări | Atomra Home Romania',
+    description:
+      'Cum funcționează sistemul reîncărcabil Atomra care transformă orice vas din casa ta într-o lumânare elegantă de fiecare dată.',
+  },
+  {
+    route: '/refund-policy',
+    title: 'Politica de Retur, Livrare și Rambursare | Atomra Home Romania',
+    description:
+      'Informații complete despre livrarea prin curier în România, transportul gratuit peste 149 Lei și dreptul de retur în 14 zile calendaristice.',
+  },
+];
+
+let generatedStaticCount = 0;
+
+for (const meta of staticRouteMeta) {
+  const canonicalUrl = toAbsoluteUrl(SITE_URL, meta.route);
+  const imageUrl = meta.image ? toAbsoluteUrl(SITE_URL, meta.image) : SITE_OG_IMAGE_URL;
+  const breadcrumb = JSON.stringify(
+    createBreadcrumbData([
+      { name: 'Acasă', url: `${SITE_URL}/` },
+      { name: meta.title.split('|')[0].trim(), url: canonicalUrl },
+    ])
+  );
+
+  const routeHtml = renderStaticEntryHtml({
+    title: meta.title,
+    description: meta.description,
+    canonicalUrl,
+    imageUrl,
+    structuredData: breadcrumb,
   });
+
+  const targetDir = path.join(distDir, meta.route.replace(/^\//, ''));
+  await mkdir(targetDir, { recursive: true });
+  await writeFile(path.join(targetDir, 'index.html'), routeHtml, 'utf8');
+  generatedStaticCount += 1;
+}
+
+// 2. Static product entry pages
+let generatedProductCount = 0;
 
 for (const product of catalogProducts.filter((entry) => entry.in_stock)) {
   const productPath = `/product/${product.slug}`;
-  const productUrl = new URL(productPath.replace(/^\//, ''), `${SITE_URL}/`).href;
-  const imageUrl = toAbsoluteUrl(SITE_URL, product.images?.[0] || '/placeholder-image.jpg');
-  const description = toMerchantDescription(product);
-  const title = `${compactText(product.name)} | ${SITE_NAME}`;
-  const structuredData = createProductStructuredData(product, description, productUrl, imageUrl);
+  const productUrl = toAbsoluteUrl(SITE_URL, productPath);
+  const primaryImageUrl = toAbsoluteUrl(SITE_URL, product.images?.[0] || '/placeholder-image.jpg');
+  const description = compactText(product.description);
+  const title = `${compactText(product.name)} | Atomra Home`;
+  const structuredData = createProductStructuredData(product, description, productUrl);
 
-  let productHtml = baseIndexHtml;
-
-  productHtml = productHtml.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
-  productHtml = productHtml.replace(
-    /<meta name="description" content="[^"]*"\s*\/?>/i,
-    `<meta name="description" content="${escapeHtml(description)}" />`,
-  );
-  productHtml = productHtml.replace(
-    /<meta property="og:title" content="[^"]*"\s*\/?>/i,
-    `<meta property="og:title" content="${escapeHtml(title)}" />`,
-  );
-  productHtml = productHtml.replace(
-    /<meta property="og:description" content="[^"]*"\s*\/?>/i,
-    `<meta property="og:description" content="${escapeHtml(description)}" />`,
-  );
-  productHtml = productHtml.replace(
-    /<meta property="og:image" content="[^"]*"\s*\/?>/i,
-    `<meta property="og:image" content="${escapeHtml(imageUrl)}" />`,
-  );
-  productHtml = productHtml.replace(
-    /<meta property="og:url" content="[^"]*"\s*\/?>/i,
-    `<meta property="og:url" content="${escapeHtml(productUrl)}" />`,
-  );
-  productHtml = productHtml.replace(
-    /<meta property="og:type" content="[^"]*"\s*\/?>/i,
-    `<meta property="og:type" content="product" />`,
-  );
-  productHtml = productHtml.replace(
-    /<meta name="twitter:title" content="[^"]*"\s*\/?>/i,
-    `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
-  );
-  productHtml = productHtml.replace(
-    /<meta name="twitter:description" content="[^"]*"\s*\/?>/i,
-    `<meta name="twitter:description" content="${escapeHtml(description)}" />`,
-  );
-  productHtml = productHtml.replace(
-    /<meta name="twitter:image" content="[^"]*"\s*\/?>/i,
-    `<meta name="twitter:image" content="${escapeHtml(imageUrl)}" />`,
-  );
-  productHtml = productHtml.replace(
-    /<link rel="canonical" href="[^"]*"\s*\/?>/i,
-    `<link rel="canonical" href="${escapeHtml(productUrl)}" />`,
-  );
-  productHtml = productHtml.replace(
-    /<link rel="alternate" hrefLang="ro" href="[^"]*"\s*\/?>/i,
-    `<link rel="alternate" hrefLang="ro" href="${escapeHtml(productUrl)}" />`,
-  );
-  productHtml = productHtml.replace(
-    /<link rel="alternate" hrefLang="x-default" href="[^"]*"\s*\/?>/i,
-    `<link rel="alternate" hrefLang="x-default" href="${escapeHtml(productUrl)}" />`,
-  );
-  productHtml = productHtml.replace(
-    /<link rel="preload"[^>]*\/?>/gi,
-    `<link rel="preload" href="${escapeHtml(imageUrl)}" as="image" type="image/webp" fetchpriority="high">`,
-  );
-  productHtml = productHtml.replace(
-    /<script type="application\/ld\+json">[\s\S]*?<\/script>/i,
-    `<script type="application/ld+json">${structuredData}</script>`,
-  );
+  const productHtml = renderStaticEntryHtml({
+    title,
+    description,
+    canonicalUrl: productUrl,
+    imageUrl: primaryImageUrl,
+    ogType: 'product',
+    structuredData,
+    preloadImageUrl: primaryImageUrl,
+  });
 
   const targetDir = path.join(distDir, 'product', product.slug);
   await mkdir(targetDir, { recursive: true });
   await writeFile(path.join(targetDir, 'index.html'), productHtml, 'utf8');
+  generatedProductCount += 1;
 }
 
 console.log(
-  `Generated static product entry pages for ${catalogProducts.filter((entry) => entry.in_stock).length} products.`,
+  `Generated ${generatedStaticCount} static route entry pages and ${generatedProductCount} static product entry pages (total: ${generatedStaticCount + generatedProductCount}).`
 );

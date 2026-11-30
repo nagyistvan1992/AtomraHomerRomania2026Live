@@ -1,5 +1,6 @@
 import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter as Router, Navigate, Routes, Route } from 'react-router-dom';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { LanguageProvider } from './context/LanguageContext';
 import { CartProvider } from './context/CartContext';
 import MainLayout from './components/MainLayout';
@@ -40,6 +41,7 @@ const RefillableVsClassicPage = lazy(() => import('./pages/RefillableVsClassicPa
 const SoyVsSandWaxPage = lazy(() => import('./pages/SoyVsSandWaxPage'));
 const EventDecorComparisonPage = lazy(() => import('./pages/EventDecorComparisonPage'));
 const LegacyProductRoute = lazy(() => import('./routes/LegacyProductRoute'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 // Loading component
 const PageLoader = () => {
@@ -122,13 +124,14 @@ function App() {
                 <Route path="/plant-based" element={<PlantBasedPage />} />
                 <Route path="/refillable" element={<RefillablePage />} />
                 <Route path="/privacy-policy" element={<LegalInfoPage variant="privacy" />} />
-                <Route path="/cookie-policy" element={<LegalInfoPage variant="privacy" />} />
+                <Route path="/cookie-policy" element={<Navigate to="/privacy-policy" replace />} />
                 <Route path="/refund-policy" element={<RefundPolicyPage />} />
                 <Route path="/terms" element={<LegalInfoPage variant="terms" />} />
-                <Route path="/livrare-si-plata" element={<RefundPolicyPage />} />
-                <Route path="*" element={<Navigate to="/" replace />} />
+                <Route path="/livrare-si-plata" element={<Navigate to="/refund-policy" replace />} />
+                <Route path="*" element={<NotFoundPage />} />
               </Route>
             </Routes>
+            <SpeedInsights />
           </div>
         </Router>
       </CartProvider>

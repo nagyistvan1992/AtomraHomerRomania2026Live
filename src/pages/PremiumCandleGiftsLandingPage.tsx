@@ -28,7 +28,7 @@ const PremiumCandleGiftsLandingPage = () => {
   }, []);
 
   const structuredData = `[${generateBreadcrumbStructuredData([
-    { name: 'Home', url: getSiteUrl('/') },
+    { name: 'Acasă', url: getSiteUrl('/') },
     { name: 'Idei de cadouri personalizate', url: getSiteUrl('/cadouri-lumanari-premium') },
   ])},${generateFAQStructuredData(faqItems)}]`;
 

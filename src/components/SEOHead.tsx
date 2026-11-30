@@ -1,6 +1,15 @@
 import React, { useEffect } from 'react';
-import { getAbsoluteAssetUrl, getAssetPath } from '../utils/assetPath';
-import { SITE_NAME, SITE_URL } from '../utils/siteConfig';
+import { getAbsoluteAssetUrl } from '../utils/assetPath';
+import {
+  BUSINESS_ADDRESS,
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  SITE_LOGO_URL,
+  SITE_NAME,
+  SITE_OG_IMAGE_URL,
+  SITE_URL,
+  SOCIAL_LINKS,
+} from '../utils/siteConfig';
 
 interface SEOHeadProps {
   title?: string;
@@ -15,12 +24,12 @@ interface SEOHeadProps {
   preloadImages?: string[];
 }
 
-const DEFAULT_TITLE = 'Atomra Home Romania | Lumânări din ceară naturală reîncărcabile';
+const DEFAULT_TITLE = 'Atomra Home Romania | Ceară Perlată din Soia & Lumânări Perlate';
 const DEFAULT_DESCRIPTION =
-  'Descoperă lumânările reîncărcabile din ceară naturală Atomra. Lumânări personalizate, ecologice și sustenabile din ceară de soia. Umple. Aprinde. Reîmprospătează.';
+  'Descoperă ceara perlată 100% naturală din soia Atomra. Lumânări perlate reîncărcabile, fără parfum și fără fum, pentru casă, cadouri și evenimente.';
 const DEFAULT_KEYWORDS =
-  'lumanare ceara naturala, ceara de soia, lumanari ceara naturala, lumanare personalizata, lumanari din ceara naturala, lumânări reîncărcabile, lumânări sustenabile, România';
-const HEAD_MARKER = 'data-atomra-seo';
+  'ceara perlata, ceara de nisip, lumanari perlate, ceara naturala din soia, lumanari reincarcabile, ceara granulata lumanari, Romania';
+const PRELOAD_MARKER = 'data-atomra-seo-preload';
 
 const buildDefaultStructuredData = (description: string, url: string, image: string) =>
   JSON.stringify({
@@ -29,35 +38,86 @@ const buildDefaultStructuredData = (description: string, url: string, image: str
     name: SITE_NAME,
     description,
     url,
-    logo: `${SITE_URL}/AtomraICON%20WHITE%20TRANSP.png`,
+    logo: SITE_LOGO_URL,
     image,
+    email: CONTACT_EMAIL,
+    telephone: CONTACT_PHONE,
     address: {
       '@type': 'PostalAddress',
-      addressCountry: 'RO',
+      ...BUSINESS_ADDRESS,
     },
-    sameAs: ['https://instagram.com/atomra-home-romania', 'https://tiktok.com/@atomra-home-romania'],
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'Lumânări reîncărcabile',
-      itemListElement: [
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Product',
-            name: 'Lumânări perlate reîncărcabile',
-            description: 'Lumânări ecologice reîncărcabile din ceară naturală de soia',
-          },
-        },
-      ],
-    },
+    sameAs: SOCIAL_LINKS,
   });
+
+const upsertMeta = (attribute: 'name' | 'property', key: string, content: string) => {
+  const selector = `meta[${attribute}="${key}"]`;
+  const existing = Array.from(document.head.querySelectorAll<HTMLMetaElement>(selector));
+
+  if (existing.length > 1) {
+    existing.slice(1).forEach((node) => node.remove());
+  }
+
+  const meta = existing[0] ?? document.createElement('meta');
+  meta.setAttribute(attribute, key);
+  meta.content = content;
+
+  if (!existing[0]) {
+    document.head.appendChild(meta);
+  }
+};
+
+const upsertLink = (selector: string, rel: string, href: string, extraAttributes?: Record<string, string>) => {
+  if (!href || typeof href !== 'string' || href.trim().length === 0) {
+    return;
+  }
+
+  const existing = Array.from(document.head.querySelectorAll<HTMLLinkElement>(selector));
+  if (existing.length > 1) {
+    existing.slice(1).forEach((node) => node.remove());
+  }
+
+  const link = existing[0] ?? document.createElement('link');
+  link.rel = rel;
+  link.href = href;
+
+  if (extraAttributes) {
+    Object.entries(extraAttributes).forEach(([attrKey, attrValue]) => {
+      if (attrValue !== undefined && attrValue !== null) {
+        link.setAttribute(attrKey, attrValue);
+      }
+    });
+  }
+
+  if (!existing[0]) {
+    document.head.appendChild(link);
+  }
+};
+
+const upsertStructuredData = (jsonLd: string) => {
+  const existingScripts = Array.from(
+    document.head.querySelectorAll<HTMLScriptElement>('script[type="application/ld+json"]')
+  );
+
+  if (existingScripts.length > 1) {
+    existingScripts.slice(1).forEach((node) => node.remove());
+  }
+
+  const script = existingScripts[0] ?? document.createElement('script');
+  script.type = 'application/ld+json';
+  script.setAttribute('data-atomra-seo-ld', 'true');
+  script.text = jsonLd;
+
+  if (!existingScripts[0]) {
+    document.head.appendChild(script);
+  }
+};
 
 const SEOHead: React.FC<SEOHeadProps> = ({
   title = DEFAULT_TITLE,
   description = DEFAULT_DESCRIPTION,
   keywords = DEFAULT_KEYWORDS,
-  image = `${SITE_URL}/photoshoot-image%20(11).webp`,
-  url = SITE_URL,
+  image = SITE_OG_IMAGE_URL,
+  url = `${SITE_URL}/`,
   type = 'website',
   structuredData,
   canonical,
@@ -68,103 +128,82 @@ const SEOHead: React.FC<SEOHeadProps> = ({
   const resolvedCanonical = canonical || url;
 
   useEffect(() => {
-    const previousTitle = document.title;
     document.title = title;
 
-    const createdNodes: HTMLElement[] = [];
-
-    const createManagedElement = <T extends HTMLElement>(tagName: string) => {
-      const element = document.createElement(tagName) as T;
-      element.setAttribute(HEAD_MARKER, 'true');
-      document.head.appendChild(element);
-      createdNodes.push(element);
-      return element;
-    };
-
-    const addMeta = (attribute: 'name' | 'property' | 'http-equiv', key: string, content: string) => {
-      const meta = createManagedElement<HTMLMetaElement>('meta');
-      meta.setAttribute(attribute, key);
-      meta.content = content;
-    };
-
-    const addLink = (rel: string, href: string, extraAttributes?: Record<string, string>) => {
-      if (!href || typeof href !== 'string' || href.trim().length === 0) {
-        return;
-      }
-
-      const link = createManagedElement<HTMLLinkElement>('link');
-      link.rel = rel;
-      link.href = href;
-
-      if (extraAttributes) {
-        Object.entries(extraAttributes).forEach(([key, value]) => {
-          if (value !== undefined && value !== null) {
-            link.setAttribute(key, value);
-          }
-        });
-      }
-    };
-
-    addMeta('name', 'description', description);
-    addMeta('name', 'keywords', keywords);
-    addMeta('name', 'author', SITE_NAME);
-    addMeta(
+    upsertMeta('name', 'description', description);
+    upsertMeta('name', 'keywords', keywords);
+    upsertMeta('name', 'author', SITE_NAME);
+    upsertMeta(
       'name',
       'robots',
-      noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+      noindex
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
     );
-    addMeta('name', 'viewport', 'width=device-width, initial-scale=1.0, viewport-fit=cover');
-    addMeta('http-equiv', 'x-dns-prefetch-control', 'on');
-    addMeta('http-equiv', 'content-language', 'ro');
-    addMeta('name', 'language', 'Romanian');
-    addMeta('name', 'theme-color', '#1f2937');
-    addMeta('name', 'msapplication-TileColor', '#1f2937');
-    addMeta('name', 'apple-mobile-web-app-capable', 'yes');
-    addMeta('name', 'apple-mobile-web-app-status-bar-style', 'default');
-    addMeta('name', 'apple-mobile-web-app-title', 'Atomra');
 
-    addMeta('property', 'og:title', title);
-    addMeta('property', 'og:description', description);
-    addMeta('property', 'og:image', resolvedImage);
-    addMeta('property', 'og:image:width', '1200');
-    addMeta('property', 'og:image:height', '630');
-    addMeta('property', 'og:image:alt', title);
-    addMeta('property', 'og:url', resolvedCanonical);
-    addMeta('property', 'og:type', type);
-    addMeta('property', 'og:site_name', SITE_NAME);
-    addMeta('property', 'og:locale', 'ro_RO');
+    upsertMeta('property', 'og:title', title);
+    upsertMeta('property', 'og:description', description);
+    upsertMeta('property', 'og:image', resolvedImage);
+    upsertMeta('property', 'og:image:width', '1200');
+    upsertMeta('property', 'og:image:height', '630');
+    upsertMeta('property', 'og:image:alt', title);
+    upsertMeta('property', 'og:url', resolvedCanonical);
+    upsertMeta('property', 'og:type', type);
+    upsertMeta('property', 'og:site_name', SITE_NAME);
+    upsertMeta('property', 'og:locale', 'ro_RO');
 
-    addMeta('name', 'twitter:card', 'summary_large_image');
-    addMeta('name', 'twitter:title', title);
-    addMeta('name', 'twitter:description', description);
-    addMeta('name', 'twitter:image', resolvedImage);
-    addMeta('name', 'twitter:image:alt', title);
-    addMeta('name', 'twitter:site', '@atomra_romania');
-    addMeta('name', 'twitter:creator', '@atomra_romania');
+    upsertMeta('name', 'twitter:card', 'summary_large_image');
+    upsertMeta('name', 'twitter:title', title);
+    upsertMeta('name', 'twitter:description', description);
+    upsertMeta('name', 'twitter:image', resolvedImage);
+    upsertMeta('name', 'twitter:image:alt', title);
 
-    addLink('dns-prefetch', '//api.stripe.com');
-    addLink('canonical', resolvedCanonical);
-    addLink('alternate', resolvedCanonical, { hreflang: 'ro' });
-    addLink('alternate', resolvedCanonical, { hreflang: 'x-default' });
+    upsertLink('link[rel="canonical"]', 'canonical', resolvedCanonical);
+    upsertLink('link[rel="alternate"][hreflang="ro"]', 'alternate', resolvedCanonical, { hreflang: 'ro' });
+    upsertLink('link[rel="alternate"][hreflang="x-default"]', 'alternate', resolvedCanonical, {
+      hreflang: 'x-default',
+    });
 
+    upsertStructuredData(
+      structuredData || buildDefaultStructuredData(description, resolvedCanonical, resolvedImage)
+    );
+
+    const createdPreloads: HTMLLinkElement[] = [];
     (preloadImages || [])
       .filter((imgSrc) => typeof imgSrc === 'string' && imgSrc.trim().length > 0)
       .forEach((imgSrc) => {
         const fullUrl = getAbsoluteAssetUrl(imgSrc.trim());
-        if (fullUrl && fullUrl.trim().length > 0) {
-          addLink('preload', fullUrl, { as: 'image' });
+        if (!fullUrl) {
+          return;
+        }
+        const alreadyPreloaded = document.head.querySelector(
+          `link[rel="preload"][as="image"][href="${CSS.escape(fullUrl)}"]`
+        );
+        if (!alreadyPreloaded) {
+          const link = document.createElement('link');
+          link.rel = 'preload';
+          link.as = 'image';
+          link.href = fullUrl;
+          link.setAttribute(PRELOAD_MARKER, 'true');
+          document.head.appendChild(link);
+          createdPreloads.push(link);
         }
       });
 
-    const script = createManagedElement<HTMLScriptElement>('script');
-    script.type = 'application/ld+json';
-    script.text = structuredData || buildDefaultStructuredData(description, resolvedCanonical, resolvedImage);
-
     return () => {
-      createdNodes.forEach((node) => node.remove());
-      document.title = previousTitle;
+      createdPreloads.forEach((node) => node.remove());
     };
-  }, [description, keywords, noindex, preloadImages, resolvedCanonical, resolvedImage, structuredData, title, type]);
+  }, [
+    description,
+    keywords,
+    noindex,
+    preloadImages,
+    resolvedCanonical,
+    resolvedImage,
+    structuredData,
+    title,
+    type,
+  ]);
 
   return null;
 };

@@ -28,7 +28,7 @@ const SoyVsSandWaxPage = () => {
   }, []);
 
   const structuredData = `[${generateBreadcrumbStructuredData([
-    { name: 'Home', url: getSiteUrl('/') },
+    { name: 'Acasă', url: getSiteUrl('/') },
     { name: 'Comparație', url: getSiteUrl('/comparatie/ceara-de-soia-vs-ceara-de-nisip') },
     { name: 'Ceară de soia vs ceară de nisip', url: getSiteUrl('/comparatie/ceara-de-soia-vs-ceara-de-nisip') },
   ])},${generateFAQStructuredData(faqItems)}]`;

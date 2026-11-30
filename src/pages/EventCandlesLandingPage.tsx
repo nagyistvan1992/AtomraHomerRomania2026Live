@@ -28,7 +28,7 @@ const EventCandlesLandingPage = () => {
   }, []);
 
   const structuredData = `[${generateBreadcrumbStructuredData([
-    { name: 'Home', url: getSiteUrl('/') },
+    { name: 'Acasă', url: getSiteUrl('/') },
     { name: 'Lumanari nunta si evenimente', url: getSiteUrl('/lumanari-pentru-evenimente') },
   ])},${generateFAQStructuredData(faqItems)}]`;
 

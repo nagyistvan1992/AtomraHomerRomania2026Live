@@ -9,77 +9,34 @@ import AddToCartButton from '../components/AddToCartButton';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getPlaceholderImage, getPreferredImage } from '../utils/imageSources';
 import { getSiteUrl } from '../utils/siteConfig';
-import { generateBreadcrumbStructuredData } from '../utils/seoUtils';
+import { generateBreadcrumbStructuredData, generateItemListStructuredData } from '../utils/seoUtils';
 import type { CatalogProduct as Product } from '../data/catalog';
 
 const EventsCollectionPage = () => {
-  const breadcrumbStructuredData = generateBreadcrumbStructuredData([
-    { name: 'Home', url: getSiteUrl('/') },
-    { name: 'Events Collection', url: getSiteUrl('/events-collection') },
-  ]);
-  const [visibleProducts, setVisibleProducts] = useState<boolean[]>([]);
-  const [eventProducts, setEventProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const initialProducts = getCatalogProductsByCategory('events-collection') as Product[];
+  const [eventProducts] = useState<Product[]>(initialProducts);
+  const [visibleProducts] = useState<boolean[]>(() => new Array(initialProducts.length).fill(true));
+  const [loading] = useState(false);
+  const [error] = useState<string | null>(null);
   const [hoveredProduct, setHoveredProduct] = useState<string | null>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
   useLanguage();
 
-  // Scroll to top when component mounts
+  const structuredData = `[${generateBreadcrumbStructuredData([
+    { name: 'Acasă', url: getSiteUrl('/') },
+    { name: 'Colecția pentru evenimente', url: getSiteUrl('/events-collection') },
+  ])},${generateItemListStructuredData(
+    'Colecția Evenimente — Lumânări Perlate din Soia',
+    eventProducts.map((product) => ({
+      name: product.name,
+      url: getSiteUrl(`/product/${product.slug}`),
+      image: getPreferredImage(product.images, getPlaceholderImage()),
+    }))
+  )}]`;
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
-
-  useEffect(() => {
-    const fetchEventProducts = async () => {
-      try {
-        setLoading(true);
-        setError(null);
-        const uniqueProducts = getCatalogProductsByCategory('events-collection') as Product[];
-
-        setEventProducts([]);
-        setTimeout(() => {
-          setEventProducts(uniqueProducts);
-          setVisibleProducts(new Array(uniqueProducts.length).fill(false));
-        }, 10);
-      } catch (err) {
-        console.error('Error loading event collection:', err);
-        setError('Failed to load products');
-        setEventProducts([]);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchEventProducts();
-  }, []);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            eventProducts.forEach((_, index) => {
-              setTimeout(() => {
-                setVisibleProducts(prev => {
-                  const newVisible = [...prev];
-                  newVisible[index] = true;
-                  return newVisible;
-                });
-              }, index * 80);
-            });
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, [eventProducts]);
 
   const renderStars = (rating: number) => {
     return (
@@ -104,18 +61,7 @@ const EventsCollectionPage = () => {
   if (loading) {
     return (
       <div className="luxury-page-bg luxury-floating-elements min-h-screen pt-32 sm:pt-36 md:pt-40 lg:pt-44">
-        <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-          <div className="absolute top-32 left-16 w-1 h-1 bg-slate-300/20 rounded-full animate-luxury-float"></div>
-          <div className="absolute top-48 right-24 w-0.5 h-0.5 bg-slate-200/30 rounded-full animate-luxury-float" style={{ animationDelay: '2s' }}></div>
-          <div className="absolute bottom-32 left-1/4 w-0.5 h-0.5 bg-slate-300/25 rounded-full animate-luxury-float" style={{ animationDelay: '4s' }}></div>
-          <div className="absolute bottom-48 right-1/4 w-1 h-1 bg-slate-200/20 rounded-full animate-luxury-float" style={{ animationDelay: '1s' }}></div>
-        </div>
-        
         <div className="flex items-center justify-center h-64">
-          <div className="w-20 h-20 relative">
-            <div className="absolute inset-0 rounded-full border-t-2 border-slate-200 animate-spin"></div>
-            <div className="absolute inset-0 rounded-full border-t-2 border-l-2 border-slate-800 animate-spin"></div>
-          </div>
           <p className="mt-4 text-slate-600 font-light">Se încarcă produsele...</p>
         </div>
       </div>
@@ -148,53 +94,44 @@ const EventsCollectionPage = () => {
   return (
     <>
       <SEOHead
-        title="Colecția pentru evenimente | Lumânări din ceară naturală | Atomra Home Romania"
-        description="Descoperă colecția noastră de lumânări din ceară naturală pentru evenimente speciale. Lumânări personalizate pentru nunți, botezuri și alte ocazii memorabile."
-        keywords="lumânări pentru evenimente, ceară naturală, ceară de soia, lumânări pentru nunți, lumânări speciale, lumânări pentru ocazii"
+        title="Lumânări Perlate Evenimente & Nunți | Atomra Home"
+        description="Pachete profesionale de ceară perlată naturală din soia (4.5 kg + 60 fitile cadou) pentru nunți, botezuri, mese festive și restaurante. Fără fum și fără parfum."
+        keywords="lumânări perlate evenimente, decor mese nuntă lumânări, ceară de nisip 4.5 kg, ceară naturală din soia, lumânări restaurante fără fum"
         url={getSiteUrl('/events-collection')}
-        structuredData={breadcrumbStructuredData}
+        structuredData={structuredData}
       />
-      
+
       <div className="luxury-page-bg luxury-floating-elements min-h-screen">
-        {/* Luxury floating decorative elements */}
         <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
           <div className="absolute top-32 left-16 w-1 h-1 bg-slate-300/20 rounded-full animate-luxury-float"></div>
           <div className="absolute top-48 right-24 w-0.5 h-0.5 bg-slate-200/30 rounded-full animate-luxury-float" style={{ animationDelay: '2s' }}></div>
           <div className="absolute bottom-32 left-1/4 w-0.5 h-0.5 bg-slate-300/25 rounded-full animate-luxury-float" style={{ animationDelay: '4s' }}></div>
           <div className="absolute bottom-48 right-1/4 w-1 h-1 bg-slate-200/20 rounded-full animate-luxury-float" style={{ animationDelay: '1s' }}></div>
         </div>
-      
+
         <div className="pt-32 sm:pt-36 md:pt-40 lg:pt-44 relative z-10">
-          {/* Header Section */} 
           <section className="py-6 sm:py-8 bg-white">
             <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
               <div className="mb-6">
-                <Link  
-                  to="/"  
-                  className="flex items-center space-x-2 text-slate-600 hover:text-slate-800 transition-colors duration-200 group" 
-                  onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} 
-                > 
+                <Link
+                  to="/"
+                  className="flex items-center space-x-2 text-slate-600 hover:text-slate-800 transition-colors duration-200 group"
+                  onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                >
                   <ArrowLeft size={18} strokeWidth={1.5} className="group-hover:-translate-x-1 transition-transform duration-200" />
                   <span className="font-light">Înapoi la pagina principală</span>
-                </Link> 
+                </Link>
               </div>
-            
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="text-center mb-12"
-              >
-                <motion.h1 
-                  className="text-3xl sm:text-4xl lg:text-5xl font-extralight text-slate-900 mb-4 tracking-tight"
-                >
-                  Colecția Evenimente
-                </motion.h1>
+
+              <div className="text-center mb-12">
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extralight text-slate-900 mb-4 tracking-tight">
+                  Colecția Evenimente — Lumânări Perlate pentru Nunți și Mese Festive
+                </h1>
                 <div className="w-16 h-px bg-slate-300 mx-auto mb-4"></div>
                 <p className="text-lg text-slate-600 max-w-2xl mx-auto font-light leading-relaxed">
-                  Perfecte pentru ocazii speciale și momente memorabile. Creează atmosfera ideală pentru orice sărbătoare cu colecțiile noastre pentru evenimente.
+                  Ceară perlată 100% naturală din soia, fără fum și fără parfum, pentru mese de nuntă, botezuri, restaurante și evenimente speciale.
                 </p>
-              </motion.div>
+              </div>
             </div>
           </section>
 

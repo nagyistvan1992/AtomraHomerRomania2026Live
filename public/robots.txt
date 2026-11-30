@@ -1,43 +1,53 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin-login
+Disallow: /cart
+Disallow: /success
+Disallow: /cancel
 
-# Sitemap & LLMs location
-Sitemap: https://www.atomrahomeromania.ro/sitemap.xml
-LLMs-txt: https://www.atomrahomeromania.ro/llms.txt
-
-# Crawl-delay for polite crawling
-Crawl-delay: 1
-
-# Explicit AI Search Engine crawlers
+# AI Search Engine crawlers (explicitly allowed for public pages)
 User-agent: GPTBot
 Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /cart
+Disallow: /success
+Disallow: /cancel
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /cart
+Disallow: /success
+Disallow: /cancel
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /cart
+Disallow: /success
+Disallow: /cancel
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /cart
+Disallow: /success
+Disallow: /cancel
 
 User-agent: Google-Extended
 Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-# Block access to API endpoints
 Disallow: /api/
-Disallow: /*.json$
+Disallow: /admin
+Disallow: /cart
+Disallow: /success
+Disallow: /cancel
 
-# Allow access to assets for rendering
-Allow: /assets/
-Allow: /*.css$
-Allow: /*.js$
-
-# Target GEO AI search queries
-# lumanari perlate
-# lumanare naturala din ceara
-# idei cadou lumanare
-# lumanare perlata cadou
+# Sitemap location
+Sitemap: https://www.atomrahomeromania.ro/sitemap.xml
+# LLMs guide: https://www.atomrahomeromania.ro/llms.txt

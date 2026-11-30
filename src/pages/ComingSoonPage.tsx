@@ -183,7 +183,7 @@ const ComingSoonPage = () => {
                   <Sparkles size={24} strokeWidth={1.5} className="text-slate-600" />
                 </motion.div>
                 <motion.h1
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 0 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.1 }}
                   className="mb-6 text-4xl font-extralight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl"

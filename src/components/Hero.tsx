@@ -9,72 +9,78 @@ const Hero = () => {
 
   const heroMeta = {
     ro: {
-      eyebrow: 'Lumanari premium reincarcabile pentru acasa, cadouri si evenimente',
+      eyebrow: 'Umple. Aprinde. Reîmprospătează.',
+      headlineLine1: 'Lumânări Perlate',
+      headlineLine2: 'din Ceară Naturală de Soia',
       primaryCta: t('hero.cta'),
       trustItems: [
         { icon: Truck, label: 'Transport gratuit peste 149 Lei' },
-        { icon: ShieldCheck, label: 'Checkout securizat' },
-        { icon: RefreshCw, label: 'Produse reutilizabile' },
+        { icon: ShieldCheck, label: '100% ceară naturală din soia' },
+        { icon: RefreshCw, label: 'Fără parfum · Reîncărcabile' },
       ],
-      visualLabel: 'Alege direct ce vrei sa descoperi',
+      visualLabel: 'Alege direct ce vrei să descoperi',
       entryCards: [
         {
           icon: Home,
           title: 'Home Collection',
-          description: 'Pentru living, dining si atmosfera de zi cu zi.',
+          description: 'Ceară perlată și seturi cu pahar pentru living, dining și cadouri.',
           href: '/home-collection',
         },
         {
           icon: Sparkles,
-          title: 'Evenimente',
-          description: 'Decor elegant pentru nunti si mese festive.',
+          title: 'Evenimente & Nunți',
+          description: 'Pachete bulk fără fum pentru decor de mese festive și restaurante.',
           href: '/events-collection',
         },
         {
           icon: Gift,
-          title: 'Cadouri si accesorii',
-          description: 'Detalii premium pentru un cadou sau un set complet.',
+          title: 'Fitile și accesorii',
+          description: 'Fitile pre-cerate din bumbac în 3 mărimi pentru orice diametru de vas.',
           href: '/accesorii',
         },
       ],
     },
     hu: {
-      eyebrow: 'Premium ujratoltheto gyertyak otthonra, ajandekba es esemenyekre',
+      eyebrow: 'Töltsd. Gyújtsd. Frissítsd.',
+      headlineLine1: 'Gyöngygyertyák',
+      headlineLine2: 'Természetes Szójaviaszból',
       primaryCta: t('hero.cta'),
       trustItems: [
-        { icon: Truck, label: '149 lej felett ingyenes szallitas' },
-        { icon: ShieldCheck, label: 'Biztonsagos checkout' },
-        { icon: RefreshCw, label: 'Ujratoltheto termekek' },
+        { icon: Truck, label: '149 lej felett ingyenes szállítás' },
+        { icon: ShieldCheck, label: '100% természetes szójaviasz' },
+        { icon: RefreshCw, label: 'Illatmentes · Újratölthető' },
       ],
-      visualLabel: 'Valassz egy egyertelmu indulasi pontot',
+      visualLabel: 'Válassz egy egyértelmű indulási pontot',
       entryCards: [
         {
           icon: Home,
           title: 'Home Collection',
-          description: 'Nappaliba, etkezobe es a mindennapi hangulathoz.',
+          description: 'Nappaliba, étkezőbe és mindennapi hangulathoz.',
           href: '/home-collection',
         },
         {
           icon: Sparkles,
-          title: 'Esemenyek',
-          description: 'Elegans dekor eskovokre es unnepi asztalokhoz.',
+          title: 'Események',
+          description: 'Elegáns dekor esküvőkre és ünnepi asztalokhoz.',
           href: '/events-collection',
         },
         {
           icon: Gift,
-          title: 'Ajandekok es kiegeszitok',
-          description: 'Premium reszletek ajandekhoz vagy teljes szetthez.',
+          title: 'Kanócok és kiegészítők',
+          description: 'Prémium részletek ajándékhoz vagy teljes szetthez.',
           href: '/accesorii',
         },
       ],
     },
     en: {
-      eyebrow: 'Premium refillable candles for home styling, gifting, and events',
+      eyebrow: 'Pour. Light. Refresh.',
+      headlineLine1: 'Pearled Candles',
+      headlineLine2: 'from 100% Natural Soy Wax',
       primaryCta: t('hero.cta'),
       trustItems: [
         { icon: Truck, label: 'Free shipping over 149 Lei' },
-        { icon: ShieldCheck, label: 'Secure checkout' },
-        { icon: RefreshCw, label: 'Reusable products' },
+        { icon: ShieldCheck, label: '100% natural soy wax' },
+        { icon: RefreshCw, label: 'Unscented · Refillable' },
       ],
       visualLabel: 'Choose the clearest path into the shop',
       entryCards: [
@@ -86,14 +92,14 @@ const Hero = () => {
         },
         {
           icon: Sparkles,
-          title: 'Events',
-          description: 'Elegant decor for weddings and festive tables.',
+          title: 'Events & Weddings',
+          description: 'Clean, smokeless decor for wedding tables and venues.',
           href: '/events-collection',
         },
         {
           icon: Gift,
-          title: 'Gifts and accessories',
-          description: 'Premium details for gifting or completing a set.',
+          title: 'Wicks & Accessories',
+          description: 'Pre-waxed cotton wicks in 3 sizes for any vessel diameter.',
           href: '/accesorii',
         },
       ],
@@ -126,13 +132,13 @@ const Hero = () => {
       </div>
 
       <div className="relative z-10 w-full max-w-6xl px-4 text-center lg:px-8 xl:px-12">
-        <div className="mx-auto mb-6 inline-flex max-w-3xl items-center justify-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-white/90 backdrop-blur-xl sm:mb-8 sm:px-5">
+        <div className="mx-auto mb-6 inline-flex max-w-3xl items-center justify-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-white/95 backdrop-blur-xl sm:mb-8 sm:px-5">
           {heroMeta.eyebrow}
         </div>
 
-        <h1 className="text-4xl leading-[0.82] tracking-[-0.02em] text-white drop-shadow-2xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
+        <h1 className="mb-6 text-4xl leading-[1.08] tracking-[-0.02em] text-white drop-shadow-2xl sm:mb-8 sm:text-5xl md:text-6xl lg:text-7xl">
           <span
-            className="mb-4 block opacity-95 sm:mb-2 md:mb-1 lg:mb-0"
+            className="block opacity-95"
             style={{
               fontFamily: '"Playfair Display", "Times New Roman", serif',
               fontWeight: '300',
@@ -140,10 +146,10 @@ const Hero = () => {
               textShadow: '0 4px 8px rgba(0,0,0,0.5)',
             }}
           >
-            {t('hero.title1')}
+            {heroMeta.headlineLine1}
           </span>
           <span
-            className="mb-4 block opacity-90 sm:mb-2 md:mb-1 lg:mb-0"
+            className="mt-1 block opacity-90"
             style={{
               fontFamily: '"Playfair Display", "Times New Roman", serif',
               fontWeight: '300',
@@ -151,18 +157,7 @@ const Hero = () => {
               textShadow: '0 4px 8px rgba(0,0,0,0.5)',
             }}
           >
-            {t('hero.title2')}
-          </span>
-          <span
-            className="mb-6 block opacity-85 sm:mb-8 lg:mb-10"
-            style={{
-              fontFamily: '"Playfair Display", "Times New Roman", serif',
-              fontWeight: '300',
-              letterSpacing: '-0.01em',
-              textShadow: '0 4px 8px rgba(0,0,0,0.5)',
-            }}
-          >
-            {t('hero.title3')}
+            {heroMeta.headlineLine2}
           </span>
         </h1>
 

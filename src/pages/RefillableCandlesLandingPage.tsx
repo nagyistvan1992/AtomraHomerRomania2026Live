@@ -28,7 +28,7 @@ const RefillableCandlesLandingPage = () => {
   }, []);
 
   const structuredData = `[${generateBreadcrumbStructuredData([
-    { name: 'Home', url: getSiteUrl('/') },
+    { name: 'Acasă', url: getSiteUrl('/') },
     { name: 'Lumânări refillabile', url: getSiteUrl('/lumanari-refillabile') },
   ])},${generateFAQStructuredData(faqItems)}]`;
 

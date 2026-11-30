@@ -3,32 +3,32 @@ import { Link } from 'react-router-dom';
 
 const guides = [
   {
-    title: 'Lumanari naturale',
+    title: 'Lumânări din ceară naturală de soia',
     description:
-      'Pentru cautari precum lumanari naturale, lumanare naturala sau lumanari din ceara de soia.',
+      'Descoperă de ce ceara vegetală din soia arde curat, fără fum negru și fără substanțe derivate din petrol.',
     href: '/lumanari-ceara-naturala',
-    cta: 'Vezi pagina',
+    cta: 'Vezi ghidul complet',
   },
   {
-    title: 'Lumanari nunta',
+    title: 'Decor cu lumânări pentru nunți și evenimente',
     description:
-      'Pentru cei care cauta decor elegant pentru nunta, botez sau evenimente cu impact vizual clar.',
+      'Soluții elegante și fără parfum pentru mese festive, nunți, botezuri și spații HoReCa cu impact vizual.',
     href: '/lumanari-pentru-evenimente',
-    cta: 'Exploreaza colectia',
+    cta: 'Explorează ideile de eveniment',
   },
   {
-    title: 'Lumanari handmade',
+    title: 'Lumânări cu aspect artizanal',
     description:
-      'Pentru intentii in care clientul cauta o lumanare cu aspect artizanal, premium si potrivita pentru cadou.',
+      'Creează-ți propriul aranjament în vase din sticlă, ceramică sau piatră folosind perle fine de ceară albă.',
     href: '/lumanari-handmade',
-    cta: 'Descopera optiunile',
+    cta: 'Descoperă opțiunile',
   },
   {
-    title: 'Cadouri personalizate',
+    title: 'Idei de cadouri cu lumânări perlate',
     description:
-      'Pentru cautari de tip idei cadouri personalizate, cadouri premium si gesturi elegante pentru acasa.',
+      'Seturi cadou rafinate cu pahar decorativ și ceară reîncărcabilă, perfecte pentru casă nouă sau aniversări.',
     href: '/cadouri-lumanari-premium',
-    cta: 'Vezi ideile',
+    cta: 'Vezi ideile de cadou',
   },
 ];
 
@@ -38,11 +38,11 @@ const IntentGuides = () => {
       <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
         <div className="mb-12 text-center">
           <h2 className="mb-4 text-3xl font-extralight tracking-tight text-slate-900 sm:text-4xl">
-            Ghiduri si pagini utile
+            Ghiduri și inspirație pentru decor
           </h2>
           <div className="mx-auto mb-5 h-px w-16 bg-slate-300" />
           <p className="mx-auto max-w-3xl text-lg font-light leading-relaxed text-slate-600">
-            Pagini construite pentru intrebarile si cautarile reale pe care le au clientii inainte sa cumpere.
+            Alege ghidul potrivit pentru spațiul tău — de la seri liniștite acasă până la mese festive și cadouri memorabile.
           </p>
         </div>
 

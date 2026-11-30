@@ -1,12 +1,16 @@
-import React, { Suspense, lazy, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import SEOHead from '../components/SEOHead';
 import Hero from '../components/Hero';
 import StorefrontOverview from '../components/StorefrontOverview';
+import HowItWorks from '../components/HowItWorks';
+import CategoryGallery from '../components/CategoryGallery';
+import WhyFoton from '../components/WhyFoton';
+import Reviews from '../components/Reviews';
+import FAQ from '../components/FAQ';
 import AnswerHighlights from '../components/AnswerHighlights';
 import IntentGuides from '../components/IntentGuides';
 import ComparisonGuides from '../components/ComparisonGuides';
-import DeferredSection from '../components/DeferredSection';
 import { getSiteUrl } from '../utils/siteConfig';
 import {
   generateFAQStructuredData,
@@ -15,12 +19,6 @@ import {
   generateWebsiteStructuredData,
 } from '../utils/seoUtils';
 import { getFaqItems } from '../data/faq';
-
-const CategoryGallery = lazy(() => import('../components/CategoryGallery'));
-const HowItWorks = lazy(() => import('../components/HowItWorks'));
-const WhyFoton = lazy(() => import('../components/WhyFoton'));
-const Reviews = lazy(() => import('../components/Reviews'));
-const FAQ = lazy(() => import('../components/FAQ'));
 
 const HomePage = () => {
   const { language } = useLanguage();
@@ -32,25 +30,25 @@ const HomePage = () => {
   const getLocalizedSEO = () => {
     const seoData = {
       ro: {
-        title: 'Atomra Home Romania | Ceară Perlată Naturală & Lumânări Reîncărcabile',
+        title: 'Atomra Home Romania | Ceară Perlată din Soia & Lumânări Perlate',
         description:
-          'Descoperă ceara perlată naturală Atomra. Lumânări reîncărcabile fără parfum, hipoalergenice și elegante. Creează atmosfera perfectă în casa ta cu ceară nisip albă!',
+          'Descoperă ceara perlată 100% naturală din soia Atomra. Lumânări perlate reîncărcabile, fără parfum și fără fum, pentru casă, cadouri și evenimente. Livrare rapidă în România.',
         keywords:
-          'lumanari perlate, lumanare naturala din ceara, idei cadou lumanare, lumanare perlata cadou, ceară perlată, ceară nisip, ceară granulată, lumânări reîncărcabile, rezerve ceară naturală, lumânări fără parfum, lumânări hipoalergenice, ceară naturală albă, lumânări decorative casă, lumânări evenimente și nunți, România',
+          'ceară perlată, ceară de nisip, lumânări perlate, ceară naturală din soia, lumânări reîncărcabile, rezerve ceară naturală, lumânări fără parfum, lumânări hipoalergenice, cadou lumânare naturală, decor mese nuntă lumânări, România',
       },
       hu: {
-        title: 'Atomra Home Romania | Ujratoltheto termeszetes viaszgyertyak',
+        title: 'Atomra Home Romania | Gyöngyviasz & Újratölthető Szójaviasz Gyertyák',
         description:
-          'Fedezd fel az Atomra ujratoltheto termeszetes viaszgyertyakat. Szemelyre szabott, kornyezetbarat es fenntarthato gyertyak szojaviaszbol.',
+          'Fedezd fel az Atomra 100% természetes szójaviasz gyöngygyertyákat. Illatmentes, füstmentes és újratölthető megoldás otthonra, ajándékba és eseményekre.',
         keywords:
-          'termeszetes viaszgyertya, szojaviasz, termeszetes viaszgyertyak, szemelyre szabott gyertya, ujratoltheto gyertyak, fenntarthato gyertyak, Romania',
+          'gyöngyviasz, homokviasz, természetes szójaviasz gyertya, újratölthető gyertya, fenntartható gyertya, Románia',
       },
       en: {
-        title: 'Atomra Home Romania | Refillable natural wax candles',
+        title: 'Atomra Home Romania | Pearled Soy Wax & Refillable Candles',
         description:
-          'Discover Atomra refillable natural wax candles. Customizable, eco-friendly, and sustainable candles made from soy wax. Pour. Light. Refresh.',
+          'Discover Atomra 100% natural pearled soy wax candles. Unscented, clean-burning, and refillable sand wax for home decor, gifts, and weddings across Romania.',
         keywords:
-          'natural wax candle, soy wax, natural wax candles, customized candle, candles made from natural wax, refillable candles, sustainable candles, Romania',
+          'pearled wax candle, sand wax, natural soy wax candles, refillable candles, unscented event candles, Romania',
       },
     };
 
@@ -62,9 +60,6 @@ const HomePage = () => {
     getFaqItems(language).map((item) => ({ question: item.question, answer: item.answer }))
   );
   const homeStructuredData = `[${generateWebsiteStructuredData()},${generateOrganizationStructuredData()},${generateOnlineStoreStructuredData()},${faqStructuredData}]`;
-  const sectionFallback = (
-    <div className="min-h-[520px] animate-pulse bg-gradient-to-b from-slate-50/70 via-white to-slate-50/70" />
-  );
 
   return (
     <div className="luxury-page-bg luxury-floating-elements min-h-screen">
@@ -104,31 +99,21 @@ const HomePage = () => {
       <div className="relative z-10">
         <Hero />
         <StorefrontOverview />
-        <DeferredSection className="luxury-section-dark">
-          <Suspense fallback={sectionFallback}>
-            <HowItWorks />
-          </Suspense>
-        </DeferredSection>
-        <DeferredSection className="luxury-section-light">
-          <Suspense fallback={sectionFallback}>
-            <CategoryGallery />
-          </Suspense>
-        </DeferredSection>
-        <DeferredSection className="luxury-section-light">
-          <Suspense fallback={sectionFallback}>
-            <WhyFoton />
-          </Suspense>
-        </DeferredSection>
-        <DeferredSection className="luxury-section-dark">
-          <Suspense fallback={sectionFallback}>
-            <Reviews />
-          </Suspense>
-        </DeferredSection>
-        <DeferredSection className="luxury-section-light">
-          <Suspense fallback={sectionFallback}>
-            <FAQ />
-          </Suspense>
-        </DeferredSection>
+        <div className="luxury-section-dark">
+          <HowItWorks />
+        </div>
+        <div className="luxury-section-light">
+          <CategoryGallery />
+        </div>
+        <div className="luxury-section-light">
+          <WhyFoton />
+        </div>
+        <div className="luxury-section-dark">
+          <Reviews />
+        </div>
+        <div className="luxury-section-light">
+          <FAQ />
+        </div>
         <AnswerHighlights />
         <IntentGuides />
         <ComparisonGuides />

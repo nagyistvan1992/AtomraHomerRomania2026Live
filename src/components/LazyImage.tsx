@@ -36,8 +36,7 @@ const LazyImage: React.FC<LazyImageProps> = ({
   const [currentSrc, setCurrentSrc] = useState(resolvedSrc);
   const imgRef = useRef<HTMLImageElement>(null);
 
-  // Extract keywords from alt text for SEO
-  const enhancedAlt = alt.includes('ceară naturală') ? alt : `${alt} - Lumânare din ceară naturală`;
+  const enhancedAlt = alt;
 
   useEffect(() => {
     setCurrentSrc(resolvedSrc);

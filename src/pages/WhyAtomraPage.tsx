@@ -9,7 +9,7 @@ import { generateBreadcrumbStructuredData } from '../utils/seoUtils';
 const WhyAtomraPage = () => {
   const { language } = useLanguage();
   const breadcrumbStructuredData = generateBreadcrumbStructuredData([
-    { name: 'Home', url: getSiteUrl('/') },
+    { name: 'Acasă', url: getSiteUrl('/') },
     { name: 'De ce Atomra', url: getSiteUrl('/why-atomra') },
   ]);
 
@@ -193,7 +193,7 @@ const WhyAtomraPage = () => {
           <section className="py-6 sm:py-8 luxury-section-light">
             <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
               <motion.h1
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 0 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
                 className="text-4xl sm:text-5xl lg:text-6xl font-extralight text-slate-900 mb-6 tracking-tight"

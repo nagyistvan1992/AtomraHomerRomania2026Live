@@ -28,7 +28,7 @@ const RefillableVsClassicPage = () => {
   }, []);
 
   const structuredData = `[${generateBreadcrumbStructuredData([
-    { name: 'Home', url: getSiteUrl('/') },
+    { name: 'Acasă', url: getSiteUrl('/') },
     { name: 'Comparație', url: getSiteUrl('/comparatie/lumanari-refillabile-vs-clasice') },
     { name: 'Lumânări refillabile vs clasice', url: getSiteUrl('/comparatie/lumanari-refillabile-vs-clasice') },
   ])},${generateFAQStructuredData(faqItems)}]`;

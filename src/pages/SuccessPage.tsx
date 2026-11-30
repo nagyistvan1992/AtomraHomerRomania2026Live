@@ -180,7 +180,7 @@ const SuccessPage = () => {
                     transition={{ duration: 0.3 }}
                   >
                     <motion.h1 
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={{ opacity: 1, y: 0 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.5, delay: 0.3 }}
                       className="text-3xl font-light text-slate-900 mb-4"
