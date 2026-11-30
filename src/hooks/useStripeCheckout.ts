@@ -24,7 +24,7 @@ export const useStripeCheckout = () => {
       }
       
       const defaultSuccessUrl = `${window.location.origin}/success?session_id={CHECKOUT_SESSION_ID}`;
-      const defaultCancelUrl = `${window.location.origin}/cancel`;
+      const defaultCancelUrl = `${window.location.origin}/cart?step=payment&payment_status=failed`;
 
       const checkoutData = await invokeVercelFunction<{ url?: string; error?: string }>('stripe-checkout', {
         body: {

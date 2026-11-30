@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useLanguage } from '../context/LanguageContext'; 
 import { useStripe } from '../context/StripeContext';
@@ -269,21 +269,42 @@ const DetailsStep = React.memo(({ initialDetails, initialNotes, onBack, onContin
 
 const CartPage = () => {
   const { state, removeItem, updateQuantity, clearCart, closeCart } = useCart();
-  useLanguage();
+  const { language } = useLanguage();
   const { isStripeEnabled } = useStripe();
   const navigate = useNavigate();
-  
-  const [step, setStep] = useState<'cart' | 'details' | 'payment' | 'confirmation'>('cart');
-  const [customerDetails, setCustomerDetails] = useState<CustomerDetails>({
-    name: '',
-    email: '',
-    phone: '',
-    address: '',
-    city: '',
-    postalCode: ''
+  const [searchParams] = useSearchParams();
+
+  const initialSavedDetails = useMemo(() => loadSavedCustomerDetails(), []);
+  const hasSavedDeliveryDetails = Boolean(
+    initialSavedDetails.name.trim() &&
+      initialSavedDetails.email.trim() &&
+      initialSavedDetails.phone.trim() &&
+      initialSavedDetails.address.trim() &&
+      initialSavedDetails.city.trim(),
+  );
+
+  const requestedStep = searchParams.get('step');
+  const paymentStatusParam = searchParams.get('payment_status');
+
+  const [step, setStep] = useState<'cart' | 'details' | 'payment' | 'confirmation'>(() => {
+    if (state.items.length > 0 && (requestedStep === 'payment' || paymentStatusParam === 'failed' || paymentStatusParam === 'cancelled')) {
+      return hasSavedDeliveryDetails ? 'payment' : 'details';
+    }
+    return 'cart';
   });
+  const [customerDetails, setCustomerDetails] = useState<CustomerDetails>(() => initialSavedDetails);
   const [paymentMethod, setPaymentMethod] = useState<'cod' | 'card'>('cod');
-  const [notes, setNotes] = useState('');
+  const [paymentError, setPaymentError] = useState<string | null>(() => {
+    if (paymentStatusParam === 'failed' || paymentStatusParam === 'cancelled') {
+      return language === 'hu'
+        ? 'A kártyás fizetés nem fejeződött be, és nem történt levonás. Választhatod az utánvétes (készpénzes/kártyás átvételkor) fizetést, vagy megpróbálhatod újra a kártyás fizetést.'
+        : language === 'en'
+          ? 'Your card payment was not completed and no amount was charged. You can choose Cash on Delivery or try card payment again.'
+          : 'Plata cu cardul nu a fost finalizată și nu a fost retrasă nicio sumă. Poți alege Plata la livrare (Ramburs) sau poți încerca din nou plata cu cardul.';
+    }
+    return null;
+  });
+  const [notes, setNotes] = useState(() => loadSavedNotes());
   const [loading, setLoading] = useState(false);
   const [orderNumber, setOrderNumber] = useState('');
   const isSubmittingRef = React.useRef(false);
@@ -298,11 +319,30 @@ const CartPage = () => {
   );
   const shippingCost = subtotalAmount > 149 ? 0 : 25;
   const totalAmount = subtotalAmount + shippingCost;
+
+  // Handle return from failed/cancelled Stripe payment and clean query params
+  useEffect(() => {
+    if (requestedStep === 'payment' || paymentStatusParam === 'failed' || paymentStatusParam === 'cancelled') {
+      if (state.items.length > 0) {
+        setStep(hasSavedDeliveryDetails ? 'payment' : 'details');
+      }
+      if (paymentStatusParam === 'failed' || paymentStatusParam === 'cancelled') {
+        setPaymentError(
+          language === 'hu'
+            ? 'A kártyás fizetés nem fejeződött be, és nem történt levonás. Választhatod az utánvétes (készpénzes/kártyás átvételkor) fizetést, vagy megpróbálhatod újra a kártyás fizetést.'
+            : language === 'en'
+              ? 'Your card payment was not completed and no amount was charged. You can choose Cash on Delivery or try card payment again.'
+              : 'Plata cu cardul nu a fost finalizată și nu a fost retrasă nicio sumă. Poți alege Plata la livrare (Ramburs) sau poți încerca din nou plata cu cardul.',
+        );
+      }
+      navigate('/cart', { replace: true });
+    }
+  }, [hasSavedDeliveryDetails, language, navigate, paymentStatusParam, requestedStep, state.items.length]);
   
   // Close the cart drawer once when CartPage mounts
   useEffect(() => {
     closeCart();
-  }, []);
+  }, [closeCart]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -483,8 +523,11 @@ const CartPage = () => {
 
   const processStripePayment = async () => {
     setLoading(true);
+    setPaymentError(null);
     try {
       const details = sanitizeCustomerDetails();
+      saveCustomerDetails(details);
+      saveNotes(notes);
 
       // Import the stripe config to get product price IDs 
       const { getProductById } = await import('../stripe-config');
@@ -515,9 +558,9 @@ const CartPage = () => {
           missingProducts.map(item => item.cartItem.name),
         );
         throw new Error(
-          `Produsele urmatoare nu sunt configurate pentru plata cu cardul: ${missingProducts
+          `Produsele următoare nu sunt configurate pentru plata cu cardul: ${missingProducts
             .map(item => item.cartItem.name)
-            .join(', ')}`,
+            .join(', ')}. Poți finaliza comanda prin Plata la livrare (Ramburs).`,
         );
       }
 
@@ -550,7 +593,12 @@ const CartPage = () => {
       window.location.href = checkoutUrl;
     } catch (error) {
       console.error('Error processing payment:', error);
-      alert(`Error processing payment: ${error instanceof Error ? error.message : 'Unknown error'}`);
+      const errorDetail = error instanceof Error ? error.message : '';
+      setPaymentError(
+        errorDetail ||
+          'Plata cu cardul nu a putut fi inițiată. Poți alege Plata la livrare (Ramburs) sau poți încerca din nou plata cu cardul.',
+      );
+      setStep('payment');
     } finally {
       setLoading(false);
     }
@@ -728,6 +776,58 @@ const CartPage = () => {
           </button>
           <h1 className="text-2xl sm:text-3xl font-light text-slate-900">Metoda de plată</h1>
         </div>
+
+        {paymentError && (
+          <div className="mb-6 rounded-lg border border-amber-300 bg-amber-50 p-5 shadow-sm">
+            <div className="flex items-start gap-3">
+              <AlertCircle size={22} className="text-amber-700 mt-0.5 flex-shrink-0" />
+              <div className="flex-1 min-w-0">
+                <p className="text-sm sm:text-base font-medium text-amber-900 mb-1">
+                  {language === 'hu'
+                    ? 'A kártyás fizetés nem sikerült vagy megszakadt'
+                    : language === 'en'
+                      ? 'Card payment was not completed'
+                      : 'Plata cu cardul nu a fost finalizată'}
+                </p>
+                <p className="text-sm text-amber-800 font-light leading-relaxed">
+                  {paymentError}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPaymentMethod('cod');
+                      setPaymentError(null);
+                    }}
+                    className="rounded-md bg-slate-900 px-4 py-2 text-xs sm:text-sm font-medium text-white hover:bg-slate-800 transition-colors"
+                  >
+                    {language === 'hu'
+                      ? 'Utánvét (készpénz átvételkor) választása'
+                      : language === 'en'
+                        ? 'Choose Cash on Delivery'
+                        : 'Alege Plata la livrare (Ramburs)'}
+                  </button>
+                  {isStripeEnabled && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPaymentMethod('card');
+                        setPaymentError(null);
+                      }}
+                      className="rounded-md border border-amber-300 bg-white px-4 py-2 text-xs sm:text-sm font-medium text-amber-900 hover:bg-amber-100/60 transition-colors"
+                    >
+                      {language === 'hu'
+                        ? 'Kártyás fizetés újbóli próbálása'
+                        : language === 'en'
+                          ? 'Try card payment again'
+                          : 'Încearcă din nou cu cardul'}
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
 
         <div className="bg-white rounded-lg shadow-sm p-6 border border-slate-100 mb-6">
           <h2 className="text-lg font-medium text-slate-900 mb-4 pb-2 border-b border-slate-100">Alege metoda de plată</h2>

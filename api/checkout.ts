@@ -80,7 +80,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       line_items: lineItems.map(({ priceId, quantity }) => ({ price: priceId, quantity })),
       mode: 'payment',
       success_url: `${SITE_URL}/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${SITE_URL}/cancel`,
+      cancel_url: `${SITE_URL}/cart?step=payment&payment_status=failed`,
       locale: 'ro',
       billing_address_collection: 'required',
       shipping_address_collection: { allowed_countries: ['RO'] },
