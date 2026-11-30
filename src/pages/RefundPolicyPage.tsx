@@ -13,10 +13,10 @@ const formattedAddress = `${BUSINESS_ADDRESS.streetAddress}, ${BUSINESS_ADDRESS.
 const structuredData = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: 'Refund Policy | Atomra Home Romania',
+  name: 'Politica de Retur și Livrare | Atomra Home Romania',
   url: getSiteUrl('/refund-policy'),
   description:
-    'Politica de retur si rambursare pentru comenzile plasate pe www.atomrahomeromania.ro.',
+    'Informații complete despre livrarea prin curier în România, transportul gratuit peste 149 Lei și dreptul de retur în 14 zile calendaristice.',
   inLanguage: 'ro-RO',
   publisher: {
     '@type': 'Organization',
@@ -88,8 +88,8 @@ const RefundPolicyPage = () => {
   return (
     <>
       <SEOHead
-        title="Refund Policy | Atomra Home Romania"
-        description="Politica de retur si rambursare pentru comenzile plasate pe www.atomrahomeromania.ro."
+        title="Politica de Retur și Livrare | Atomra Home Romania"
+        description="Informații complete despre livrarea prin curier în România, transportul gratuit peste 149 Lei și dreptul de retur în 14 zile calendaristice."
         url={getSiteUrl('/refund-policy')}
         structuredData={structuredData}
       />

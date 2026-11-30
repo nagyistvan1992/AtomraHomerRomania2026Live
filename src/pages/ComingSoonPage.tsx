@@ -140,6 +140,7 @@ const ComingSoonPage = () => {
         description={content.seoDescription}
         keywords={content.seoKeywords}
         url={getSiteUrl('/coming-soon')}
+        noindex
       />
 
       <div className="luxury-page-bg luxury-floating-elements min-h-screen">

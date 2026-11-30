@@ -105,7 +105,7 @@ const CookieBanner: React.FC = () => {
     hu: {
       title: 'Tiszteletben tartjuk az adataid védelmét (EU GDPR)',
       description:
-        'Sütiket használunk a kosár működéséhez és a biztonsághoz. Az analitikai és marketing sütik opciói teljesen választatóak.',
+        'Sütiket használunk a kosár működéséhez és a biztonsághoz. Az analitikai és marketing sütik opciói teljesen választhatóak.',
       acceptAll: 'Összes elfogadása',
       rejectAll: 'Összes elutasítása',
       preferences: 'Beállítások',

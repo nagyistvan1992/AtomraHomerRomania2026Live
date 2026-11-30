@@ -541,12 +541,44 @@ for (const meta of staticRouteMeta) {
   const imageUrl = meta.image ? toAbsoluteUrl(SITE_URL, meta.image) : SITE_OG_IMAGE_URL;
   const heading = meta.title.split('|')[0].trim();
   const isHu = meta.lang === 'hu';
-  const breadcrumb = JSON.stringify(
-    createBreadcrumbData([
-      { name: isHu ? 'Főoldal' : 'Acasă', url: `${SITE_URL}/` },
-      { name: heading, url: canonicalUrl },
-    ])
-  );
+
+  const huFaqs = [
+    {
+      question: 'Hol kapható homokgyertya (gyöngygyertya) Romániában?',
+      answer:
+        'Az Atomra Home Romania webáruházból közvetlenül, romániai raktárról rendelhetsz 100% természetes szójaviasz homokgyertyát, 1–2 munkanapos kiszállítással Erdélybe és egész Romániába.',
+    },
+    {
+      question: 'Miből készül az Atomra homokgyertya, van-e illata vagy füstje?',
+      answer:
+        '100%-ban természetes, növényi szójaviaszból készül paraffin és szintetikus illatanyag nélkül, teljesen füst- és illatmentesen ég.',
+    },
+    {
+      question: 'Mennyibe kerül a szállítás Romániában és Erdélyben?',
+      answer:
+        'A szállítás 1–2 munkanap alatt érkezik meg futárral; 149 Lei feletti rendelés esetén teljesen ingyenes (alatta 25 Lei).',
+    },
+  ];
+
+  const breadcrumbSchema = createBreadcrumbData([
+    { name: isHu ? 'Főoldal' : 'Acasă', url: `${SITE_URL}/` },
+    { name: heading, url: canonicalUrl },
+  ]);
+
+  const structuredDataForRoute = isHu
+    ? JSON.stringify([
+        breadcrumbSchema,
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: huFaqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+          })),
+        },
+      ])
+    : JSON.stringify(breadcrumbSchema);
 
   const extraLinks =
     meta.route === '/blog'
@@ -556,13 +588,23 @@ for (const meta of staticRouteMeta) {
               `<li><a href="/blog/${escapeHtml(post.slug)}">${escapeHtml(post.title)}</a> — ${escapeHtml(post.description)}</li>`
           )
           .join('')}</ul>`
-      : `<ul>${catalogProducts
-          .filter((p) => p.in_stock)
-          .map(
-            (p) =>
-              `<li><a href="/product/${escapeHtml(p.slug)}">${escapeHtml(p.name)} — ${Number(p.price).toFixed(0)} Lei</a></li>`
-          )
-          .join('')}</ul>`;
+      : isHu
+        ? `<h2>Homokgyertya csomagok és árak (raktárról, 1–2 napos kiszállítással)</h2>
+          <ul>
+            <li><a href="/product/pachet-essenza-150g">Essenza csomag 150 g + 3 kanóc + üvegpohár — 39 Lei</a></li>
+            <li><a href="/product/pachet-splendore-250g">Splendore csomag 250 g + 5 kanóc + dekorpohár — 59 Lei</a></li>
+            <li><a href="/product/granule-box-750g">Granule Box 750 g homokgyertya + 10 kanóc (120–160 óra) — 98 Lei</a></li>
+            <li><a href="/product/ceara-nisip-4-5kg-evenimente">Esküvői &amp; rendezvény csomag 4,5 kg + 60 kanóc (ingyenes szállítás) — 380 Lei</a></li>
+          </ul>
+          <h2>Gyakori kérdések</h2>
+          ${huFaqs.map((f) => `<h3>${escapeHtml(f.question)}</h3><p>${escapeHtml(f.answer)}</p>`).join('')}`
+        : `<ul>${catalogProducts
+            .filter((p) => p.in_stock)
+            .map(
+              (p) =>
+                `<li><a href="/product/${escapeHtml(p.slug)}">${escapeHtml(p.name)} — ${Number(p.price).toFixed(0)} Lei</a></li>`
+            )
+            .join('')}</ul>`;
 
   const routeBodyHtml = `<main style="max-width:1040px;margin:0 auto;padding:48px 24px;font-family:Inter,system-ui,sans-serif">
     <nav aria-label="Breadcrumb"><a href="/">${isHu ? 'Főoldal' : 'Acasă'}</a> / <span>${escapeHtml(heading)}</span></nav>
@@ -576,7 +618,7 @@ for (const meta of staticRouteMeta) {
     description: meta.description,
     canonicalUrl,
     imageUrl,
-    structuredData: breadcrumb,
+    structuredData: structuredDataForRoute,
     bodyHtml: routeBodyHtml,
     lang: meta.lang || 'ro',
   });

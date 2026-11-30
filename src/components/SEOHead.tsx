@@ -170,8 +170,19 @@ const SEOHead: React.FC<SEOHeadProps> = ({
       upsertLink('link[rel="alternate"][hreflang="x-default"]', 'alternate', `${SITE_URL}/`, {
         hreflang: 'x-default',
       });
+    } else if (resolvedCanonical === `${SITE_URL}/`) {
+      upsertLink('link[rel="alternate"][hreflang="ro"]', 'alternate', `${SITE_URL}/`, { hreflang: 'ro' });
+      upsertLink('link[rel="alternate"][hreflang="hu"]', 'alternate', `${SITE_URL}/homokgyertya-romania`, {
+        hreflang: 'hu',
+      });
+      upsertLink('link[rel="alternate"][hreflang="x-default"]', 'alternate', `${SITE_URL}/`, {
+        hreflang: 'x-default',
+      });
     } else {
       upsertLink('link[rel="alternate"][hreflang="ro"]', 'alternate', resolvedCanonical, { hreflang: 'ro' });
+      document.head
+        .querySelectorAll('link[rel="alternate"][hreflang="hu"]')
+        .forEach((node) => node.remove());
       upsertLink('link[rel="alternate"][hreflang="x-default"]', 'alternate', resolvedCanonical, {
         hreflang: 'x-default',
       });
