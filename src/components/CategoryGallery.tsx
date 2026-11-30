@@ -39,7 +39,7 @@ const CategoryGallery = () => {
 
   return (
     <section className="py-20 sm:py-24 lg:py-32">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-10">
         <div className="text-center mb-16 sm:mb-20">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extralight text-slate-900 mb-6 tracking-tight">
             {t('categories.title')}
@@ -50,7 +50,7 @@ const CategoryGallery = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 lg:gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8 lg:gap-12">
           {categories.map((category) => (
             <Link
               key={category.id}
@@ -83,7 +83,7 @@ const CategoryGallery = () => {
                   </>
                 )}
 
-                <div className="absolute inset-0 flex flex-col justify-center items-center text-center p-6 sm:p-8 lg:p-12">
+                <div className="absolute inset-0 flex flex-col justify-center items-center text-center p-4 sm:p-8 lg:p-12">
                   <h3
                     className={`text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-extralight mb-3 sm:mb-4 tracking-tight transform group-hover:scale-105 transition-all duration-500 ${
                       category.id === 'coming' ? 'text-amber-50' : 'text-white'

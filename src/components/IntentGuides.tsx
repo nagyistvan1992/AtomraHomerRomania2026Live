@@ -35,7 +35,7 @@ const guides = [
 const IntentGuides = () => {
   return (
     <section className="luxury-section-dark py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-6xl px-3 sm:px-6 lg:px-10">
         <div className="mb-12 text-center">
           <h2 className="mb-4 text-3xl font-extralight tracking-tight text-slate-900 sm:text-4xl">
             Ghiduri și inspirație pentru decor
@@ -48,7 +48,7 @@ const IntentGuides = () => {
 
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {guides.map((guide) => (
-            <article key={guide.href} className="luxury-card rounded-lg p-6 sm:p-8">
+            <article key={guide.href} className="luxury-card rounded-lg p-4 sm:p-8">
               <h3 className="mb-3 text-xl font-light text-slate-900">{guide.title}</h3>
               <p className="text-sm font-light leading-7 text-slate-600">{guide.description}</p>
               <Link

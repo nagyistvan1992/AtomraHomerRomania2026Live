@@ -272,7 +272,7 @@ const InstructionsPage = () => {
 
         <div className="relative z-10 pt-32 sm:pt-36 md:pt-40 lg:pt-44">
           <section className="luxury-section-light py-6 sm:py-8">
-            <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 text-center">
+            <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-10 text-center">
               <motion.h1
                 initial={{ opacity: 1, y: 0 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -294,7 +294,7 @@ const InstructionsPage = () => {
           </section>
 
           <section className="luxury-section-dark py-16 sm:py-20">
-            <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+            <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-10">
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -310,7 +310,7 @@ const InstructionsPage = () => {
                   {content.steps.map((step, index) => (
                     <div key={step.title} className="flex flex-col gap-8 items-center md:flex-row">
                       <div className="md:w-1/2">
-                        <div className="luxury-card h-full rounded-lg p-6">
+                        <div className="luxury-card h-full rounded-lg p-4 sm:p-6">
                           <div className="mb-4 flex items-center gap-4">
                             <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-slate-100">
                               <span className="font-medium text-slate-900">{index + 1}</span>
@@ -332,7 +332,7 @@ const InstructionsPage = () => {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.3 }}
-                className="luxury-card mb-16 rounded-lg p-8 lg:p-10"
+                className="luxury-card mb-16 rounded-lg p-5 sm:p-8 lg:p-10"
               >
                 <div className="mb-6 flex items-center justify-center gap-3">
                   <ShieldCheck size={22} strokeWidth={1.5} className="text-slate-700" />
@@ -354,7 +354,7 @@ const InstructionsPage = () => {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.4 }}
-                className="luxury-card mb-16 rounded-lg p-8 lg:p-10"
+                className="luxury-card mb-16 rounded-lg p-5 sm:p-8 lg:p-10"
               >
                 <div className="mb-6 flex items-center justify-center gap-3">
                   <Flame size={22} strokeWidth={1.5} className="text-slate-700" />
@@ -365,7 +365,7 @@ const InstructionsPage = () => {
                 </p>
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
                   {content.wickSizes.map((size) => (
-                    <div key={size.name} className="rounded-lg bg-slate-50 p-6">
+                    <div key={size.name} className="rounded-lg bg-slate-50 p-4 sm:p-6">
                       <h3 className="mb-2 text-lg font-light text-slate-900">{size.name}</h3>
                       <p className="mb-3 font-light text-slate-600">{size.description}</p>
                       <p className="text-sm italic text-slate-500">{size.note}</p>
@@ -378,7 +378,7 @@ const InstructionsPage = () => {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.5 }}
-                className="luxury-card rounded-lg p-8 lg:p-10"
+                className="luxury-card rounded-lg p-5 sm:p-8 lg:p-10"
               >
                 <div className="mb-6 flex items-center justify-center gap-3">
                   <AlertTriangle size={22} strokeWidth={1.5} className="text-slate-700" />

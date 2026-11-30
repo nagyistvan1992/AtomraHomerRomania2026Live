@@ -241,7 +241,7 @@ const WholesalePage = () => {
 
         <div className="pt-32 sm:pt-36 md:pt-40 lg:pt-44 relative z-10">
           <section className="py-6 sm:py-8 luxury-section-light">
-            <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
+            <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-10 text-center">
               <motion.h1
                 initial={{ opacity: 1, y: 0 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -268,14 +268,14 @@ const WholesalePage = () => {
           </section>
 
           <section className="py-16 sm:py-20 luxury-section-dark">
-            <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-10">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
                 <motion.div
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.5, delay: 0.4 }}
                 >
-                  <div className="luxury-card p-8 rounded-lg h-full">
+                  <div className="luxury-card p-5 sm:p-8 rounded-lg h-full">
                     <p className="text-lg text-slate-600 font-light mb-8 leading-relaxed">
                       {content.description}
                     </p>
@@ -308,7 +308,7 @@ const WholesalePage = () => {
                       </ul>
                     </div>
 
-                    <div className="bg-slate-50 p-6 rounded-lg">
+                    <div className="bg-slate-50 p-4 sm:p-6 rounded-lg">
                       <h2 className="text-xl font-light text-slate-900 mb-4">{content.contactTitle}</h2>
                       <p className="text-slate-600 font-light mb-4">{content.contactDescription}</p>
                       <div className="space-y-2">
@@ -330,7 +330,7 @@ const WholesalePage = () => {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.5, delay: 0.4 }}
                 >
-                  <div className="luxury-card p-8 rounded-lg">
+                  <div className="luxury-card p-5 sm:p-8 rounded-lg">
                     <h2 className="text-2xl font-light text-slate-900 mb-6">{content.formTitle}</h2>
 
                     <form className="space-y-6">
@@ -412,7 +412,7 @@ const WholesalePage = () => {
               </div>
 
               <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.5 }} className="luxury-card p-6 rounded-lg text-center">
+                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.5 }} className="luxury-card p-4 sm:p-6 rounded-lg text-center">
                   <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Package size={24} className="text-slate-600" />
                   </div>
@@ -420,7 +420,7 @@ const WholesalePage = () => {
                   <p className="text-slate-600 font-light">{content.featureDescriptions[0]}</p>
                 </motion.div>
 
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.6 }} className="luxury-card p-6 rounded-lg text-center">
+                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.6 }} className="luxury-card p-4 sm:p-6 rounded-lg text-center">
                   <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Truck size={24} className="text-slate-600" />
                   </div>
@@ -428,7 +428,7 @@ const WholesalePage = () => {
                   <p className="text-slate-600 font-light">{content.featureDescriptions[1]}</p>
                 </motion.div>
 
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.7 }} className="luxury-card p-6 rounded-lg text-center">
+                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.7 }} className="luxury-card p-4 sm:p-6 rounded-lg text-center">
                   <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
                     <DollarSign size={24} className="text-slate-600" />
                   </div>

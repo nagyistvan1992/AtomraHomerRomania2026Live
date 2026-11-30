@@ -139,7 +139,7 @@ const StorefrontOverview = () => {
 
   return (
     <section className="luxury-section-light py-16 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-10">
         <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
           <div>
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-4 py-2 text-xs uppercase tracking-[0.2em] text-slate-500">

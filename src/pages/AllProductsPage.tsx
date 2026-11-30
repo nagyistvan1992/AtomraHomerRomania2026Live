@@ -167,7 +167,7 @@ const AllProductsPage = () => {
   if (loading) {
     return (
       <div className="luxury-page-bg luxury-floating-elements min-h-screen pt-24 sm:pt-36 md:pt-40 lg:pt-44">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center justify-center h-64">
             <div className="w-20 h-20 relative">
               <div className="absolute inset-0 rounded-full border-t-2 border-slate-200 animate-spin"></div>
@@ -183,7 +183,7 @@ const AllProductsPage = () => {
   if (error) {
     return (
       <div className="luxury-page-bg luxury-floating-elements min-h-screen pt-24 sm:pt-36 md:pt-40 lg:pt-44">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center justify-center py-20">
             <div className="w-20 h-20 flex items-center justify-center rounded-full bg-red-50 mb-6">
               <AlertCircle className="h-10 w-10 text-red-500" />
@@ -234,7 +234,7 @@ const AllProductsPage = () => {
         </div>
         
         <div className="pt-24 sm:pt-36 md:pt-40 lg:pt-44 relative z-10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-4 sm:py-6">
+          <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-10 py-4 sm:py-6">
             {/* Header with Back Link */}
             <div className="mb-4 sm:mb-8">
               <Link 

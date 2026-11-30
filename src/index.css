@@ -174,10 +174,6 @@
   
   /* Mobile optimizations */
   @media (max-width: 640px) {
-    .luxury-card {
-      padding: 1rem;
-    }
-    
     h1, h2, h3 {
       word-break: break-word;
     }

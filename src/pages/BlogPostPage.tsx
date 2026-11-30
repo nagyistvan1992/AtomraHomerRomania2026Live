@@ -35,7 +35,7 @@ const BlogPostPage: React.FC = () => {
           url={getSiteUrl('/blog')}
           noindex
         />
-        <div className="min-h-screen bg-white pt-36 sm:pt-44 pb-20 px-6 text-center">
+        <div className="min-h-screen bg-white pt-36 sm:pt-44 pb-20 px-3 sm:px-6 text-center">
           <div className="max-w-xl mx-auto">
             <h1 className="text-3xl font-extralight text-slate-900 mb-4">Articolul nu a fost găsit</h1>
             <p className="text-slate-600 font-light mb-8">
@@ -86,7 +86,7 @@ const BlogPostPage: React.FC = () => {
       />
 
       <article className="luxury-page-bg min-h-screen pt-32 sm:pt-36 md:pt-40 lg:pt-44 pb-20">
-        <div className="max-w-4xl mx-auto px-6 sm:px-8">
+        <div className="max-w-4xl mx-auto px-3 sm:px-6">
           {/* Breadcrumbs */}
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-500 mb-6">
             <Link to="/" className="hover:text-slate-900 transition-colors">
@@ -143,7 +143,7 @@ const BlogPostPage: React.FC = () => {
           </div>
 
           {/* Direct GEO Answer Summary */}
-          <div className="rounded-2xl border border-amber-200/70 bg-amber-50/50 p-6 sm:p-7 mb-10">
+          <div className="rounded-2xl border border-amber-200/70 bg-amber-50/50 p-4 sm:p-7 mb-10">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-800 mb-2">
               Pe scurt — Răspuns rapid
             </p>
@@ -153,7 +153,7 @@ const BlogPostPage: React.FC = () => {
           </div>
 
           {/* Article Sections */}
-          <div className="space-y-10 bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-10 shadow-sm">
+          <div className="space-y-10 bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-10 shadow-sm">
             {post.sections.map((section) => (
               <section key={section.heading} className="space-y-4">
                 <h2 className="text-2xl sm:text-3xl font-light text-slate-900 tracking-tight">

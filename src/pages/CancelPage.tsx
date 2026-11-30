@@ -21,8 +21,8 @@ const CancelPage = () => {
       />
 
       <div className="luxury-page-bg min-h-screen pt-40 sm:pt-44">
-        <div className="max-w-xl mx-auto px-4 sm:px-6 py-16 text-center">
-          <div className="luxury-card p-8 sm:p-10 rounded-lg">
+        <div className="max-w-xl mx-auto px-3 sm:px-6 py-16 text-center">
+          <div className="luxury-card p-5 sm:p-10 rounded-lg">
             <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-5">
               <CreditCard size={30} className="text-amber-700" />
             </div>

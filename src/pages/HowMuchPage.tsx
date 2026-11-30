@@ -236,7 +236,7 @@ const HowMuchPage = () => {
 
         <div className="relative z-10 pt-32 sm:pt-36 md:pt-40 lg:pt-44">
           <section className="luxury-section-light py-6 sm:py-8">
-            <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 text-center">
+            <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-10 text-center">
               <motion.h1
                 initial={{ opacity: 1, y: 0 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -258,12 +258,12 @@ const HowMuchPage = () => {
           </section>
 
           <section className="luxury-section-dark py-16 sm:py-20">
-            <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
+            <div className="mx-auto max-w-6xl px-3 sm:px-6 lg:px-10">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
-                className="luxury-card mb-10 rounded-lg p-8 text-center lg:p-12"
+                className="luxury-card mb-10 rounded-lg p-5 sm:p-8 text-center lg:p-12"
               >
                 <p className="mx-auto max-w-4xl text-lg font-light leading-relaxed text-slate-600">
                   {content.intro}
@@ -274,7 +274,7 @@ const HowMuchPage = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.3 }}
-                className="luxury-card mb-10 rounded-lg p-8 lg:p-10"
+                className="luxury-card mb-10 rounded-lg p-5 sm:p-8 lg:p-10"
               >
                 <div className="mb-6 flex items-center justify-center gap-3">
                   <Calculator size={22} strokeWidth={1.5} className="text-slate-700" />
@@ -345,7 +345,7 @@ const HowMuchPage = () => {
 
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
                   {content.guide.map((item) => (
-                    <div key={item.title} className="luxury-card rounded-lg p-6">
+                    <div key={item.title} className="luxury-card rounded-lg p-4 sm:p-6">
                       <h3 className="mb-2 text-lg font-light text-slate-900">{item.title}</h3>
                       <p className="mb-3 text-sm font-light text-slate-500">{item.size}</p>
                       <p className="mb-3 text-xl font-medium text-slate-900">{item.amount}</p>
@@ -359,7 +359,7 @@ const HowMuchPage = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.5 }}
-                className="luxury-card mb-10 rounded-lg p-8 lg:p-10"
+                className="luxury-card mb-10 rounded-lg p-5 sm:p-8 lg:p-10"
               >
                 <div className="mb-6 flex items-center justify-center gap-3">
                   <Sparkles size={22} strokeWidth={1.5} className="text-slate-700" />

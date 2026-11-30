@@ -214,7 +214,7 @@ const PlantBasedPage = () => {
 
         <div className="relative z-10 pt-32 sm:pt-36 md:pt-40 lg:pt-44">
           <section className="luxury-section-light py-6 sm:py-8">
-            <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 text-center">
+            <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-10 text-center">
               <motion.h1
                 initial={{ opacity: 1, y: 0 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -236,12 +236,12 @@ const PlantBasedPage = () => {
           </section>
 
           <section className="luxury-section-dark py-16 sm:py-20">
-            <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
+            <div className="mx-auto max-w-6xl px-3 sm:px-6 lg:px-10">
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
-                className="luxury-card mb-10 rounded-lg p-8 text-center lg:p-12"
+                className="luxury-card mb-10 rounded-lg p-5 sm:p-8 text-center lg:p-12"
               >
                 <p className="mx-auto max-w-4xl text-lg font-light leading-relaxed text-slate-600">
                   {content.intro}
@@ -259,7 +259,7 @@ const PlantBasedPage = () => {
                       initial={{ opacity: 0, y: 24 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.5, delay: 0.25 + index * 0.08 }}
-                      className="luxury-card rounded-lg p-8"
+                      className="luxury-card rounded-lg p-5 sm:p-8"
                     >
                       <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-white/80 shadow-sm">
                         <Icon size={24} strokeWidth={1.5} className={item.color} />
@@ -275,7 +275,7 @@ const PlantBasedPage = () => {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.55 }}
-                className="luxury-card mb-10 rounded-lg p-8 lg:p-10"
+                className="luxury-card mb-10 rounded-lg p-5 sm:p-8 lg:p-10"
               >
                 <h2 className="mb-4 text-center text-2xl font-light text-slate-900">{content.blendTitle}</h2>
                 <p className="mx-auto max-w-4xl text-center font-light leading-relaxed text-slate-600">
@@ -287,7 +287,7 @@ const PlantBasedPage = () => {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.65 }}
-                className="luxury-card mb-10 rounded-lg p-8 lg:p-10"
+                className="luxury-card mb-10 rounded-lg p-5 sm:p-8 lg:p-10"
               >
                 <h2 className="mb-6 text-center text-2xl font-light text-slate-900">
                   {content.principlesTitle}

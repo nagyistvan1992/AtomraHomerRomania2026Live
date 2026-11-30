@@ -191,7 +191,7 @@ const WhyAtomraPage = () => {
 
         <div className="pt-32 sm:pt-36 md:pt-40 lg:pt-44 relative z-10">
           <section className="py-6 sm:py-8 luxury-section-light">
-            <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
+            <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-10 text-center">
               <motion.h1
                 initial={{ opacity: 1, y: 0 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -218,7 +218,7 @@ const WhyAtomraPage = () => {
           </section>
 
           <section className="py-16 sm:py-20 luxury-section-dark">
-            <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-10">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
                 {content.features.map((feature, index) => (
                   <motion.div
@@ -226,7 +226,7 @@ const WhyAtomraPage = () => {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.4 + index * 0.08 }}
-                    className="luxury-card p-8 rounded-lg text-center"
+                    className="luxury-card p-5 sm:p-8 rounded-lg text-center"
                   >
                     <div className="w-16 h-16 bg-white/80 rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm">
                       {feature.icon}
@@ -241,7 +241,7 @@ const WhyAtomraPage = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.9 }}
-                className="luxury-card p-8 rounded-lg mb-12"
+                className="luxury-card p-5 sm:p-8 rounded-lg mb-12"
               >
                 <h2 className="text-2xl font-light text-slate-900 mb-6 text-center">{content.missionTitle}</h2>
                 <p className="text-lg text-slate-600 font-light leading-relaxed text-center max-w-4xl mx-auto">
@@ -253,7 +253,7 @@ const WhyAtomraPage = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 1 }}
-                className="luxury-card p-8 rounded-lg"
+                className="luxury-card p-5 sm:p-8 rounded-lg"
               >
                 <h2 className="text-2xl font-light text-slate-900 mb-6 text-center">{content.valuesTitle}</h2>
                 <div className="max-w-3xl mx-auto">

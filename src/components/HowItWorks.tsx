@@ -34,7 +34,7 @@ const HowItWorks = () => {
 
   return (
     <section className="overflow-x-hidden py-20 sm:py-28 lg:py-36">
-      <div className="max-w-[2000px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[2000px] mx-auto px-3 sm:px-6 lg:px-8">
         <div className="text-center mb-16 sm:mb-24">
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extralight text-slate-900 mb-6 sm:mb-8 tracking-tight">
             {t('howItWorks.title')}

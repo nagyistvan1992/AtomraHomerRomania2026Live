@@ -329,7 +329,7 @@ const ProductPage = () => {
   if (loading) {
     return (
       <div className="pt-32 sm:pt-36 md:pt-40 lg:pt-44 min-h-screen bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-12">
           <div className="animate-pulse">
             <div className="h-8 bg-gray-200 rounded w-64 mb-8"></div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
@@ -364,7 +364,7 @@ const ProductPage = () => {
           noindex
         />
         <div className="pt-32 sm:pt-36 md:pt-40 lg:pt-44 min-h-screen bg-white">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
+          <div className="max-w-3xl mx-auto px-3 sm:px-6 lg:px-8 py-12 text-center">
             <h1 className="text-2xl sm:text-3xl font-light text-gray-900 mb-4">Produs indisponibil</h1>
             <p className="text-gray-600 font-light mb-8">
               {loadError || 'Nu am găsit acest produs. Poți explora întreaga noastră colecție disponibilă în stoc.'}
@@ -475,7 +475,7 @@ const ProductPage = () => {
       )}
       
       <div className="pt-28 sm:pt-36 md:pt-40 lg:pt-44 min-h-screen bg-white overflow-x-hidden" ref={pageRef}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-12">
           {/* Breadcrumb Navigation */}
           <nav className={`flex flex-wrap items-center gap-x-2 gap-y-1 mb-4 text-xs sm:text-sm transition-all duration-700 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
@@ -939,7 +939,7 @@ const ProductPage = () => {
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-12 sm:mb-16">
-                    <div className="bg-stone-50/80 rounded-2xl p-6 sm:p-8 border border-stone-200/70">
+                    <div className="bg-stone-50/80 rounded-2xl p-4 sm:p-8 border border-stone-200/70">
                       <h3 className="text-lg sm:text-xl font-serif font-medium text-neutral-900 mb-4 pb-3 border-b border-stone-200/80">
                         Ghid de compatibilitate pe diametru
                       </h3>
@@ -950,7 +950,7 @@ const ProductPage = () => {
                       </ul>
                     </div>
 
-                    <div className="bg-stone-50/80 rounded-2xl p-6 sm:p-8 border border-stone-200/70">
+                    <div className="bg-stone-50/80 rounded-2xl p-4 sm:p-8 border border-stone-200/70">
                       <h3 className="text-lg sm:text-xl font-serif font-medium text-neutral-900 mb-4 pb-3 border-b border-stone-200/80">
                         Recomandări pentru ardere curată
                       </h3>
@@ -982,7 +982,7 @@ const ProductPage = () => {
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-12 sm:mb-16">
-                    <div className="bg-stone-50/80 rounded-2xl p-6 sm:p-8 border border-stone-200/70 hover:border-stone-300 transition-colors">
+                    <div className="bg-stone-50/80 rounded-2xl p-4 sm:p-8 border border-stone-200/70 hover:border-stone-300 transition-colors">
                       <h3 className="text-lg sm:text-xl font-serif font-medium text-neutral-900 mb-4 pb-3 border-b border-stone-200/80">
                         Beneficiile cerii perlate din soia
                       </h3>
@@ -1003,7 +1003,7 @@ const ProductPage = () => {
                       </ul>
                     </div>
 
-                    <div className="bg-stone-50/80 rounded-2xl p-6 sm:p-8 border border-stone-200/70 hover:border-stone-300 transition-colors">
+                    <div className="bg-stone-50/80 rounded-2xl p-4 sm:p-8 border border-stone-200/70 hover:border-stone-300 transition-colors">
                       <h3 className="text-lg sm:text-xl font-serif font-medium text-neutral-900 mb-4 pb-3 border-b border-stone-200/80">
                         Cum folosești și întreții lumânarea perlată
                       </h3>
@@ -1029,7 +1029,7 @@ const ProductPage = () => {
               )}
 
               {/* Editorial Conclusion Banner */}
-              <div className="bg-neutral-900 rounded-2xl p-6 sm:p-10 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
+              <div className="bg-neutral-900 rounded-2xl p-4 sm:p-10 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
                 <div className="space-y-2 text-center sm:text-left">
                   <h3 className="text-lg sm:text-xl font-serif font-light text-neutral-100">
                     Transformă-ți spațiul cu ceara perlată din soia Atomra

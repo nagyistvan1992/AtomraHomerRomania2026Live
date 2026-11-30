@@ -45,7 +45,7 @@ const EventCandlesLandingPage = () => {
 
       <div className="luxury-page-bg min-h-screen pt-32 sm:pt-36 md:pt-40">
         <section className="luxury-section-light py-12 sm:py-16">
-          <div className="mx-auto max-w-5xl px-6 text-center sm:px-8 lg:px-12">
+          <div className="mx-auto max-w-5xl px-3 text-center sm:px-6 lg:px-10">
             <p className="mb-4 text-sm uppercase tracking-[0.3em] text-slate-500">Decor pentru nuntă și evenimente</p>
             <h1 className="mb-6 text-4xl font-extralight tracking-tight text-slate-900 sm:text-5xl">
               Lumânări de nuntă cu aspect premium și atmosferă coerentă pe fiecare masă
@@ -58,8 +58,8 @@ const EventCandlesLandingPage = () => {
         </section>
 
         <section className="luxury-section-dark py-12 sm:py-16">
-          <div className="mx-auto grid max-w-6xl gap-8 px-6 sm:px-8 lg:grid-cols-3 lg:px-12">
-            <article className="luxury-card rounded-lg p-8">
+          <div className="mx-auto grid max-w-6xl gap-8 px-3 sm:px-6 lg:grid-cols-3 lg:px-10">
+            <article className="luxury-card rounded-lg p-5 sm:p-8">
               <h2 className="mb-4 text-2xl font-light text-slate-900">Uniformitate pe mese</h2>
               <p className="font-light leading-7 text-slate-600">
                 Pentru lumânările de nuntă contează consistența vizuală. Sistemul cu perle de ceară din soia creează un
@@ -67,7 +67,7 @@ const EventCandlesLandingPage = () => {
               </p>
             </article>
 
-            <article className="luxury-card rounded-lg p-8">
+            <article className="luxury-card rounded-lg p-5 sm:p-8">
               <h2 className="mb-4 text-2xl font-light text-slate-900">Flexibilitate de setup</h2>
               <p className="font-light leading-7 text-slate-600">
                 Poți adapta cilindrii din sticlă, înălțimile și volumele în funcție de tema evenimentului, iar după seară
@@ -75,7 +75,7 @@ const EventCandlesLandingPage = () => {
               </p>
             </article>
 
-            <article className="luxury-card rounded-lg p-8">
+            <article className="luxury-card rounded-lg p-5 sm:p-8">
               <h2 className="mb-4 text-2xl font-light text-slate-900">Siguranță și zero fum</h2>
               <p className="font-light leading-7 text-slate-600">
                 Fără parafină și fără parfum sintetic, lumânările perlate nu afumă vasele, nu deranjează invitații, iar la
@@ -96,8 +96,8 @@ const EventCandlesLandingPage = () => {
         />
 
         <section className="luxury-section-light py-12 sm:py-16">
-          <div className="mx-auto max-w-5xl px-6 sm:px-8 lg:px-12">
-            <div className="luxury-card rounded-lg p-8 sm:p-10">
+          <div className="mx-auto max-w-5xl px-3 sm:px-6 lg:px-10">
+            <div className="luxury-card rounded-lg p-5 sm:p-10">
               <h2 className="mb-6 text-3xl font-extralight text-slate-900">Pentru ce tipuri de evenimente</h2>
               <div className="grid gap-6 md:grid-cols-2">
                 <div>
@@ -120,7 +120,7 @@ const EventCandlesLandingPage = () => {
         </section>
 
         <section className="luxury-section-dark py-12 sm:py-16">
-          <div className="mx-auto max-w-5xl px-6 sm:px-8 lg:px-12">
+          <div className="mx-auto max-w-5xl px-3 sm:px-6 lg:px-10">
             <div className="mb-10 text-center">
               <h2 className="mb-4 text-3xl font-extralight text-slate-900">Întrebări frecvente</h2>
               <p className="mx-auto max-w-3xl font-light leading-7 text-slate-600">
@@ -130,7 +130,7 @@ const EventCandlesLandingPage = () => {
 
             <div className="space-y-4">
               {faqItems.map((item) => (
-                <article key={item.question} className="luxury-card rounded-lg p-6">
+                <article key={item.question} className="luxury-card rounded-lg p-4 sm:p-6">
                   <h3 className="mb-3 text-lg font-light text-slate-900">{item.question}</h3>
                   <p className="font-light leading-7 text-slate-600">{item.answer}</p>
                 </article>
@@ -140,7 +140,7 @@ const EventCandlesLandingPage = () => {
         </section>
 
         <section className="luxury-section-light py-12 sm:py-16">
-          <div className="mx-auto max-w-4xl px-6 text-center sm:px-8 lg:px-12">
+          <div className="mx-auto max-w-4xl px-3 text-center sm:px-6 lg:px-10">
             <h2 className="mb-4 text-3xl font-extralight text-slate-900">Vezi colecția pentru evenimente</h2>
             <p className="mb-8 font-light leading-7 text-slate-600">
               Explorează pachetul dedicat evenimentelor sau contactează-ne pentru o estimare exactă pe numărul tău de mese.

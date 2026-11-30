@@ -150,8 +150,8 @@ const LegalInfoPage = ({ variant }: LegalInfoPageProps) => {
       />
 
       <div className="min-h-screen bg-slate-50 pt-32 sm:pt-36 md:pt-40 lg:pt-44">
-        <div className="mx-auto max-w-4xl px-6 py-10 sm:px-8 lg:px-12">
-          <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm sm:p-10">
+        <div className="mx-auto max-w-4xl px-3 py-10 sm:px-6 lg:px-10">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-10">
             <h1 className="mb-4 text-3xl font-extralight tracking-tight text-slate-900 sm:text-4xl">
               {pageContent.title}
             </h1>

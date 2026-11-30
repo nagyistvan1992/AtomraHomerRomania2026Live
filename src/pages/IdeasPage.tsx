@@ -206,7 +206,7 @@ const IdeasPage = () => {
 
         <div className="relative z-10 pt-32 sm:pt-36 md:pt-40 lg:pt-44">
           <section className="luxury-section-light py-6 sm:py-8">
-            <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 text-center">
+            <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-10 text-center">
               <motion.h1
                 initial={{ opacity: 1, y: 0 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -228,7 +228,7 @@ const IdeasPage = () => {
           </section>
 
           <section className="bg-white py-12 sm:py-16">
-            <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-6 sm:px-8 lg:grid-cols-2 lg:px-12">
+            <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-3 sm:px-6 lg:grid-cols-2 lg:px-10">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -257,7 +257,7 @@ const IdeasPage = () => {
           </section>
 
           <section className="luxury-section-dark py-16 sm:py-20">
-            <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+            <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-10">
               <div className="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
                 {content.sections.map((section, index) => {
                   const Icon = section.icon;
@@ -268,7 +268,7 @@ const IdeasPage = () => {
                       initial={{ opacity: 0, y: 24 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.5, delay: 0.25 + index * 0.1 }}
-                      className="luxury-card rounded-lg p-8"
+                      className="luxury-card rounded-lg p-5 sm:p-8"
                     >
                       <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-white/80 shadow-sm">
                         <Icon size={22} strokeWidth={1.5} className="text-slate-700" />
@@ -332,12 +332,12 @@ const IdeasPage = () => {
           </section>
 
           <section className="luxury-section-light py-16 sm:py-20">
-            <div className="mx-auto max-w-4xl px-6 text-center sm:px-8 lg:px-12">
+            <div className="mx-auto max-w-4xl px-3 text-center sm:px-6 lg:px-10">
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.85 }}
-                className="luxury-card rounded-lg p-8 sm:p-12"
+                className="luxury-card rounded-lg p-5 sm:p-12"
               >
                 <h2 className="mb-4 text-3xl font-light text-slate-900">{content.closingTitle}</h2>
                 <p className="font-light leading-relaxed text-slate-600">{content.closingText}</p>

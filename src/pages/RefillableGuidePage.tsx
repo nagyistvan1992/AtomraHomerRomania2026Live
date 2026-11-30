@@ -49,7 +49,7 @@ const RefillableGuidePage = () => {
 
       <div className="luxury-page-bg min-h-screen pt-32 sm:pt-36 md:pt-40">
         <section className="luxury-section-light py-12 sm:py-16">
-          <div className="mx-auto max-w-5xl px-6 text-center sm:px-8 lg:px-12">
+          <div className="mx-auto max-w-5xl px-3 text-center sm:px-6 lg:px-10">
             <p className="mb-4 text-sm uppercase tracking-[0.3em] text-slate-500">Ghid practic pas cu pas</p>
             <h1 className="mb-6 text-4xl font-extralight tracking-tight text-slate-900 sm:text-5xl">
               Cum funcționează lumânările perlate reîncărcabile
@@ -62,23 +62,23 @@ const RefillableGuidePage = () => {
         </section>
 
         <section className="luxury-section-dark py-12 sm:py-16">
-          <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
+          <div className="mx-auto max-w-6xl px-3 sm:px-6 lg:px-10">
             <div className="grid gap-8 md:grid-cols-3">
-              <article className="luxury-card rounded-lg p-8">
+              <article className="luxury-card rounded-lg p-5 sm:p-8">
                 <h2 className="mb-4 text-2xl font-light text-slate-900">1. Alegi vasul</h2>
                 <p className="font-light leading-7 text-slate-600">
                   Alege orice recipient termorezistent din sticlă, ceramică sau piatră cu diametrul de cel puțin 8 cm (pentru
                   fitile mici), 10 cm (medii) sau 13+ cm (mari).
                 </p>
               </article>
-              <article className="luxury-card rounded-lg p-8">
+              <article className="luxury-card rounded-lg p-5 sm:p-8">
                 <h2 className="mb-4 text-2xl font-light text-slate-900">2. Adaugi ceara și fitilul</h2>
                 <p className="font-light leading-7 text-slate-600">
                   Torni perlele de ceară din soia și introduci fitilul vertical în centru, lăsând 5–8 mm din capăt deasupra
                   granulelor. Fiecare fitil arde aproximativ 15–20 de ore.
                 </p>
               </article>
-              <article className="luxury-card rounded-lg p-8">
+              <article className="luxury-card rounded-lg p-5 sm:p-8">
                 <h2 className="mb-4 text-2xl font-light text-slate-900">3. Reîmprospătezi când vrei</h2>
                 <p className="font-light leading-7 text-slate-600">
                   După stingere și răcire, ridici discul solidificat din jurul fitilului, completezi cu câteva perle proaspete
@@ -100,8 +100,8 @@ const RefillableGuidePage = () => {
         />
 
         <section className="luxury-section-light py-12 sm:py-16">
-          <div className="mx-auto max-w-5xl px-6 sm:px-8 lg:px-12">
-            <div className="luxury-card rounded-lg p-8 sm:p-10">
+          <div className="mx-auto max-w-5xl px-3 sm:px-6 lg:px-10">
+            <div className="luxury-card rounded-lg p-5 sm:p-10">
               <h2 className="mb-6 text-3xl font-extralight text-slate-900">De ce sistemul este atât de apreciat</h2>
               <div className="grid gap-6 md:grid-cols-2">
                 <div>
@@ -123,7 +123,7 @@ const RefillableGuidePage = () => {
         </section>
 
         <section className="luxury-section-dark py-12 sm:py-16">
-          <div className="mx-auto max-w-5xl px-6 sm:px-8 lg:px-12">
+          <div className="mx-auto max-w-5xl px-3 sm:px-6 lg:px-10">
             <div className="mb-10 text-center">
               <h2 className="mb-4 text-3xl font-extralight text-slate-900">Întrebări frecvente</h2>
               <p className="mx-auto max-w-3xl font-light leading-7 text-slate-600">
@@ -132,7 +132,7 @@ const RefillableGuidePage = () => {
             </div>
             <div className="space-y-4">
               {faqItems.map((item) => (
-                <article key={item.question} className="luxury-card rounded-lg p-6">
+                <article key={item.question} className="luxury-card rounded-lg p-4 sm:p-6">
                   <h3 className="mb-3 text-lg font-light text-slate-900">{item.question}</h3>
                   <p className="font-light leading-7 text-slate-600">{item.answer}</p>
                 </article>
@@ -142,7 +142,7 @@ const RefillableGuidePage = () => {
         </section>
 
         <section className="luxury-section-light py-12 sm:py-16">
-          <div className="mx-auto max-w-4xl px-6 text-center sm:px-8 lg:px-12">
+          <div className="mx-auto max-w-4xl px-3 text-center sm:px-6 lg:px-10">
             <h2 className="mb-4 text-3xl font-extralight text-slate-900">Vezi un exemplu concret</h2>
             <p className="mb-8 font-light leading-7 text-slate-600">
               Începe cu Granule Box 750g sau explorează detaliile complete despre sistemul reîncărcabil Atomra.

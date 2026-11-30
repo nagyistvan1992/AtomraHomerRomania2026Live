@@ -204,7 +204,7 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({ onSuccess, customerInfo }) 
       )}
 
       {/* Order Summary */}
-      <div className="bg-gray-50 rounded-lg p-6 space-y-3">
+      <div className="bg-gray-50 rounded-lg p-4 sm:p-6 space-y-3">
         <div className="flex justify-between text-sm">
           <span className="font-light">Subtotal</span>
           <span className="font-light">{subtotal.toFixed(0)} Lei</span>

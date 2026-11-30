@@ -35,7 +35,7 @@ const LandingProductShowcase: React.FC<LandingProductShowcaseProps> = ({
 
   return (
     <section className="luxury-section-light py-12 sm:py-16">
-      <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12 space-y-10">
+      <div className="mx-auto max-w-6xl px-3 sm:px-6 lg:px-10 space-y-10">
         {/* Heading & Trust Specs Bar */}
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="mb-3 text-3xl font-extralight tracking-tight text-slate-900">{heading}</h2>
@@ -132,7 +132,7 @@ const LandingProductShowcase: React.FC<LandingProductShowcaseProps> = ({
 
         {/* Related Blog Guides */}
         {guides.length > 0 && (
-          <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-6 sm:p-8">
+          <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 sm:p-8">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
               <h3 className="text-lg font-medium text-slate-900">Ghiduri utile despre ceara perlată din soia</h3>
               <Link to="/blog" className="text-xs font-medium text-slate-700 hover:text-slate-900 inline-flex items-center gap-1">

@@ -214,12 +214,12 @@ const SuccessPage = () => {
         </div>
 
         <div className="pt-40 sm:pt-44 md:pt-48 lg:pt-56 relative z-10">
-          <div className="max-w-2xl mx-auto px-4 sm:px-6 py-16 text-center">
+          <div className="max-w-2xl mx-auto px-3 sm:px-6 py-16 text-center">
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: loading ? 0.7 : 1, scale: loading ? 0.95 : 1 }}
               transition={{ duration: 0.5 }}
-              className="luxury-card p-8 sm:p-12 rounded-lg"
+              className="luxury-card p-5 sm:p-12 rounded-lg"
             >
               <motion.div
                 initial={{ scale: 0, opacity: 0 }}

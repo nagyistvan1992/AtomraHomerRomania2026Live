@@ -131,7 +131,7 @@ const Hero = () => {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.3)_100%)]"></div>
       </div>
 
-      <div className="relative z-10 w-full max-w-6xl px-4 text-center lg:px-8 xl:px-12">
+      <div className="relative z-10 w-full max-w-6xl px-3 text-center sm:px-6 lg:px-8 xl:px-12">
         <div className="mx-auto mb-6 inline-flex max-w-full items-center justify-center rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.12em] text-white/95 backdrop-blur-xl sm:mb-8 sm:px-5 sm:py-2 sm:text-[11px] sm:tracking-[0.22em]">
           {heroMeta.eyebrow}
         </div>
@@ -189,7 +189,7 @@ const Hero = () => {
           })}
         </div>
 
-        <div className="relative z-20 mb-12 flex items-center justify-center lg:mb-14">
+        <div className="relative z-20 mb-10 flex items-center justify-center sm:mb-12 lg:mb-14">
           <Link
             to="/toate-produsele"
             className="group relative inline-flex w-full max-w-[300px] items-center justify-center overflow-hidden rounded-3xl border border-slate-300/20 bg-slate-800/25 px-6 py-4 text-sm uppercase tracking-[0.14em] text-slate-50 shadow-2xl backdrop-blur-2xl transition-all duration-700 hover:scale-[1.02] hover:bg-slate-700/35 focus:outline-none focus:ring-2 focus:ring-slate-300/40 focus:ring-offset-4 focus:ring-offset-slate-800/20 sm:w-auto sm:max-w-none sm:min-w-[320px] sm:px-14 sm:py-5 sm:text-base lg:min-w-[360px] lg:px-18 lg:text-lg"
@@ -208,10 +208,10 @@ const Hero = () => {
         </div>
 
         <div className="mx-auto max-w-5xl">
-          <div className="mb-5 text-center text-[11px] uppercase tracking-[0.24em] text-white/70 sm:text-xs">
+          <div className="mb-4 text-center text-[11px] uppercase tracking-[0.22em] text-white/70 sm:mb-5 sm:text-xs">
             {heroMeta.visualLabel}
           </div>
-          <div className="grid gap-4 sm:gap-5 md:grid-cols-3">
+          <div className="grid gap-3.5 sm:gap-5 md:grid-cols-3">
             {heroMeta.entryCards.map((card) => {
               const Icon = card.icon;
 
@@ -219,7 +219,7 @@ const Hero = () => {
                 <Link
                   key={card.href}
                   to={card.href}
-                  className="group rounded-[28px] border border-white/15 bg-white/10 px-6 py-7 text-center backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:bg-white/14 hover:shadow-2xl sm:px-7 sm:py-8"
+                  className="group rounded-2xl border border-white/15 bg-white/10 px-4 py-5 text-center backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:bg-white/14 hover:shadow-2xl sm:rounded-[28px] sm:px-7 sm:py-8"
                 >
                   <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/14 text-white shadow-lg">
                     <Icon size={20} strokeWidth={1.8} />

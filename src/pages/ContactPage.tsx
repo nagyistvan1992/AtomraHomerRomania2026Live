@@ -172,7 +172,7 @@ const ContactPage = () => {
         <div className="pt-32 sm:pt-36 md:pt-40 lg:pt-44 relative z-10">
           {/* Header Section */}
           <section className="py-6 sm:py-8 luxury-section-light">
-            <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-10">
               <div className="text-center">
                 <motion.h1 
                   initial={{ opacity: 1, y: 0 }}
@@ -202,7 +202,7 @@ const ContactPage = () => {
 
           {/* Contact Content */}
           <section className="py-16 sm:py-20 luxury-section-dark">
-            <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-10">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
                 {/* Contact Information */}
                 <motion.div
@@ -298,7 +298,7 @@ const ContactPage = () => {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.5, delay: 0.4 }}
                 >
-                  <div className="luxury-card p-8 rounded-lg">
+                  <div className="luxury-card p-5 sm:p-8 rounded-lg">
                     <h2 className="text-2xl font-light text-slate-900 mb-8">
                       {contactInfo.form.title}
                     </h2>

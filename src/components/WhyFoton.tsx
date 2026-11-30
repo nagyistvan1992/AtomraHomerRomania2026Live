@@ -24,7 +24,7 @@ const WhyFoton = () => {
 
   return (
     <section className="py-20 sm:py-24 lg:py-32">
-      <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
+      <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-10">
         <div className="text-center mb-20 sm:mb-24">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extralight text-slate-900 mb-6 tracking-tight">
             {t('whyAtomra.title')}

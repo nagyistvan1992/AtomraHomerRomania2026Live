@@ -13,7 +13,7 @@ const NotFoundPage: React.FC = () => {
         noindex
       />
 
-      <div className="min-h-screen bg-white pt-36 sm:pt-44 pb-20 px-6">
+      <div className="min-h-screen bg-white pt-36 sm:pt-44 pb-20 px-3 sm:px-6">
         <div className="max-w-2xl mx-auto text-center">
           <p className="text-xs uppercase tracking-[0.28em] text-slate-500 mb-3">Eroare 404</p>
           <h1 className="text-3xl sm:text-5xl font-extralight text-slate-900 tracking-tight mb-5">

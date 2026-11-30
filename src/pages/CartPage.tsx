@@ -119,7 +119,7 @@ const DetailsStep = React.memo(({ initialDetails, initialNotes, onBack, onContin
     draftDetails.city.trim().length > 0;
 
   return (
-    <div className="max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <div className="max-w-2xl mx-auto px-3 sm:px-6 py-8 sm:py-12">
       <div className="flex items-center mb-6 sm:mb-8">
         <button
           onClick={onBack}
@@ -131,7 +131,7 @@ const DetailsStep = React.memo(({ initialDetails, initialNotes, onBack, onContin
         <h1 className="text-2xl sm:text-3xl font-light text-slate-900">Detalii de livrare</h1>
       </div>
 
-      <div className="bg-white rounded-lg shadow-sm p-6 border border-slate-100">
+      <div className="bg-white rounded-lg shadow-sm p-4 sm:p-6 border border-slate-100">
         <form className="space-y-6" onSubmit={(event) => event.preventDefault()}>
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-2">
@@ -639,7 +639,7 @@ const CartPage = () => {
     
     if (state.items.length === 0) {
       return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <div className="max-w-4xl mx-auto px-3 sm:px-6 py-8 sm:py-12">
           <div className="text-center py-12 sm:py-16">
             <div className="w-20 h-20 bg-amber-50 rounded-full flex items-center justify-center mx-auto mb-6">
               <ShoppingCart className="w-12 h-12 text-amber-600" strokeWidth={1.5} />
@@ -658,7 +658,7 @@ const CartPage = () => {
     }
 
     return (
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <div className="max-w-4xl mx-auto px-3 sm:px-6 py-8 sm:py-12">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8 gap-4">
           <div className="flex items-center">
             <ShoppingCart className="w-7 h-7 text-slate-700 mr-3" strokeWidth={1.5} />
@@ -729,7 +729,7 @@ const CartPage = () => {
           </div>
         </div>
 
-        <div className="bg-white rounded-lg shadow-sm p-6 border border-slate-100">
+        <div className="bg-white rounded-lg shadow-sm p-4 sm:p-6 border border-slate-100">
           <h2 className="text-xl font-light text-slate-900 mb-6 pb-2 border-b border-slate-100">Rezumatul comenzii</h2>
           
           <div className="space-y-4">
@@ -788,7 +788,7 @@ const CartPage = () => {
 
   const renderPaymentStep = () => {
     return (
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <div className="max-w-2xl mx-auto px-3 sm:px-6 py-8 sm:py-12">
         <div className="flex items-center mb-6 sm:mb-8">
           <button
             onClick={() => setStep('details')}
@@ -947,7 +947,7 @@ const CartPage = () => {
           )}
         </div>
 
-        <div className="bg-white rounded-lg shadow-sm p-6 border border-slate-100">
+        <div className="bg-white rounded-lg shadow-sm p-4 sm:p-6 border border-slate-100">
           <h3 className="text-lg font-light text-slate-900 mb-4 pb-2 border-b border-slate-100">Rezumatul comenzii</h3>
           <div className="space-y-3 text-sm">
             <div className="flex justify-between items-center">
@@ -1032,8 +1032,8 @@ const CartPage = () => {
 
   const renderConfirmationStep = () => {
     return (
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-        <div className="bg-white rounded-lg shadow-sm p-6 sm:p-8 text-center border border-slate-100">
+      <div className="max-w-2xl mx-auto px-3 sm:px-6 py-8 sm:py-12">
+        <div className="bg-white rounded-lg shadow-sm p-4 sm:p-8 text-center border border-slate-100">
           <motion.div 
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}

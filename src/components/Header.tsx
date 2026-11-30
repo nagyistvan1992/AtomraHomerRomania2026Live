@@ -259,7 +259,7 @@ const Header = () => {
       >
         <div className="absolute inset-0 bg-white border-b border-stone-200 shadow-md" />
 
-        <div className="relative z-10 hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 md:block">
+        <div className="relative z-10 hidden max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 md:block">
           <div className="flex justify-center py-4">
             <Link to="/" className="group text-center" onClick={handleLinkClick}>
               <span className="block text-xl font-extralight tracking-super-wide text-[#1e1e1e] transition-colors duration-300 group-hover:text-[#333333] sm:text-2xl">
@@ -379,7 +379,7 @@ const Header = () => {
           </div>
         </div>
 
-        <div className="relative z-10 flex items-center justify-between px-4 py-3 md:hidden">
+        <div className="relative z-10 flex items-center justify-between px-3 py-3 md:hidden">
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen((current) => !current)}

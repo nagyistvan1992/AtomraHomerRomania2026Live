@@ -93,7 +93,7 @@ const HungarianSandWaxLandingPage: React.FC = () => {
       <div className="luxury-page-bg min-h-screen pt-32 sm:pt-36 md:pt-40">
         {/* Hero */}
         <section className="luxury-section-light py-12 sm:py-16">
-          <div className="mx-auto max-w-5xl px-6 text-center sm:px-8 lg:px-12">
+          <div className="mx-auto max-w-5xl px-3 text-center sm:px-6 lg:px-10">
             <p className="mb-4 text-sm uppercase tracking-[0.28em] text-slate-500">
               Atomra Home Romania · Erdély &amp; egész Románia
             </p>
@@ -124,7 +124,7 @@ const HungarianSandWaxLandingPage: React.FC = () => {
 
         {/* Trust specs bar */}
         <section className="luxury-section-dark py-10">
-          <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
+          <div className="mx-auto max-w-6xl px-3 sm:px-6 lg:px-10">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               <div className="rounded-xl border border-slate-200 bg-white p-4 flex items-center gap-3">
                 <Leaf size={18} className="text-emerald-700 flex-shrink-0" />
@@ -160,7 +160,7 @@ const HungarianSandWaxLandingPage: React.FC = () => {
 
         {/* Live Product Grid */}
         <section className="luxury-section-light py-12 sm:py-16">
-          <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
+          <div className="mx-auto max-w-6xl px-3 sm:px-6 lg:px-10">
             <div className="text-center max-w-3xl mx-auto mb-10">
               <h2 className="mb-3 text-3xl font-extralight tracking-tight text-slate-900">
                 Homokgyertya csomagok és árak raktárról
@@ -232,8 +232,8 @@ const HungarianSandWaxLandingPage: React.FC = () => {
 
         {/* How it works + Wedding/Events section */}
         <section className="luxury-section-dark py-12 sm:py-16">
-          <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12 grid gap-8 md:grid-cols-2">
-            <article className="luxury-card rounded-lg p-8">
+          <div className="mx-auto max-w-6xl px-3 sm:px-6 lg:px-10 grid gap-8 md:grid-cols-2">
+            <article className="luxury-card rounded-lg p-5 sm:p-8">
               <h2 className="mb-4 text-2xl font-light text-slate-900">Hogyan működik a homokgyertya 3 lépésben?</h2>
               <ol className="space-y-3 font-light leading-7 text-slate-600 list-decimal list-inside">
                 <li>
@@ -251,7 +251,7 @@ const HungarianSandWaxLandingPage: React.FC = () => {
               </ol>
             </article>
 
-            <article className="luxury-card rounded-lg p-8">
+            <article className="luxury-card rounded-lg p-5 sm:p-8">
               <h2 className="mb-4 text-2xl font-light text-slate-900">Homokgyertya esküvőre, keresztelőre és éttermekbe</h2>
               <p className="font-light leading-7 text-slate-600 mb-4">
                 Az esküvői asztalokon a hagyományos tömbgyertyák lecsorognak és kormolnak. Az Atomra 100% szójaviasz
@@ -268,7 +268,7 @@ const HungarianSandWaxLandingPage: React.FC = () => {
 
         {/* FAQ */}
         <section className="luxury-section-light py-12 sm:py-16">
-          <div className="mx-auto max-w-5xl px-6 sm:px-8 lg:px-12">
+          <div className="mx-auto max-w-5xl px-3 sm:px-6 lg:px-10">
             <div className="mb-10 text-center">
               <h2 className="mb-4 text-3xl font-extralight text-slate-900">Gyakori kérdések a homokgyertyáról</h2>
               <p className="mx-auto max-w-3xl font-light leading-7 text-slate-600">
@@ -277,7 +277,7 @@ const HungarianSandWaxLandingPage: React.FC = () => {
             </div>
             <div className="space-y-4">
               {faqItems.map((item) => (
-                <article key={item.question} className="luxury-card rounded-lg p-6">
+                <article key={item.question} className="luxury-card rounded-lg p-4 sm:p-6">
                   <h3 className="mb-3 text-lg font-light text-slate-900">{item.question}</h3>
                   <p className="font-light leading-7 text-slate-600">{item.answer}</p>
                 </article>
@@ -288,7 +288,7 @@ const HungarianSandWaxLandingPage: React.FC = () => {
 
         {/* CTA */}
         <section className="luxury-section-dark py-12 sm:py-16">
-          <div className="mx-auto max-w-4xl px-6 text-center sm:px-8 lg:px-12">
+          <div className="mx-auto max-w-4xl px-3 text-center sm:px-6 lg:px-10">
             <h2 className="mb-4 text-3xl font-extralight text-slate-900">Kérdésed van vagy esküvőre rendelnél?</h2>
             <p className="mb-8 font-light leading-7 text-slate-600">
               Írj vagy hívj minket bátran magyarul is a <strong>0751 801 025</strong> számon, és segítünk kiszámolni a

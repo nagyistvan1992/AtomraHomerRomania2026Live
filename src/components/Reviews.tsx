@@ -53,7 +53,7 @@ const Reviews = () => {
 
   return (
     <section className="overflow-x-hidden py-20 sm:py-24 lg:py-32">
-      <div className="max-w-4xl mx-auto px-4 sm:px-8 lg:px-12">
+      <div className="max-w-4xl mx-auto px-3 sm:px-6 lg:px-10">
         <div className="text-center mb-12 sm:mb-20">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extralight text-slate-900 mb-6 sm:mb-8 tracking-tight">
             {t('reviews.title')}
@@ -68,8 +68,8 @@ const Reviews = () => {
           </p>
         </div>
 
-        <div className="relative px-2 sm:px-6">
-          <div className="luxury-card px-12 py-8 sm:p-12 lg:p-16 transition-all duration-500 rounded-lg">
+        <div className="relative px-0 sm:px-6">
+          <div className="luxury-card px-11 py-6 sm:p-12 lg:p-16 transition-all duration-500 rounded-lg">
             <div className="text-center">
               <Quote size={32} strokeWidth={1.5} className="text-slate-300 mx-auto mb-6 sm:mb-8" />
 

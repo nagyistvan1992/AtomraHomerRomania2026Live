@@ -46,7 +46,7 @@ const SoyVsSandWaxPage = () => {
 
       <div className="luxury-page-bg min-h-screen pt-32 sm:pt-36 md:pt-40">
         <section className="luxury-section-light py-12 sm:py-16">
-          <div className="mx-auto max-w-5xl px-6 text-center sm:px-8 lg:px-12">
+          <div className="mx-auto max-w-5xl px-3 text-center sm:px-6 lg:px-10">
             <p className="mb-4 text-sm uppercase tracking-[0.3em] text-slate-500">Comparație de formate</p>
             <h1 className="mb-6 text-4xl font-extralight tracking-tight text-slate-900 sm:text-5xl">
               Ceară de soia turnată vs. ceară de nisip (perlată) din soia
@@ -59,15 +59,15 @@ const SoyVsSandWaxPage = () => {
         </section>
 
         <section className="luxury-section-dark py-12 sm:py-16">
-          <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12 grid gap-8 md:grid-cols-2">
-            <article className="luxury-card rounded-lg p-8">
+          <div className="mx-auto max-w-6xl px-3 sm:px-6 lg:px-10 grid gap-8 md:grid-cols-2">
+            <article className="luxury-card rounded-lg p-5 sm:p-8">
               <h2 className="mb-4 text-2xl font-light text-slate-900">Lumânare turnată din soia</h2>
               <p className="font-light leading-7 text-slate-600">
                 Oferă o ardere curată datorită materiei prime naturale, dar rămâne fixată într-un singur borcan și lasă
                 frecvent resturi de ceară pe pereți și pe fund după epuizarea fitilului.
               </p>
             </article>
-            <article className="luxury-card rounded-lg p-8">
+            <article className="luxury-card rounded-lg p-5 sm:p-8">
               <h2 className="mb-4 text-2xl font-light text-slate-900">Ceară de nisip (perlată) 100% din soia</h2>
               <p className="font-light leading-7 text-slate-600">
                 Păstrează toate beneficiile cerii 100% naturale din soia, dar adaugă reutilizare totală în orice vas
@@ -88,8 +88,8 @@ const SoyVsSandWaxPage = () => {
         />
 
         <section className="luxury-section-light py-12 sm:py-16">
-          <div className="mx-auto max-w-5xl px-6 sm:px-8 lg:px-12">
-            <div className="luxury-card rounded-lg p-8 sm:p-10">
+          <div className="mx-auto max-w-5xl px-3 sm:px-6 lg:px-10">
+            <div className="luxury-card rounded-lg p-5 sm:p-10">
               <h2 className="mb-6 text-3xl font-extralight text-slate-900">Cum alegi în practică</h2>
               <div className="grid gap-6 md:grid-cols-3">
                 <div>
@@ -110,9 +110,9 @@ const SoyVsSandWaxPage = () => {
         </section>
 
         <section className="luxury-section-dark py-12 sm:py-16">
-          <div className="mx-auto max-w-5xl px-6 sm:px-8 lg:px-12 space-y-4">
+          <div className="mx-auto max-w-5xl px-3 sm:px-6 lg:px-10 space-y-4">
             {faqItems.map((item) => (
-              <article key={item.question} className="luxury-card rounded-lg p-6">
+              <article key={item.question} className="luxury-card rounded-lg p-4 sm:p-6">
                 <h3 className="mb-3 text-lg font-light text-slate-900">{item.question}</h3>
                 <p className="font-light leading-7 text-slate-600">{item.answer}</p>
               </article>
@@ -121,7 +121,7 @@ const SoyVsSandWaxPage = () => {
         </section>
 
         <section className="luxury-section-light py-12 sm:py-16">
-          <div className="mx-auto max-w-4xl px-6 text-center sm:px-8 lg:px-12">
+          <div className="mx-auto max-w-4xl px-3 text-center sm:px-6 lg:px-10">
             <div className="flex flex-col justify-center gap-4 sm:flex-row">
               <Link to="/ceara-de-nisip" className="rounded-full bg-slate-900 px-8 py-3 text-sm font-medium text-white transition hover:bg-slate-800">
                 Vezi pagina ceară de nisip

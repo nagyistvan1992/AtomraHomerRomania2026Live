@@ -189,7 +189,7 @@ const AboutPage = () => {
 
         <div className="pt-32 sm:pt-36 md:pt-40 lg:pt-44 relative z-10">
           <section className="py-6 sm:py-8 luxury-section-light">
-            <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
+            <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-10 text-center">
               <motion.h1
                 initial={{ opacity: 1, y: 0 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -216,12 +216,12 @@ const AboutPage = () => {
           </section>
 
           <section className="py-16 sm:py-20 luxury-section-dark">
-            <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-12">
+            <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-10 space-y-12">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.4 }}
-                className="luxury-card p-8 rounded-lg"
+                className="luxury-card p-5 sm:p-8 rounded-lg"
               >
                 <h2 className="text-2xl font-light text-slate-900 mb-6 text-center">{content.storyTitle}</h2>
                 <div className="space-y-4 max-w-4xl mx-auto">
@@ -237,7 +237,7 @@ const AboutPage = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.5 }}
-                className="luxury-card p-8 rounded-lg"
+                className="luxury-card p-5 sm:p-8 rounded-lg"
               >
                 <h2 className="text-2xl font-light text-slate-900 mb-6 text-center">{content.missionTitle}</h2>
                 <p className="text-slate-600 font-light leading-relaxed text-center max-w-4xl mx-auto">
@@ -253,7 +253,7 @@ const AboutPage = () => {
                 <h2 className="text-2xl font-light text-slate-900 mb-8 text-center">{content.valuesTitle}</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                   {content.values.map((value) => (
-                    <div key={value.title} className="luxury-card p-6 rounded-lg text-center">
+                    <div key={value.title} className="luxury-card p-4 sm:p-6 rounded-lg text-center">
                       <div className="w-16 h-16 bg-white/80 rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm">
                         {value.icon}
                       </div>
@@ -270,7 +270,7 @@ const AboutPage = () => {
                 transition={{ duration: 0.5, delay: 0.7 }}
                 className="grid grid-cols-1 lg:grid-cols-2 gap-6"
               >
-                <div className="luxury-card p-8 rounded-lg">
+                <div className="luxury-card p-5 sm:p-8 rounded-lg">
                   <div className="w-14 h-14 bg-slate-100 rounded-full flex items-center justify-center mb-5 mx-auto">
                     <Users size={28} strokeWidth={1.5} className="text-slate-700" />
                   </div>
@@ -278,7 +278,7 @@ const AboutPage = () => {
                   <p className="text-slate-600 font-light leading-relaxed text-center">{content.teamDescription}</p>
                 </div>
 
-                <div className="luxury-card p-8 rounded-lg">
+                <div className="luxury-card p-5 sm:p-8 rounded-lg">
                   <div className="w-14 h-14 bg-slate-100 rounded-full flex items-center justify-center mb-5 mx-auto">
                     <Sparkles size={28} strokeWidth={1.5} className="text-slate-700" />
                   </div>

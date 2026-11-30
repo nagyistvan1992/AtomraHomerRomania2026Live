@@ -261,7 +261,7 @@ const ScentsPage = () => {
 
         <div className="pt-32 sm:pt-36 md:pt-40 lg:pt-44 relative z-10">
           <section className="py-6 sm:py-8 luxury-section-light">
-            <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
+            <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-10 text-center">
               <motion.h1
                 initial={{ opacity: 1, y: 0 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -288,12 +288,12 @@ const ScentsPage = () => {
           </section>
 
           <section className="py-16 sm:py-20 luxury-section-dark">
-            <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-12">
+            <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-10 space-y-12">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.4 }}
-                className="luxury-card p-8 rounded-lg"
+                className="luxury-card p-5 sm:p-8 rounded-lg"
               >
                 <p className="text-lg text-slate-600 font-light leading-relaxed text-center max-w-4xl mx-auto">
                   {content.intro}
@@ -304,13 +304,13 @@ const ScentsPage = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.5 }}
-                className="luxury-card p-8 rounded-lg"
+                className="luxury-card p-5 sm:p-8 rounded-lg"
               >
                 <h2 className="text-2xl font-light text-slate-900 mb-6 text-center">{content.naturalTitle}</h2>
                 <p className="text-slate-600 font-light mb-8 text-center max-w-4xl mx-auto">
                   {content.naturalDescription}
                 </p>
-                <div className="bg-slate-50 p-6 rounded-lg max-w-3xl mx-auto">
+                <div className="bg-slate-50 p-4 sm:p-6 rounded-lg max-w-3xl mx-auto">
                   <h3 className="text-lg font-light text-slate-900 mb-4 text-center">{content.benefitsTitle}</h3>
                   <ul className="space-y-3">
                     {content.benefits.map((benefit) => (
@@ -336,7 +336,7 @@ const ScentsPage = () => {
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {content.collections.map((collection) => (
-                    <div key={collection.name} className="luxury-card p-6 rounded-lg">
+                    <div key={collection.name} className="luxury-card p-4 sm:p-6 rounded-lg">
                       <h3 className="text-xl font-light text-slate-900 mb-3">{collection.name}</h3>
                       <div className="flex flex-wrap gap-2 mb-4">
                         {collection.scents.map((scent) => (
@@ -355,7 +355,7 @@ const ScentsPage = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.7 }}
-                className="luxury-card p-8 rounded-lg"
+                className="luxury-card p-5 sm:p-8 rounded-lg"
               >
                 <h2 className="text-2xl font-light text-slate-900 mb-6 text-center">{content.customTitle}</h2>
                 <p className="text-slate-600 font-light mb-8 text-center max-w-4xl mx-auto">
@@ -363,7 +363,7 @@ const ScentsPage = () => {
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
                   {content.customIdeas.map((idea) => (
-                    <div key={idea.name} className="bg-slate-50 p-6 rounded-lg">
+                    <div key={idea.name} className="bg-slate-50 p-4 sm:p-6 rounded-lg">
                       <h3 className="text-lg font-light text-slate-900 mb-2">{idea.name}</h3>
                       <p className="text-slate-600 font-light mb-3">{idea.mix}</p>
                       <p className="text-sm text-slate-500 italic">{idea.mood}</p>
@@ -376,7 +376,7 @@ const ScentsPage = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.8 }}
-                className="luxury-card p-8 rounded-lg"
+                className="luxury-card p-5 sm:p-8 rounded-lg"
               >
                 <h2 className="text-2xl font-light text-slate-900 mb-6 text-center">{content.careTitle}</h2>
                 <ul className="space-y-4 max-w-3xl mx-auto">

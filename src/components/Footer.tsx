@@ -86,7 +86,7 @@ const Footer = () => {
 
   return (
     <footer id="contact" className="luxury-section-light border-t border-slate-200/50 py-16 sm:py-20">
-      <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-6xl px-3 sm:px-6 lg:px-10">
         <div className="mb-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-5">
           <div className="flex flex-col items-center space-y-4 md:items-start lg:col-span-1">
             <div className="text-center md:text-left">

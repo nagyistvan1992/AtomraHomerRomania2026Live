@@ -70,7 +70,7 @@ const HomeCollectionPage = () => {
   if (error) {
     return (
       <div className="luxury-page-bg luxury-floating-elements min-h-screen pt-32 sm:pt-36 md:pt-40 lg:pt-44">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-16">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-10 py-16">
           <div className="text-center">
             <div className="w-20 h-20 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-6">
               <AlertCircle className="h-10 w-10 text-red-500" />
@@ -111,7 +111,7 @@ const HomeCollectionPage = () => {
         <div className="pt-32 sm:pt-36 md:pt-40 lg:pt-44 relative z-10">
           {/* Header Section */}
           <section className="py-6 sm:py-8 bg-white">
-            <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-10">
               <div className="mb-6">
                 <Link 
                   to="/" 
@@ -142,7 +142,7 @@ const HomeCollectionPage = () => {
 
           {/* Products Grid */} 
           <section className="py-12 sm:py-16 bg-slate-50" ref={sectionRef}>
-            <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-10">
               {homeProducts.length === 0 ? (
                 <div className="text-center py-16 bg-white rounded-lg shadow-sm">
                   <ShoppingCart className="w-16 h-16 mx-auto text-slate-300 mb-6" strokeWidth={1} />

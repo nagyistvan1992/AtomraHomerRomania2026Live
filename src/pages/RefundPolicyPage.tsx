@@ -95,8 +95,8 @@ const RefundPolicyPage = () => {
       />
 
       <div className="min-h-screen bg-slate-50 pt-32 sm:pt-36 md:pt-40 lg:pt-44">
-        <div className="mx-auto max-w-4xl px-6 py-10 sm:px-8 lg:px-12">
-          <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm sm:p-10">
+        <div className="mx-auto max-w-4xl px-3 py-10 sm:px-6 lg:px-10">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-10">
             <div className="mb-8 border-b border-slate-100 pb-8">
               <p className="mb-3 text-xs font-medium uppercase tracking-[0.24em] text-slate-500">
                 Informații Clienți
@@ -150,7 +150,7 @@ const RefundPolicyPage = () => {
               <p className="text-sm font-light text-slate-600 mb-4">
                 (Completează și trimite acest formular doar dacă dorești să te retragi din contract)
               </p>
-              <div className="p-6 bg-slate-50 rounded-xl border border-slate-200 text-sm font-light text-slate-700 space-y-3 leading-relaxed">
+              <div className="p-4 sm:p-6 bg-slate-50 rounded-xl border border-slate-200 text-sm font-light text-slate-700 space-y-3 leading-relaxed">
                 <p><strong>Către:</strong> ATOMRA HOME ROMANIA ({CONTACT_EMAIL} / {formattedAddress})</p>
                 <p>Vă informez prin prezenta cu privire la retragerea mea din contractul referitor la vânzarea următoarelor produse:</p>
                 <p>- Produse comandate: _____________________________________________</p>
