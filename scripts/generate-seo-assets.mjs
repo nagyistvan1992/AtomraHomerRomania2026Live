@@ -63,6 +63,7 @@ const loadTypeScriptModule = async (relativePath) => {
 };
 
 const { catalogCategories, catalogProducts } = await loadTypeScriptModule('src/data/catalog.ts');
+const { blogPosts } = await loadTypeScriptModule('src/data/blogPosts.ts');
 const { SITE_NAME, SITE_URL } = await loadTypeScriptModule('src/utils/siteConfig.ts');
 const today = new Date().toISOString().slice(0, 10);
 
@@ -81,7 +82,7 @@ const staticRoutes = [
   { path: '/comparatie/lumanari-refillabile-vs-clasice', changefreq: 'monthly', priority: '0.8', lastmod: today },
   { path: '/comparatie/ceara-de-soia-vs-ceara-de-nisip', changefreq: 'monthly', priority: '0.8', lastmod: today },
   { path: '/comparatie/decor-eveniment-cu-lumanari-refillabile', changefreq: 'monthly', priority: '0.8', lastmod: today },
-  { path: '/blog', changefreq: 'weekly', priority: '0.8', lastmod: today },
+  { path: '/blog', changefreq: 'weekly', priority: '0.85', lastmod: today },
   { path: '/ideas', changefreq: 'weekly', priority: '0.8', lastmod: today },
   { path: '/about', changefreq: 'monthly', priority: '0.74', lastmod: today },
   { path: '/contact', changefreq: 'monthly', priority: '0.76', lastmod: today },
@@ -114,8 +115,15 @@ const productRoutes = catalogProducts
     lastmod: String(product.updated_at || product.created_at || today).slice(0, 10),
   }));
 
+const blogRoutes = blogPosts.map((post) => ({
+  path: `/blog/${post.slug}`,
+  changefreq: 'monthly',
+  priority: '0.82',
+  lastmod: String(post.updatedAt || post.publishedAt || today).slice(0, 10),
+}));
+
 const routeMap = new Map();
-for (const route of [...staticRoutes, ...categoryRoutes, ...productRoutes]) {
+for (const route of [...staticRoutes, ...categoryRoutes, ...productRoutes, ...blogRoutes]) {
   routeMap.set(route.path, route);
 }
 

@@ -21,6 +21,7 @@ const ContactPage = lazy(() => import('./pages/ContactPage'));
 const WholesalePage = lazy(() => import('./pages/WholesalePage'));
 const WhyAtomraPage = lazy(() => import('./pages/WhyAtomraPage'));
 const BlogPage = lazy(() => import('./pages/BlogPage'));
+const BlogPostPage = lazy(() => import('./pages/BlogPostPage'));
 const HowMuchPage = lazy(() => import('./pages/HowMuchPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const InstructionsPage = lazy(() => import('./pages/InstructionsPage'));
@@ -117,6 +118,7 @@ function App() {
                   element={<EventDecorComparisonPage />}
                 />
                 <Route path="/blog" element={<BlogPage />} />
+                <Route path="/blog/:slug" element={<BlogPostPage />} />
                 <Route path="/how-much" element={<HowMuchPage />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/instructions" element={<InstructionsPage />} />

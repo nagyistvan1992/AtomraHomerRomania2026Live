@@ -269,3 +269,42 @@ export const generateContactPageStructuredData = (url: string) => {
     },
   });
 };
+
+export const generateArticleStructuredData = (article: {
+  headline: string;
+  description: string;
+  url: string;
+  image: string;
+  datePublished: string;
+  dateModified?: string;
+  keywords?: string[];
+}) => {
+  return generateStructuredData('Article', {
+    headline: article.headline,
+    description: article.description,
+    image: [toAbsoluteUrl(article.image)],
+    url: article.url,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': article.url,
+    },
+    datePublished: article.datePublished,
+    dateModified: article.dateModified || article.datePublished,
+    inLanguage: 'ro-RO',
+    ...(article.keywords?.length ? { keywords: article.keywords.join(', ') } : {}),
+    author: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+      logo: {
+        '@type': 'ImageObject',
+        url: SITE_LOGO_URL,
+      },
+    },
+  });
+};

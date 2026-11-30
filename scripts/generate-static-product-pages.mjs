@@ -49,7 +49,8 @@ const loadTypeScriptModule = async (relativePath) => {
 };
 
 const { catalogProducts } = await loadTypeScriptModule('src/data/catalog.ts');
-const { SITE_NAME, SITE_URL, SITE_OG_IMAGE_URL } = await loadTypeScriptModule('src/utils/siteConfig.ts');
+const { blogPosts } = await loadTypeScriptModule('src/data/blogPosts.ts');
+const { SITE_NAME, SITE_URL, SITE_LOGO_URL, SITE_OG_IMAGE_URL } = await loadTypeScriptModule('src/utils/siteConfig.ts');
 
 const baseIndexHtml = await readFile(path.join(distDir, 'index.html'), 'utf8');
 const nextYear = new Date().getFullYear() + 1;
@@ -165,6 +166,60 @@ const createProductStructuredData = (product, description, productUrl) => {
   return JSON.stringify([productSchema, breadcrumbSchema]);
 };
 
+const createBlogPostStructuredData = (post, postUrl) => {
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.title,
+    description: post.description,
+    image: [toAbsoluteUrl(SITE_URL, post.image)],
+    url: postUrl,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': postUrl,
+    },
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt || post.publishedAt,
+    inLanguage: 'ro-RO',
+    keywords: (post.keywords || []).join(', '),
+    author: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+      logo: {
+        '@type': 'ImageObject',
+        url: SITE_LOGO_URL,
+      },
+    },
+  };
+
+  const breadcrumbSchema = createBreadcrumbData([
+    { name: 'Acasă', url: `${SITE_URL}/` },
+    { name: 'Blog & Ghiduri', url: toAbsoluteUrl(SITE_URL, '/blog') },
+    { name: post.title, url: postUrl },
+  ]);
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: (post.faqs || []).map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  };
+
+  return JSON.stringify([articleSchema, breadcrumbSchema, faqSchema]);
+};
+
 const renderStaticEntryHtml = ({
   title,
   description,
@@ -173,6 +228,7 @@ const renderStaticEntryHtml = ({
   ogType = 'website',
   structuredData,
   preloadImageUrl,
+  bodyHtml = '',
 }) => {
   let html = baseIndexHtml;
 
@@ -241,15 +297,44 @@ const renderStaticEntryHtml = ({
     );
   }
 
-  // Safely inject image preload WITHOUT touching Vite's stylesheet preload link!
+  // Safely inject image preload WITHOUT touching Vite's stylesheet preload link
   if (preloadImageUrl) {
     const ext = preloadImageUrl.toLowerCase().endsWith('.webp') ? ' type="image/webp"' : '';
     const preloadTag = `    <link rel="preload" href="${escapeHtml(preloadImageUrl)}" as="image"${ext} fetchpriority="high" />\n  </head>`;
     html = html.replace(/<\/head>/i, preloadTag);
   }
 
+  // Inject initial crawler-readable semantic HTML inside #root (cleanly replaced by React createRoot on load)
+  if (bodyHtml) {
+    html = html.replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`);
+  }
+
   return html;
 };
+
+// 0. Enrich root dist/index.html with semantic initial HTML for non-JS crawlers & AI search engines
+const homeBodyHtml = `<main style="max-width:1080px;margin:0 auto;padding:48px 24px;font-family:Inter,system-ui,sans-serif">
+  <h1>Lumânări Perlate din Ceară Naturală de Soia — Atomra Home Romania</h1>
+  <p>Ceară de nisip 100% naturală din soia, fără parfum sintetic și fără fum — torni perlele în orice vas termorezistent, introduci fitilul din bumbac și creezi o lumânare nouă de fiecare dată. Livrare rapidă în toată România și transport gratuit la comenzi peste 149 Lei.</p>
+  <h2>Produse populare</h2>
+  <ul>${catalogProducts
+    .filter((p) => p.in_stock)
+    .map(
+      (p) =>
+        `<li><a href="/product/${escapeHtml(p.slug)}">${escapeHtml(p.name)} — ${Number(p.price).toFixed(0)} Lei</a></li>`
+    )
+    .join('')}</ul>
+  <h2>Ghiduri despre ceara perlată din soia</h2>
+  <ul>${blogPosts
+    .map((post) => `<li><a href="/blog/${escapeHtml(post.slug)}">${escapeHtml(post.title)}</a></li>`)
+    .join('')}</ul>
+</main>`;
+
+await writeFile(
+  path.join(distDir, 'index.html'),
+  baseIndexHtml.replace('<div id="root"></div>', `<div id="root">${homeBodyHtml}</div>`),
+  'utf8'
+);
 
 // 1. Static route-specific HTML entry pages for all indexable non-product pages
 const staticRouteMeta = [
@@ -342,9 +427,9 @@ const staticRouteMeta = [
   },
   {
     route: '/blog',
-    title: 'Blog & Ghiduri Ceară Perlată | Atomra Home Romania',
+    title: 'Blog & Ghiduri Ceară Perlată din Soia | Atomra Home Romania',
     description:
-      'Articole practice despre ceara perlată naturală din soia, idei de decor pentru casă și sfaturi pentru mese de nuntă elegante.',
+      'Ghiduri practice despre ceara perlată 100% naturală din soia: calcul consum pe ore, cantități pentru mese de nuntă, alegerea fitilelor și idei de decor fără fum.',
   },
   {
     route: '/ideas',
@@ -419,12 +504,36 @@ let generatedStaticCount = 0;
 for (const meta of staticRouteMeta) {
   const canonicalUrl = toAbsoluteUrl(SITE_URL, meta.route);
   const imageUrl = meta.image ? toAbsoluteUrl(SITE_URL, meta.image) : SITE_OG_IMAGE_URL;
+  const heading = meta.title.split('|')[0].trim();
   const breadcrumb = JSON.stringify(
     createBreadcrumbData([
       { name: 'Acasă', url: `${SITE_URL}/` },
-      { name: meta.title.split('|')[0].trim(), url: canonicalUrl },
+      { name: heading, url: canonicalUrl },
     ])
   );
+
+  const extraLinks =
+    meta.route === '/blog'
+      ? `<ul>${blogPosts
+          .map(
+            (post) =>
+              `<li><a href="/blog/${escapeHtml(post.slug)}">${escapeHtml(post.title)}</a> — ${escapeHtml(post.description)}</li>`
+          )
+          .join('')}</ul>`
+      : `<ul>${catalogProducts
+          .filter((p) => p.in_stock)
+          .map(
+            (p) =>
+              `<li><a href="/product/${escapeHtml(p.slug)}">${escapeHtml(p.name)} — ${Number(p.price).toFixed(0)} Lei</a></li>`
+          )
+          .join('')}</ul>`;
+
+  const routeBodyHtml = `<main style="max-width:1040px;margin:0 auto;padding:48px 24px;font-family:Inter,system-ui,sans-serif">
+    <nav aria-label="Breadcrumb"><a href="/">Acasă</a> / <span>${escapeHtml(heading)}</span></nav>
+    <h1>${escapeHtml(heading)}</h1>
+    <p>${escapeHtml(meta.description)}</p>
+    ${extraLinks}
+  </main>`;
 
   const routeHtml = renderStaticEntryHtml({
     title: meta.title,
@@ -432,6 +541,7 @@ for (const meta of staticRouteMeta) {
     canonicalUrl,
     imageUrl,
     structuredData: breadcrumb,
+    bodyHtml: routeBodyHtml,
   });
 
   const targetDir = path.join(distDir, meta.route.replace(/^\//, ''));
@@ -440,7 +550,7 @@ for (const meta of staticRouteMeta) {
   generatedStaticCount += 1;
 }
 
-// 2. Static product entry pages
+// 2. Static product entry pages with full pre-rendered product semantic body
 let generatedProductCount = 0;
 
 for (const product of catalogProducts.filter((entry) => entry.in_stock)) {
@@ -451,6 +561,17 @@ for (const product of catalogProducts.filter((entry) => entry.in_stock)) {
   const title = `${compactText(product.name)} | Atomra Home`;
   const structuredData = createProductStructuredData(product, description, productUrl);
 
+  const productBodyHtml = `<main style="max-width:1040px;margin:0 auto;padding:48px 24px;font-family:Inter,system-ui,sans-serif">
+    <nav aria-label="Breadcrumb"><a href="/">Acasă</a> / <a href="/toate-produsele">Toate produsele</a> / <span>${escapeHtml(product.name)}</span></nav>
+    <h1>${escapeHtml(product.name)}</h1>
+    <p><strong>Preț:</strong> ${Number(product.price).toFixed(0)} Lei (TVA inclus) · ${product.in_stock ? 'În stoc' : 'Stoc epuizat'}</p>
+    <p>${escapeHtml(description)}</p>
+    <h2>Caracteristici</h2>
+    <ul>${(product.features || []).map((f) => `<li>${escapeHtml(f)}</li>`).join('')}</ul>
+    <h2>Despre produs</h2>
+    <p>${escapeHtml(compactText(product.long_description))}</p>
+  </main>`;
+
   const productHtml = renderStaticEntryHtml({
     title,
     description,
@@ -459,6 +580,7 @@ for (const product of catalogProducts.filter((entry) => entry.in_stock)) {
     ogType: 'product',
     structuredData,
     preloadImageUrl: primaryImageUrl,
+    bodyHtml: productBodyHtml,
   });
 
   const targetDir = path.join(distDir, 'product', product.slug);
@@ -467,6 +589,54 @@ for (const product of catalogProducts.filter((entry) => entry.in_stock)) {
   generatedProductCount += 1;
 }
 
+// 3. Static blog article entry pages with full pre-rendered article HTML & Article/FAQ JSON-LD
+let generatedBlogCount = 0;
+
+for (const post of blogPosts) {
+  const postPath = `/blog/${post.slug}`;
+  const postUrl = toAbsoluteUrl(SITE_URL, postPath);
+  const imageUrl = toAbsoluteUrl(SITE_URL, post.image);
+  const structuredData = createBlogPostStructuredData(post, postUrl);
+
+  const sectionsHtml = (post.sections || [])
+    .map(
+      (sec) => `<section>
+      <h2>${escapeHtml(sec.heading)}</h2>
+      ${(sec.paragraphs || []).map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+      ${sec.bullets ? `<ul>${sec.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>` : ''}
+    </section>`
+    )
+    .join('');
+
+  const faqsHtml = (post.faqs || [])
+    .map((faq) => `<div><h3>${escapeHtml(faq.question)}</h3><p>${escapeHtml(faq.answer)}</p></div>`)
+    .join('');
+
+  const blogBodyHtml = `<article style="max-width:860px;margin:0 auto;padding:48px 24px;font-family:Inter,system-ui,sans-serif">
+    <nav aria-label="Breadcrumb"><a href="/">Acasă</a> / <a href="/blog">Blog &amp; Ghiduri</a> / <span>${escapeHtml(post.category)}</span></nav>
+    <h1>${escapeHtml(post.title)}</h1>
+    <p><strong>Pe scurt:</strong> ${escapeHtml(post.quickAnswer)}</p>
+    ${sectionsHtml}
+    <section><h2>Întrebări frecvente</h2>${faqsHtml}</section>
+  </article>`;
+
+  const postHtml = renderStaticEntryHtml({
+    title: post.seoTitle,
+    description: post.description,
+    canonicalUrl: postUrl,
+    imageUrl,
+    ogType: 'article',
+    structuredData,
+    preloadImageUrl: imageUrl,
+    bodyHtml: blogBodyHtml,
+  });
+
+  const targetDir = path.join(distDir, 'blog', post.slug);
+  await mkdir(targetDir, { recursive: true });
+  await writeFile(path.join(targetDir, 'index.html'), postHtml, 'utf8');
+  generatedBlogCount += 1;
+}
+
 console.log(
-  `Generated ${generatedStaticCount} static route entry pages and ${generatedProductCount} static product entry pages (total: ${generatedStaticCount + generatedProductCount}).`
+  `Generated ${generatedStaticCount} static route pages, ${generatedProductCount} product pages, and ${generatedBlogCount} blog article pages (total: ${generatedStaticCount + generatedProductCount + generatedBlogCount} + root).`
 );
