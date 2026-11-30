@@ -107,7 +107,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h3 className="mb-4 text-sm font-medium uppercase tracking-wider text-slate-900">{content.quickLinks}</h3>
+            <h2 className="mb-4 text-sm font-medium uppercase tracking-wider text-slate-900">{content.quickLinks}</h2>
             <ul className="space-y-2">
               <li>
                 <Link to="/toate-produsele" className="text-sm font-light text-slate-600 transition-colors duration-200 hover:text-slate-900">
@@ -148,7 +148,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h3 className="mb-4 text-sm font-medium uppercase tracking-wider text-slate-900">{content.guidesTitle}</h3>
+            <h2 className="mb-4 text-sm font-medium uppercase tracking-wider text-slate-900">{content.guidesTitle}</h2>
             <ul className="space-y-2">
               <li>
                 <Link to="/ceara-de-nisip" className="text-sm font-light text-slate-600 transition-colors duration-200 hover:text-slate-900">
@@ -194,7 +194,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h3 className="mb-4 text-sm font-medium uppercase tracking-wider text-slate-900">{content.contactTitle}</h3>
+            <h2 className="mb-4 text-sm font-medium uppercase tracking-wider text-slate-900">{content.contactTitle}</h2>
             <ul className="space-y-2">
               <li className="flex items-center space-x-2">
                 <Mail size={14} className="text-slate-500 flex-shrink-0" />
@@ -220,7 +220,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h3 className="mb-4 text-sm font-medium uppercase tracking-wider text-slate-900">{content.follow}</h3>
+            <h2 className="mb-4 text-sm font-medium uppercase tracking-wider text-slate-900">{content.follow}</h2>
             <div className="flex space-x-4">
               <a
                 href="https://www.facebook.com/profile.php?id=61561996989234"

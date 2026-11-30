@@ -41,7 +41,7 @@ const translations: Record<Language, Record<string, string>> = {
     'hero.scroll': 'Derulează',
 
     'categories.title': 'Seturi cadou și rezerve de ceară perlată',
-    'categories.subtitle': 'Descoperă ceara nisip albă din soia, rezervele naturale și produsele noastre elegante pentru casă și evenimente.',
+    'categories.subtitle': 'Descoperă ceara de nisip albă din soia, rezervele naturale și produsele noastre elegante pentru casă și evenimente.',
     'categories.home.title': 'Acasă',
     'categories.home.description': 'Piese decorative elegante pentru living, dining și dormitor.',
     'categories.events.title': 'Evenimente',

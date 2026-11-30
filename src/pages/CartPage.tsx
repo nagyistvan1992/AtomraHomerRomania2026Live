@@ -688,7 +688,7 @@ const CartPage = () => {
                   </div>
                   
                   <div className="flex-1 min-w-0">
-                    <h3 className="font-light text-slate-800 mb-1 text-sm sm:text-base line-clamp-2">{item.name}</h3>
+                    <h2 className="font-light text-slate-800 mb-1 text-sm sm:text-base line-clamp-2">{item.name}</h2>
                     <p className="text-slate-600 text-sm">{item.price}</p>
                   </div>
                 </div>
@@ -698,7 +698,7 @@ const CartPage = () => {
                     <button
                       onClick={() => updateQuantity(item.id, item.quantity - 1)}
                       className="w-10 h-10 rounded-full hover:bg-slate-50 flex items-center justify-center text-slate-600 transition-colors"
-                      aria-label="Reduce quantity"
+                      aria-label="Scade cantitatea"
                     >
                       <Minus className="w-4 h-4" strokeWidth={1.5} />
                     </button>
@@ -710,7 +710,7 @@ const CartPage = () => {
                     <button
                       onClick={() => updateQuantity(item.id, item.quantity + 1)}
                       className="w-10 h-10 rounded-full hover:bg-slate-50 flex items-center justify-center text-slate-600 transition-colors"
-                      aria-label="Increase quantity"
+                      aria-label="Crește cantitatea"
                     >
                       <Plus className="w-4 h-4" strokeWidth={1.5} />
                     </button>
@@ -1065,7 +1065,7 @@ const CartPage = () => {
             transition={{ duration: 0.4, delay: 0.3 }}
             className="text-left mb-8 p-4 bg-slate-50 rounded-lg border border-slate-100"
           >
-            <h3 className="font-medium text-slate-800 mb-3 pb-1 border-b border-slate-100">Detalii de livrare:</h3>
+            <h2 className="font-medium text-slate-800 mb-3 pb-1 border-b border-slate-100">Detalii de livrare:</h2>
             <div className="text-sm text-slate-600 space-y-2 font-light">
               <div className="flex items-center">
                 <User size={14} className="mr-2 flex-shrink-0" strokeWidth={1.5} />

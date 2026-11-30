@@ -93,7 +93,7 @@ const LandingProductShowcase: React.FC<LandingProductShowcaseProps> = ({
                   </Link>
                   <div className="p-5">
                     <div className="flex items-center justify-between text-xs text-slate-500 mb-2">
-                      <span>{product.category === 'Events Collection' ? 'Evenimente' : product.category === 'Accessories' ? 'Accesorii' : 'Home Collection'}</span>
+                      <span>{product.category === 'Events Collection' ? 'Evenimente' : product.category === 'Accessories' ? 'Accesorii' : 'Colecția Acasă'}</span>
                       {product.reviews > 0 && (
                         <span className="inline-flex items-center gap-1 text-slate-700">
                           <Star size={12} className="text-amber-500 fill-current" />

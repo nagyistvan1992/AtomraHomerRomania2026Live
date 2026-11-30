@@ -231,7 +231,7 @@ const WhyAtomraPage = () => {
                     <div className="w-16 h-16 bg-white/80 rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm">
                       {feature.icon}
                     </div>
-                    <h3 className="text-xl font-light text-slate-900 mb-4">{feature.title}</h3>
+                    <h2 className="text-xl font-light text-slate-900 mb-4">{feature.title}</h2>
                     <p className="text-slate-600 font-light">{feature.description}</p>
                   </motion.div>
                 ))}

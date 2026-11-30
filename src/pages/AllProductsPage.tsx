@@ -188,7 +188,7 @@ const AllProductsPage = () => {
             <div className="w-20 h-20 flex items-center justify-center rounded-full bg-red-50 mb-6">
               <AlertCircle className="h-10 w-10 text-red-500" />
             </div>
-            <h2 className="text-2xl font-light text-slate-900 mb-2">A apărut o eroare</h2>
+            <h1 className="text-2xl font-light text-slate-900 mb-2">A apărut o eroare</h1>
             <p className="text-slate-600 mb-6 font-light">{error}</p>
             <button
               onClick={fetchProducts}
@@ -252,11 +252,11 @@ const AllProductsPage = () => {
                 className="text-center mb-5 sm:mb-12"
               >
                 <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extralight text-slate-900 mb-2 sm:mb-4 tracking-tight">
-                  Toate Produsele
+                  Toate Produsele — Ceară Perlată din Soia &amp; Fitile
                 </h1>
                 <div className="w-12 sm:w-16 h-px bg-slate-300 mx-auto mb-2 sm:mb-4"></div>
                 <p className="text-sm sm:text-lg text-slate-600 max-w-2xl mx-auto font-light leading-relaxed">
-                  Descoperă întreaga noastră colecție de lumânări din ceară naturală și accesorii premium
+                  Descoperă întreaga gamă Atomra: ceară perlată 100% naturală din soia fără fum și fără parfum, seturi cadou și fitile din bumbac.
                 </p>
               </motion.div>
             </div>

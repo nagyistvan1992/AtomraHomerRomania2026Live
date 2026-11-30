@@ -76,7 +76,7 @@ const AccessoriesCollectionPage = () => {
             <div className="w-20 h-20 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-6">
               <AlertCircle className="h-10 w-10 text-red-500" />
             </div>
-            <h2 className="text-2xl font-light text-slate-900 mb-4">A apărut o eroare</h2>
+            <h1 className="text-2xl font-light text-slate-900 mb-4">A apărut o eroare</h1>
             <p className="text-slate-600 font-light mb-8">{error}</p>
             <button
               onClick={() => window.location.reload()}

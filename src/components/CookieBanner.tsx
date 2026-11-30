@@ -145,7 +145,7 @@ const CookieBanner: React.FC = () => {
               <Cookie size={20} strokeWidth={1.5} />
             </div>
             <div>
-              <h3 className="text-sm font-medium text-slate-900">{content.title}</h3>
+              <h2 className="text-sm font-medium text-slate-900">{content.title}</h2>
               <p className="text-xs font-light text-slate-600 mt-1 leading-relaxed">
                 {content.description}{' '}
                 <Link to="/privacy-policy" className="text-slate-900 underline hover:text-slate-700 font-normal">

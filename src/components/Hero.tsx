@@ -21,7 +21,7 @@ const Hero = () => {
       entryCards: [
         {
           icon: Home,
-          title: 'Home Collection',
+          title: 'Colecția pentru Acasă',
           description: 'Ceară perlată și seturi cu pahar pentru living, dining și cadouri.',
           href: '/home-collection',
         },
@@ -53,7 +53,7 @@ const Hero = () => {
       entryCards: [
         {
           icon: Home,
-          title: 'Home Collection',
+          title: 'Otthoni kollekció',
           description: 'Nappaliba, étkezőbe és mindennapi hangulathoz.',
           href: '/home-collection',
         },

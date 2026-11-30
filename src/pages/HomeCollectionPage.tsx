@@ -75,7 +75,7 @@ const HomeCollectionPage = () => {
             <div className="w-20 h-20 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-6">
               <AlertCircle className="h-10 w-10 text-red-500" />
             </div>
-            <h2 className="text-2xl font-light text-slate-900 mb-4">A apărut o eroare</h2>
+            <h1 className="text-2xl font-light text-slate-900 mb-4">A apărut o eroare</h1>
             <p className="text-slate-600 font-light mb-8">{error}</p>
             <button
               onClick={() => window.location.reload()}
@@ -130,12 +130,11 @@ const HomeCollectionPage = () => {
                 className="text-center mb-12"
               >
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extralight text-slate-900 mb-4 tracking-tight">
-                  Colecția Home
+                  Colecția pentru Acasă — Lumânări Perlate din Soia
                 </h1>
                 <div className="w-16 h-px bg-slate-300 mx-auto mb-4"></div>
                 <p className="text-lg text-slate-600 max-w-2xl mx-auto font-light leading-relaxed">
-                  Transformă-ți spațiul de locuit cu colecția noastră de lumânări emblematice.
-                  Fiecare parfum este ales cu grijă pentru a crea atmosfera potrivită pentru casa ta.
+                  Transformă-ți casa cu ceară perlată 100% naturală din soia, fără parfum sintetic și fără fum — pachete reîncărcabile și seturi cadou cu pahar decorativ.
                 </p>
               </motion.div>
             </div>
@@ -195,9 +194,9 @@ const HomeCollectionPage = () => {
                           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                           className="block"
                         >
-                          <h3 className="text-lg font-light text-slate-900 mb-2 line-clamp-2 hover:text-slate-700 transition-colors duration-200">
+                          <h2 className="text-lg font-light text-slate-900 mb-2 line-clamp-2 hover:text-slate-700 transition-colors duration-200">
                             {product.name}
-                          </h3>
+                          </h2>
                         </Link>
                         
                         <p className="text-sm text-slate-600 mb-3 line-clamp-2 font-light">
