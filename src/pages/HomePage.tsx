@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import SEOHead from '../components/SEOHead';
 import Hero from '../components/Hero';
@@ -22,10 +21,6 @@ import { getFaqItems } from '../data/faq';
 
 const HomePage = () => {
   const { language } = useLanguage();
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
 
   const getLocalizedSEO = () => {
     const seoData = {

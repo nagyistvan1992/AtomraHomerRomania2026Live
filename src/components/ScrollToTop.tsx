@@ -1,8 +1,9 @@
-import { useEffect, useLayoutEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 
 const ScrollToTop = () => {
   const { pathname, search } = useLocation();
+  const isFirstRender = useRef(true);
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
@@ -10,23 +11,18 @@ const ScrollToTop = () => {
     }
   }, []);
 
-  useLayoutEffect(() => {
-    const forceScrollTop = () => {
-      window.scrollTo(0, 0);
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
-    };
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
 
-    forceScrollTop();
-
-    const t1 = setTimeout(forceScrollTop, 10);
-    const t2 = setTimeout(forceScrollTop, 50);
-    const t3 = setTimeout(forceScrollTop, 150);
+    const frameId = window.requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    });
 
     return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-      clearTimeout(t3);
+      window.cancelAnimationFrame(frameId);
     };
   }, [pathname, search]);
 
