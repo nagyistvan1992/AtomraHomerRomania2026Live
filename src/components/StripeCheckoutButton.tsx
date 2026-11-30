@@ -20,8 +20,6 @@ export const StripeCheckoutButton: React.FC<StripeCheckoutButtonProps> = ({
   const { createCheckoutSession, loading, error } = useStripeCheckout();
 
   const handleCheckout = () => {
-    console.log(`Initiating Stripe checkout for ${productName} with price ID: ${priceId}`);
-    
     createCheckoutSession({
       priceId,
       mode,

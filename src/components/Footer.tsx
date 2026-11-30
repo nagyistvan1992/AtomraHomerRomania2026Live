@@ -1,4 +1,3 @@
-import React from 'react';
 import { Instagram, Facebook, Mail, Phone, MapPin, Clock, ShieldCheck, Scale, Globe } from 'lucide-react';
 import { useLanguage, type Language } from '../context/LanguageContext';
 import { Link } from 'react-router-dom';

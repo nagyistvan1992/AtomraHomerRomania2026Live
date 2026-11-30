@@ -39,7 +39,9 @@ const loadSavedCustomerDetails = (): CustomerDetails => {
         postalCode: typeof parsed.postalCode === 'string' ? parsed.postalCode : '',
       };
     }
-  } catch (e) {}
+  } catch {
+    // Ignore storage read errors in restricted browsing contexts
+  }
   return {
     name: '',
     email: '',
@@ -53,13 +55,15 @@ const loadSavedCustomerDetails = (): CustomerDetails => {
 const saveCustomerDetails = (details: CustomerDetails) => {
   try {
     localStorage.setItem(CUSTOMER_DETAILS_STORAGE_KEY, JSON.stringify(details));
-  } catch (e) {}
+  } catch {
+    // Ignore storage quota/access errors
+  }
 };
 
 const loadSavedNotes = (): string => {
   try {
     return localStorage.getItem(CUSTOMER_NOTES_STORAGE_KEY) || '';
-  } catch (e) {
+  } catch {
     return '';
   }
 };
@@ -67,7 +71,9 @@ const loadSavedNotes = (): string => {
 const saveNotes = (notes: string) => {
   try {
     localStorage.setItem(CUSTOMER_NOTES_STORAGE_KEY, notes);
-  } catch (e) {}
+  } catch {
+    // Ignore storage quota/access errors
+  }
 };
 
 type DetailsStepProps = {
@@ -263,7 +269,7 @@ const DetailsStep = React.memo(({ initialDetails, initialNotes, onBack, onContin
 
 const CartPage = () => {
   const { state, removeItem, updateQuantity, clearCart, closeCart } = useCart();
-  const { t } = useLanguage();
+  useLanguage();
   const { isStripeEnabled } = useStripe();
   const navigate = useNavigate();
   
@@ -338,92 +344,6 @@ const CartPage = () => {
       category: item.category,
     }));
 
-  const findExistingOrder = async (orderNumber: string) => {
-    const { data, error } = await withTimeout(
-      apiClient
-        .from('orders')
-        .select('order_number')
-        .eq('order_number', orderNumber)
-        .maybeSingle(),
-      8000,
-      'Order verification timed out.',
-    );
-
-    if (error) {
-      throw error;
-    }
-
-    return data;
-  };
-
-  const createOrderWithRecovery = async (orderData: {
-    order_number: string;
-    customer_name: string;
-    customer_email: string;
-    customer_phone: string;
-    customer_address: string;
-    customer_city: string;
-    customer_postal_code: string;
-    items: ReturnType<typeof sanitizeOrderItems>;
-    subtotal: number;
-    shipping_cost: number;
-    total_amount: number;
-    payment_method: 'cod' | 'card';
-    payment_status: 'pending' | 'paid';
-    order_status: 'pending';
-    notes: string | null;
-  }) => {
-    const insertOrder = async () => {
-      const { error } = await withTimeout(
-        apiClient.from('orders').insert([orderData]),
-        12000,
-        'Order creation timed out. Please try again.',
-      );
-
-      if (error) {
-        throw error;
-      }
-    };
-
-    try {
-      await insertOrder();
-      return;
-    } catch (firstError) {
-      console.warn('Initial order insert failed, checking for a completed insert before retrying.', firstError);
-
-      try {
-        const existingOrder = await findExistingOrder(orderData.order_number);
-        if (existingOrder) {
-          console.log('Order already exists after initial insert failure, continuing with success flow.');
-          return;
-        }
-      } catch (lookupError) {
-        console.warn('Unable to verify order existence after first insert failure.', lookupError);
-      }
-
-      await new Promise((resolve) => window.setTimeout(resolve, 700));
-
-      try {
-        await insertOrder();
-        return;
-      } catch (retryError) {
-        console.warn('Retry insert failed, checking once more whether the order was created.', retryError);
-
-        try {
-          const existingOrder = await findExistingOrder(orderData.order_number);
-          if (existingOrder) {
-            console.log('Order exists after retry failure, continuing with success flow.');
-            return;
-          }
-        } catch (lookupError) {
-          console.warn('Unable to verify order existence after retry failure.', lookupError);
-        }
-
-        throw retryError;
-      }
-    }
-  };
-
   const requestStripeCheckoutUrl = async (payload: {
     line_items: Array<{
       price_id: string;
@@ -476,8 +396,6 @@ const CartPage = () => {
       );
       if (emailData && !emailData.success) {
         console.warn('Email function reported non-success:', emailData.error || emailData.message);
-      } else {
-        console.log('Email function invoked successfully.');
       }
     } catch (invokeError) {
       console.error('Error during email function invocation:', invokeError);

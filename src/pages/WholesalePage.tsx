@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Phone, FileText, Package, Truck, DollarSign } from 'lucide-react';
 import SEOHead from '../components/SEOHead';

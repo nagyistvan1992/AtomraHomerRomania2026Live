@@ -1,4 +1,3 @@
-import React from 'react';
 import { Droplets, Plus, Flame, RotateCcw } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { getAssetPath } from '../utils/assetPath';

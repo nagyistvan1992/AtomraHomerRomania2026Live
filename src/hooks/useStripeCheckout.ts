@@ -26,8 +26,6 @@ export const useStripeCheckout = () => {
       const defaultSuccessUrl = `${window.location.origin}/success?session_id={CHECKOUT_SESSION_ID}`;
       const defaultCancelUrl = `${window.location.origin}/cancel`;
 
-      console.log('Creating checkout session for price ID:', priceId);
-
       const checkoutData = await invokeVercelFunction<{ url?: string; error?: string }>('stripe-checkout', {
         body: {
           price_id: priceId,
@@ -39,7 +37,6 @@ export const useStripeCheckout = () => {
       });
 
       if (checkoutData?.url) {
-        console.log('Redirecting to checkout URL:', checkoutData.url);
         window.location.href = checkoutData.url;
       } else {
         throw new Error(checkoutData?.error || 'No checkout URL received from Stripe');

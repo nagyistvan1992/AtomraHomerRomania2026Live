@@ -56,12 +56,11 @@ const AddToCartButton: React.FC<AddToCartButtonProps> = ({
       
       // Use slug as the ID for better Stripe integration
       // This way we can match cart items to Stripe products
-      const productId = product.slug || product.id;
+      const productId = product.slug || product.id || product.name;
             
       // Validate required fields
-      if (!product.name || (!product.image && (!product.images || product.images.length === 0)) || !product.category) {
+      if (!productId || !product.name || (!product.image && (!product.images || product.images.length === 0)) || !product.category) {
         throw new Error('Missing required product information');
-        return; // Early return to prevent further execution
       }
       
       addItem({

@@ -25,7 +25,7 @@ const SuccessPage = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   useLanguage();
-  const { clearCart, getTotalItems } = useCart();
+  const { clearCart } = useCart();
   const [countdown, setCountdown] = useState(5);
   const sessionId = searchParams.get('session_id');
   const orderNumberParam = searchParams.get('order_number');

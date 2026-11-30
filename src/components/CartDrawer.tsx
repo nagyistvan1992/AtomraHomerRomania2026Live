@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from 'react';
+import { useRef, useEffect } from 'react';
 import { X, Plus, Minus, ShoppingBag, ArrowRight, Check, Trash2 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useLanguage, type Language } from '../context/LanguageContext';

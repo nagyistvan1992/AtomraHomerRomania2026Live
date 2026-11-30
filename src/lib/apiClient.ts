@@ -27,20 +27,34 @@ const getApiBaseUrl = () => {
 
 export const invokeVercelFunction = async <T = any>(
   functionName: string,
-  options: { body?: any; headers?: Record<string, string>; method?: string } = {}
+  options: { body?: any; headers?: Record<string, string>; method?: string; timeoutMs?: number } = {}
 ): Promise<T> => {
   const route = functionRouteMap[functionName] || functionName.replace(/^\//, '');
   const url = `${getApiBaseUrl()}/api/${route}`;
 
-  const response = await fetch(url, {
-    method: options.method || 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-    body: options.body ? JSON.stringify(options.body) : undefined,
-    keepalive: true,
-  });
+  const controller = options.timeoutMs ? new AbortController() : null;
+  const timeoutId =
+    controller && options.timeoutMs
+      ? setTimeout(() => controller.abort(), options.timeoutMs)
+      : null;
+
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      method: options.method || 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...options.headers,
+      },
+      body: options.body ? JSON.stringify(options.body) : undefined,
+      keepalive: true,
+      signal: controller?.signal,
+    });
+  } finally {
+    if (timeoutId !== null) {
+      clearTimeout(timeoutId);
+    }
+  }
 
   if (!response.ok) {
     const errorText = await response.text();
@@ -94,7 +108,7 @@ export const vercelApiClient = {
     const route = tableRouteMap[tableName] || tableName;
     const baseUrl = `${getApiBaseUrl()}/api/${route}`;
 
-    const executeFetch = async (url: string, method = 'GET', body?: any) => {
+    const executeFetch = async (url: string, method = 'GET', body?: any): Promise<{ data: any; error: any }> => {
       try {
         const headers: Record<string, string> = { 'Content-Type': 'application/json' };
         const token = typeof localStorage !== 'undefined' ? localStorage.getItem('atomra_admin_token') : null;
@@ -123,33 +137,40 @@ export const vercelApiClient = {
     };
 
     return {
-      select: (columns = '*') => {
+      select: (_columns = '*') => {
         let filterEq: { field: string; val: any } | null = null;
         let isSingle = false;
 
-        const queryObj = {
+        const runQuery = async (): Promise<{ data: any; error: any }> => {
+          const url = filterEq ? `${baseUrl}?${filterEq.field}=${encodeURIComponent(filterEq.val)}` : baseUrl;
+          const res = await executeFetch(url, 'GET');
+          if (isSingle && Array.isArray(res.data)) {
+            res.data = res.data[0] || null;
+          }
+          return res;
+        };
+
+        const queryObj: {
+          eq: (field: string, val: any) => typeof queryObj;
+          order: (_field: string, _opts?: any) => typeof queryObj;
+          single: () => Promise<{ data: any; error: any }>;
+          maybeSingle: () => Promise<{ data: any; error: any }>;
+          then: Promise<{ data: any; error: any }>['then'];
+        } = {
           eq: (field: string, val: any) => {
             filterEq = { field, val };
             return queryObj;
           },
-          order: (field: string, opts?: any) => queryObj,
+          order: (_field: string, _opts?: any) => queryObj,
           single: () => {
             isSingle = true;
-            return queryObj;
+            return runQuery();
           },
           maybeSingle: () => {
             isSingle = true;
-            return queryObj;
+            return runQuery();
           },
-          then: (onfulfilled: any, onrejected?: any) => {
-            const url = filterEq ? `${baseUrl}?${filterEq.field}=${encodeURIComponent(filterEq.val)}` : baseUrl;
-            return executeFetch(url, 'GET').then((res) => {
-              if (isSingle && Array.isArray(res.data)) {
-                res.data = res.data[0] || null;
-              }
-              return onfulfilled ? onfulfilled(res) : res;
-            }, onrejected);
-          },
+          then: (onfulfilled, onrejected) => runQuery().then(onfulfilled, onrejected),
         };
 
         return queryObj;
@@ -175,7 +196,7 @@ export const vercelApiClient = {
     };
   },
   storage: {
-    from: (bucket: string) => ({
+    from: (_bucket: string) => ({
       upload: async (path: string, file: File) => {
         try {
           const res = await fetch(`/api/upload?filename=${encodeURIComponent(path)}`, {

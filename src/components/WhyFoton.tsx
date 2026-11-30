@@ -1,4 +1,3 @@
-import React from 'react';
 import { RefreshCw, Leaf, Palette } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 

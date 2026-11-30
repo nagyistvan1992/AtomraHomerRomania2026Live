@@ -151,16 +151,17 @@ const PerformanceMonitor = () => {
 
       // Monitor page load performance
       window.addEventListener('load', () => {
-        const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
+        const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+        if (!navigation) return;
         
         const metrics = {
           dns: navigation.domainLookupEnd - navigation.domainLookupStart,
           tcp: navigation.connectEnd - navigation.connectStart,
           ttfb: navigation.responseStart - navigation.requestStart,
           download: navigation.responseEnd - navigation.responseStart,
-          domInteractive: navigation.domInteractive - navigation.navigationStart,
-          domComplete: navigation.domComplete - navigation.navigationStart,
-          loadComplete: navigation.loadEventEnd - navigation.navigationStart
+          domInteractive: navigation.domInteractive - navigation.startTime,
+          domComplete: navigation.domComplete - navigation.startTime,
+          loadComplete: navigation.loadEventEnd - navigation.startTime
         };
         /*
         console.log('Performance Metrics:', metrics);

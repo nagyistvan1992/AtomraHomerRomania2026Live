@@ -7,16 +7,12 @@ const STRIPE_PUBLISHABLE_KEY =
   import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY ||
   'pk_live_51L0O3nBEuvxC28expi4udCptWQHLPxRJLPRuABtM3nCCpCyalOH4FtRZB3aufit3V6G7SopNfMhUCP3foxflshpa00K6STmRgW';
 
-// Log Stripe key status for debugging
-console.log('Stripe key status:', STRIPE_PUBLISHABLE_KEY ? 'Available' : 'Not available');
-
 // Initialize Stripe with the key only when it is configured
 let stripePromise: Promise<Stripe | null>;
 try {
   stripePromise = STRIPE_PUBLISHABLE_KEY
     ? loadStripe(STRIPE_PUBLISHABLE_KEY)
     : Promise.resolve(null);
-  console.log(STRIPE_PUBLISHABLE_KEY ? 'Stripe initialized successfully' : 'Stripe is disabled: missing publishable key');
 } catch (error) {
   console.error('Error initializing Stripe:', error);
   stripePromise = Promise.resolve(null);

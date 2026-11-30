@@ -73,8 +73,6 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({ onSuccess, customerInfo }) 
       // Show processing state
       setIsProcessing(true);
       setError(null);
-      
-      console.log('Processing payment with Stripe...');
 
       try {
         // Create payment method
@@ -99,8 +97,6 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({ onSuccess, customerInfo }) 
           throw new Error(paymentMethodError.message || 'Payment method creation failed');
         }
 
-        console.log('Payment method created successfully:', paymentMethod.id);
-
         // Create payment intent via API Function
         const data = await invokeVercelFunction<{ client_secret?: string; error?: string }>('create-payment-intent', {
           body: {
@@ -112,12 +108,10 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({ onSuccess, customerInfo }) 
           },
         });
 
-        if (data.error) {
-          console.error('Payment intent data error:', data.error);
-          throw new Error(data.error);
+        if (data.error || !data.client_secret) {
+          console.error('Payment intent data error:', data.error || 'Missing client secret');
+          throw new Error(data.error || 'Payment initialization failed');
         }
-
-        console.log('Payment intent created successfully:', data.client_secret);
 
         // Confirm payment
         const { error: confirmError } = await stripe.confirmCardPayment(data.client_secret);
@@ -126,8 +120,6 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({ onSuccess, customerInfo }) 
           console.error('Payment confirmation error:', confirmError);
           throw new Error(confirmError.message || 'Payment confirmation failed');
         }
-
-        console.log('Payment confirmed successfully');
 
         // Payment successful
         clearCart();

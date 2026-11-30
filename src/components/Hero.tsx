@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import { Gift, Home, RefreshCw, ShieldCheck, Sparkles, Truck } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
