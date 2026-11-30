@@ -95,7 +95,7 @@ const EventsCollectionPage = () => {
     <>
       <SEOHead
         title="Lumânări Perlate Evenimente & Nunți | Atomra Home"
-        description="Pachete profesionale de ceară perlată naturală din soia (4.5 kg + 60 fitile cadou) pentru nunți, botezuri, mese festive și restaurante. Fără fum și fără parfum."
+        description="Sac profesional 4.5 kg ceară perlată din soia + 60 fitile cadou pentru nunți, botezuri și restaurante. Fără fum, fără parfum, transport gratuit."
         keywords="lumânări perlate evenimente, decor mese nuntă lumânări, ceară de nisip 4.5 kg, ceară naturală din soia, lumânări restaurante fără fum"
         url={getSiteUrl('/events-collection')}
         structuredData={structuredData}

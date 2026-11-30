@@ -1,24 +1,25 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import SEOHead from '../components/SEOHead';
+import LandingProductShowcase from '../components/LandingProductShowcase';
 import { getSiteUrl } from '../utils/siteConfig';
 import { generateBreadcrumbStructuredData, generateFAQStructuredData } from '../utils/seoUtils';
 
 const faqItems = [
   {
-    question: 'Ce cauta de obicei cineva care scrie lumanari handmade?',
+    question: 'Cum poți crea acasă o lumânare cu aspect artizanal fără topire?',
     answer:
-      'De obicei cauta lumanari cu aspect atent finisat, prezenta premium si o senzatie mai personala decat produsele decorative obisnuite.',
+      'Cu ceara perlată 100% naturală din soia nu ai nevoie de topire sau matrițe: torni perlele în vasul tău preferat din ceramică, sticlă sau piatră, inserezi fitilul din bumbac și personalizezi decorul în 30 de secunde.',
   },
   {
-    question: 'Sunt lumanarile handmade potrivite pentru cadou?',
+    question: 'Sunt lumânările artizanale din ceară perlată potrivite pentru cadou?',
     answer:
-      'Da, mai ales atunci cand vrei un obiect elegant, usor de oferit si suficient de special incat sa ramana in decor dupa momentul daruirii.',
+      'Da — poți oferi direct seturile Essenza sau Splendore, ori poți crea un aranjament unic într-un bol artizanal cu cutia Granule Box 750g.',
   },
   {
-    question: 'Cum aleg intre o lumanare handmade pentru casa si una pentru evenimente?',
+    question: 'Cum aleg fitilul potrivit pentru recipientele mele artizanale?',
     answer:
-      'Pentru casa conteaza mai mult stilul recipientului si dimensiunea. Pentru evenimente conteaza impactul vizual, numarul de fitile si cat de usor se integreaza in decorul mesei.',
+      'Folosește fitile mici pentru vase de 8+ cm, fitile medii pentru vase de 10+ cm și fitile mari pentru boluri largi de 13+ cm. În vase foarte late poți plasa 2–3 fitile la minimum 5 cm distanță.',
   },
 ];
 
@@ -29,15 +30,15 @@ const HandmadeCandlesLandingPage = () => {
 
   const structuredData = `[${generateBreadcrumbStructuredData([
     { name: 'Acasă', url: getSiteUrl('/') },
-    { name: 'Lumanari handmade', url: getSiteUrl('/lumanari-handmade') },
+    { name: 'Lumânări artizanale', url: getSiteUrl('/lumanari-handmade') },
   ])},${generateFAQStructuredData(faqItems)}]`;
 
   return (
     <>
       <SEOHead
-        title="Lumanari handmade premium pentru cadou si decor | Atomra Home Romania"
-        description="Descopera lumanari handmade premium pentru casa, cadou si decor elegant. Daca vrei lumanari handmade cu prezenta vizuala rafinata, Atomra iti ofera optiuni memorabile."
-        keywords="lumanari handmade, lumanare handmade, lumanari handmade premium, cadou handmade elegant, decor cu lumanari handmade"
+        title="Lumânări Artizanale din Ceară Perlată | Atomra Home"
+        description="Creează-ți propria lumânare cu aspect artizanal în vasele preferate folosind ceară perlată 100% naturală din soia și fitile din bumbac."
+        keywords="lumânări handmade, lumânări artizanale, ceară perlată din soia, cadou handmade elegant, decor artizanal"
         url={getSiteUrl('/lumanari-handmade')}
         structuredData={structuredData}
       />
@@ -45,14 +46,13 @@ const HandmadeCandlesLandingPage = () => {
       <div className="luxury-page-bg min-h-screen pt-32 sm:pt-36 md:pt-40">
         <section className="luxury-section-light py-12 sm:py-16">
           <div className="mx-auto max-w-5xl px-6 text-center sm:px-8 lg:px-12">
-            <p className="mb-4 text-sm uppercase tracking-[0.3em] text-slate-500">Lumanari handmade</p>
+            <p className="mb-4 text-sm uppercase tracking-[0.3em] text-slate-500">Lumânări artizanale &amp; personalizabile</p>
             <h1 className="mb-6 text-4xl font-extralight tracking-tight text-slate-900 sm:text-5xl">
-              Lumanari handmade premium pentru cadou, casa si decor cu personalitate
+              Lumânări artizanale din ceară perlată pentru cadou, casă și decor cu personalitate
             </h1>
             <p className="mx-auto max-w-3xl text-lg font-light leading-relaxed text-slate-600">
-              Cand cineva cauta lumanari handmade, de obicei nu cauta doar ceara si fitil. Cauta un obiect care sa
-              para atent ales, frumos de privit si potrivit pentru un gest elegant. Atomra raspunde acestui tip de
-              cautare prin lumanari premium cu prezenta vizuala calda si rafinata.
+              Transformă orice vas artizanal din ceramică, sticlă sau travertin într-o lumânare naturală 100% din soia —
+              fără topire, fără risipă și cu o textură fină, perlată, care completează rafinat orice cameră.
             </p>
           </div>
         </section>
@@ -60,28 +60,38 @@ const HandmadeCandlesLandingPage = () => {
         <section className="luxury-section-dark py-12 sm:py-16">
           <div className="mx-auto grid max-w-6xl gap-8 px-6 sm:px-8 lg:grid-cols-3 lg:px-12">
             <article className="luxury-card rounded-lg p-8">
-              <h2 className="mb-4 text-2xl font-light text-slate-900">Aspect artizanal si elegant</h2>
+              <h2 className="mb-4 text-2xl font-light text-slate-900">Aspect artizanal și elegant</h2>
               <p className="font-light leading-7 text-slate-600">
-                O lumanare handmade buna trebuie sa lase impresia unui obiect atent construit, care adauga caracter si
-                stil spatiului in care ajunge.
+                Perlele fine de ceară naturală din soia creează o textură unică, minimalistă, pe care o poți reîmprospăta
+                după fiecare utilizare.
               </p>
             </article>
             <article className="luxury-card rounded-lg p-8">
-              <h2 className="mb-4 text-2xl font-light text-slate-900">Potrivita pentru cadou</h2>
+              <h2 className="mb-4 text-2xl font-light text-slate-900">Potrivită pentru cadou</h2>
               <p className="font-light leading-7 text-slate-600">
-                Este una dintre cele mai cautate variante atunci cand vrei ceva personal, usor de oferit si suficient
-                de elegant incat sa fie tinut la vedere in casa.
+                Este una dintre cele mai apreciate alegeri atunci când vrei un cadou personal, natural și suficient de
+                elegant încât să rămână la vedere în casă.
               </p>
             </article>
             <article className="luxury-card rounded-lg p-8">
-              <h2 className="mb-4 text-2xl font-light text-slate-900">Usor de integrat in decor</h2>
+              <h2 className="mb-4 text-2xl font-light text-slate-900">Ușor de integrat în decor</h2>
               <p className="font-light leading-7 text-slate-600">
-                Fie ca vorbim despre living, dining sau o masa festiva, o lumanare cu prezenta premium functioneaza cel
-                mai bine atunci cand completeaza decorul, nu il aglomereaza.
+                Fie că decorezi livingul, diningul sau o masă festivă, poți asorta vasele tale preferate cu fitile de 8, 10
+                sau 13+ cm pentru flacăra ideală.
               </p>
             </article>
           </div>
         </section>
+
+        <LandingProductShowcase
+          heading="Produse pentru creații artizanale din ceară de soia"
+          subtitle="Combină perlele de soia Atomra cu vasele tale favorite și alege grosimea potrivită de fitil din bumbac."
+          productSlugs={['granule-box-750g', 'pachet-splendore-250g', 'fitile-medii-20-buc']}
+          blogSlugs={[
+            'cum-alegi-fitilul-si-vasul-potrivit-pentru-ceara-de-nisip',
+            'ce-este-ceara-perlata-din-soia-si-cum-functioneaza',
+          ]}
+        />
 
         <section className="luxury-section-light py-12 sm:py-16">
           <div className="mx-auto max-w-5xl px-6 sm:px-8 lg:px-12">
@@ -89,16 +99,15 @@ const HandmadeCandlesLandingPage = () => {
               <h2 className="mb-6 text-3xl font-extralight text-slate-900">Cum alegi rapid</h2>
               <div className="grid gap-6 md:grid-cols-2">
                 <div>
-                  <h3 className="mb-3 text-xl font-light text-slate-900">Pentru casa</h3>
+                  <h3 className="mb-3 text-xl font-light text-slate-900">Pentru acasă</h3>
                   <p className="font-light leading-7 text-slate-600">
-                    Alege un produs cu recipient elegant, volum potrivit si o forma care completeaza frumos camera.
+                    Alege Granule Box 750g (cu 10 fitile în 3 grosimi) pentru a umple mai multe vase artizanale din casă.
                   </p>
                 </div>
                 <div>
                   <h3 className="mb-3 text-xl font-light text-slate-900">Pentru cadou sau eveniment</h3>
                   <p className="font-light leading-7 text-slate-600">
-                    Alege un produs cu impact vizual mai mare, prezenta mai bogata si o formula usor de integrat intr-un
-                    decor de ocazie.
+                    Alege seturile complete cu pahar decorativ inclus sau sacul profesional de 4,5 kg pentru mese festive.
                   </p>
                 </div>
               </div>
@@ -109,9 +118,9 @@ const HandmadeCandlesLandingPage = () => {
         <section className="luxury-section-dark py-12 sm:py-16">
           <div className="mx-auto max-w-5xl px-6 sm:px-8 lg:px-12">
             <div className="mb-10 text-center">
-              <h2 className="mb-4 text-3xl font-extralight text-slate-900">Intrebari frecvente</h2>
+              <h2 className="mb-4 text-3xl font-extralight text-slate-900">Întrebări frecvente</h2>
               <p className="mx-auto max-w-3xl font-light leading-7 text-slate-600">
-                Cateva raspunsuri utile daca ai inceput sa compari mai multe optiuni si ai ajuns sa cauti lumanari handmade.
+                Răspunsuri practice despre lumânările artizanale din ceară perlată de soia.
               </p>
             </div>
 
@@ -128,22 +137,22 @@ const HandmadeCandlesLandingPage = () => {
 
         <section className="luxury-section-light py-12 sm:py-16">
           <div className="mx-auto max-w-4xl px-6 text-center sm:px-8 lg:px-12">
-            <h2 className="mb-4 text-3xl font-extralight text-slate-900">Vezi colectiile potrivite</h2>
+            <h2 className="mb-4 text-3xl font-extralight text-slate-900">Vezi colecțiile potrivite</h2>
             <p className="mb-8 font-light leading-7 text-slate-600">
-              Daca vrei sa alegi rapid, incepe cu colectia pentru acasa sau vezi solutiile mai mari pentru evenimente.
+              Începe cu colecția pentru acasă sau descoperă opțiunile dedicate evenimentelor.
             </p>
             <div className="flex flex-col justify-center gap-4 sm:flex-row">
               <Link
                 to="/home-collection"
                 className="rounded-full bg-slate-900 px-8 py-3 text-sm font-medium text-white transition hover:bg-slate-800"
               >
-                Vezi colectia pentru acasa
+                Vezi colecția pentru acasă
               </Link>
               <Link
                 to="/events-collection"
                 className="rounded-full border border-slate-300 px-8 py-3 text-sm font-medium text-slate-700 transition hover:border-slate-400 hover:text-slate-900"
               >
-                Vezi optiunile pentru evenimente
+                Vezi opțiunile pentru evenimente
               </Link>
             </div>
           </div>

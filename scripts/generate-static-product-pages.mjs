@@ -340,40 +340,40 @@ await writeFile(
 const staticRouteMeta = [
   {
     route: '/toate-produsele',
-    title: 'Toate Produsele | Ceară Perlată din Soia & Fitile | Atomra Home',
+    title: 'Toate Produsele | Ceară Perlată din Soia & Fitile | Atomra',
     description:
-      'Descoperă întreaga gamă Atomra Home Romania: ceară de nisip din soia 100% naturală, pachete cadou cu pahar decorativ, sac 4.5 kg pentru evenimente și fitile din bumbac.',
+      'Întreaga gamă Atomra: ceară de nisip 100% din soia, seturi cadou cu pahar, sac 4.5 kg pentru evenimente și fitile din bumbac. Livrare 1–2 zile.',
   },
   {
     route: '/home-collection',
-    title: 'Colecția pentru Acasă | Lumânări Perlate din Soia | Atomra Home',
+    title: 'Colecția pentru Acasă | Lumânări Perlate din Soia | Atomra',
     description:
-      'Ceară perlată 100% naturală din soia și seturi cu pahar decorativ (Essenza 150g, Splendore 250g, Granule Box 750g). Fără parfum sintetic, reîncărcabile, livrare rapidă în România.',
+      'Ceară perlată 100% din soia și seturi cu pahar (Essenza 150g, Splendore 250g, Granule Box 750g). Fără parfum, reîncărcabile, livrare rapidă.',
     image: '/home-category-home.webp',
   },
   {
     route: '/events-collection',
-    title: 'Lumânări Perlate pentru Evenimente & Nunți | Atomra Home Romania',
+    title: 'Lumânări Perlate Evenimente & Nunți | Atomra Home',
     description:
-      'Pachete profesionale de ceară perlată din soia (4.5 kg + 60 fitile cadou) pentru nunți, botezuri, mese festive și restaurante. Fără fum și fără parfum, transport gratuit.',
+      'Sac profesional 4.5 kg ceară perlată din soia + 60 fitile cadou pentru nunți, botezuri și restaurante. Fără fum, fără parfum, transport gratuit.',
     image: '/home-category-events.webp',
   },
   {
     route: '/accesorii',
-    title: 'Fitile din Bumbac & Accesorii Lumânări Perlate | Atomra Home',
+    title: 'Fitile Bumbac & Accesorii Lumânări Perlate | Atomra',
     description:
       'Fitile pre-cerate din bumbac (mici, medii, mari — seturi de 20 buc) pentru lumânări perlate din ceară de soia. Ardere stabilă 15–20 ore per fitil.',
     image: '/accessories-category.webp',
   },
   {
     route: '/ceara-de-nisip',
-    title: 'Ceară de Nisip pentru Lumânări | 100% Soia Naturală | Atomra',
+    title: 'Ceară de Nisip pentru Lumânări | 100% Soia | Atomra',
     description:
-      'Află ce este ceara de nisip (ceara perlată) din soia, cum se folosește în orice vas și de ce oferă o ardere mai curată și reutilizabilă pentru casă și evenimente.',
+      'Află ce este ceara de nisip (ceara perlată) din soia, cum se folosește în orice vas și de ce oferă o ardere curată și reutilizabilă.',
   },
   {
     route: '/lumanari-refillabile',
-    title: 'Lumânări Perlate Reîncărcabile în România | Atomra Home',
+    title: 'Lumânări Perlate Reîncărcabile în România | Atomra',
     description:
       'Lumânări perlate reîncărcabile din ceară naturală de soia. Refolosește recipientele preferate fără risipă, fără fum și fără parfum sintetic.',
   },
@@ -385,51 +385,51 @@ const staticRouteMeta = [
   },
   {
     route: '/lumanari-ceara-naturala',
-    title: 'Lumânări din Ceară Naturală de Soia 100% | Atomra Home Romania',
+    title: 'Lumânări din Ceară Naturală de Soia 100% | Atomra',
     description:
       'Alege lumânări din ceară 100% naturală de soia fără parafină, fără toxine și fără fum negru. Ideale pentru casă, mese festive și cadouri.',
   },
   {
     route: '/cadouri-lumanari-premium',
-    title: 'Idei Cadou Lumânare Perlată | Seturi Cadou Premium | Atomra',
+    title: 'Idei Cadou Lumânare Perlată | Seturi Cadou | Atomra',
     description:
       'Seturi cadou rafinate cu ceară perlată naturală din soia, fitile și pahar decorativ. Ideale pentru casă nouă, aniversări și cadouri corporate.',
   },
   {
     route: '/lumanari-handmade',
-    title: 'Lumânări Artizanale & Personalizabile din Ceară Perlată | Atomra',
+    title: 'Lumânări Artizanale din Ceară Perlată | Atomra Home',
     description:
       'Creează-ți propria lumânare cu aspect artizanal în vasele preferate folosind ceară perlată 100% naturală din soia și fitile din bumbac.',
   },
   {
     route: '/ghid/cum-functioneaza-lumanarile-refillabile',
-    title: 'Cum Funcționează Lumânările Perlate Reîncărcabile | Ghid Atomra',
+    title: 'Cum Funcționează Lumânările Perlate | Ghid Atomra',
     description:
       'Ghid pas cu pas despre cum folosești ceara perlată din soia: alegerea vasului, a grosimii fitilului, aprinderea și reîmprospătarea lumânării.',
   },
   {
     route: '/comparatie/lumanari-refillabile-vs-clasice',
-    title: 'Lumânări Perlate Reîncărcabile vs. Lumânări Clasice | Atomra',
+    title: 'Lumânări Perlate vs. Lumânări Clasice | Atomra',
     description:
       'Comparație clară între lumânările perlate din soia și lumânările clasice din parafină: curățenie, siguranță, cost pe oră și reutilizare.',
   },
   {
     route: '/comparatie/ceara-de-soia-vs-ceara-de-nisip',
-    title: 'Ceară de Soia Turnată vs. Ceară Perlată (de Nisip) | Atomra',
+    title: 'Ceară de Soia Turnată vs. Ceară Perlată | Atomra',
     description:
       'Înțelege diferența dintre lumânările turnate și formatul granulat (ceară de nisip din soia) pentru decor de casă și evenimente.',
   },
   {
     route: '/comparatie/decor-eveniment-cu-lumanari-refillabile',
-    title: 'Decor de Eveniment cu Lumânări Perlate vs. Clasice | Atomra',
+    title: 'Decor de Eveniment: Lumânări Perlate vs. Clasice | Atomra',
     description:
       'Analiză practică pentru organizatori de nunți și restaurante: timp de pregătire, curățarea vazelor și reutilizarea cerii perlate.',
   },
   {
     route: '/blog',
-    title: 'Blog & Ghiduri Ceară Perlată din Soia | Atomra Home Romania',
+    title: 'Blog & Ghiduri Ceară Perlată din Soia | Atomra',
     description:
-      'Ghiduri practice despre ceara perlată 100% naturală din soia: calcul consum pe ore, cantități pentru mese de nuntă, alegerea fitilelor și idei de decor fără fum.',
+      'Ghiduri despre ceara perlată 100% din soia: calcul ore de ardere, cantități pentru mese de nuntă, alegerea fitilelor și idei de decor fără fum.',
   },
   {
     route: '/ideas',
@@ -469,7 +469,7 @@ const staticRouteMeta = [
   },
   {
     route: '/how-much',
-    title: 'Câtă Ceară Perlată Am Nevoie? | Calculator & Ghid Atomra',
+    title: 'Câtă Ceară Perlată Am Nevoie? | Calculator Atomra',
     description:
       'Calculează exact cantitatea de ceară perlată necesară în funcție de dimensiunea și numărul recipientelor tale pentru acasă sau nuntă.',
   },
@@ -487,13 +487,13 @@ const staticRouteMeta = [
   },
   {
     route: '/refillable',
-    title: 'Sistem Reîncărcabil pentru Lumânări | Atomra Home Romania',
+    title: 'Sistem Reîncărcabil pentru Lumânări | Atomra Home',
     description:
       'Cum funcționează sistemul reîncărcabil Atomra care transformă orice vas din casa ta într-o lumânare elegantă de fiecare dată.',
   },
   {
     route: '/refund-policy',
-    title: 'Politica de Retur, Livrare și Rambursare | Atomra Home Romania',
+    title: 'Politica de Retur și Livrare | Atomra Home Romania',
     description:
       'Informații complete despre livrarea prin curier în România, transportul gratuit peste 149 Lei și dreptul de retur în 14 zile calendaristice.',
   },
@@ -557,15 +557,16 @@ for (const product of catalogProducts.filter((entry) => entry.in_stock)) {
   const productPath = `/product/${product.slug}`;
   const productUrl = toAbsoluteUrl(SITE_URL, productPath);
   const primaryImageUrl = toAbsoluteUrl(SITE_URL, product.images?.[0] || '/placeholder-image.jpg');
-  const description = compactText(product.description);
-  const title = `${compactText(product.name)} | Atomra Home`;
-  const structuredData = createProductStructuredData(product, description, productUrl);
+  const fullDescription = compactText(product.description);
+  const metaDescription = compactText(product.seo_description || product.description);
+  const title = compactText(product.seo_title || `${product.name} | Atomra Home`);
+  const structuredData = createProductStructuredData(product, fullDescription, productUrl);
 
   const productBodyHtml = `<main style="max-width:1040px;margin:0 auto;padding:48px 24px;font-family:Inter,system-ui,sans-serif">
     <nav aria-label="Breadcrumb"><a href="/">Acasă</a> / <a href="/toate-produsele">Toate produsele</a> / <span>${escapeHtml(product.name)}</span></nav>
     <h1>${escapeHtml(product.name)}</h1>
     <p><strong>Preț:</strong> ${Number(product.price).toFixed(0)} Lei (TVA inclus) · ${product.in_stock ? 'În stoc' : 'Stoc epuizat'}</p>
-    <p>${escapeHtml(description)}</p>
+    <p>${escapeHtml(fullDescription)}</p>
     <h2>Caracteristici</h2>
     <ul>${(product.features || []).map((f) => `<li>${escapeHtml(f)}</li>`).join('')}</ul>
     <h2>Despre produs</h2>
@@ -574,7 +575,7 @@ for (const product of catalogProducts.filter((entry) => entry.in_stock)) {
 
   const productHtml = renderStaticEntryHtml({
     title,
-    description,
+    description: metaDescription,
     canonicalUrl: productUrl,
     imageUrl: primaryImageUrl,
     ogType: 'product',

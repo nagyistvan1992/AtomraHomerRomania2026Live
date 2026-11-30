@@ -1,24 +1,25 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import SEOHead from '../components/SEOHead';
+import LandingProductShowcase from '../components/LandingProductShowcase';
 import { getSiteUrl } from '../utils/siteConfig';
 import { generateBreadcrumbStructuredData, generateFAQStructuredData } from '../utils/seoUtils';
 
 const faqItems = [
   {
-    question: 'Ce sunt lumânările refillabile?',
+    question: 'Ce sunt lumânările perlate reîncărcabile (refillabile)?',
     answer:
-      'Lumânările refillabile sunt sisteme care permit reutilizarea recipientului și completarea rapidă cu ceară nouă și fitil nou, fără să arunci tot suportul după fiecare utilizare.',
+      'Sunt lumânări din perle de ceară 100% naturală de soia care îți permit să refolosești la nesfârșit orice recipient termorezistent (8+ cm), înlocuind doar fitilul din bumbac și completând stratul superior de granule.',
   },
   {
     question: 'Sunt potrivite pentru decor de apartament sau casă?',
     answer:
-      'Da. Sunt ideale pentru living, dormitor, dining sau colțuri decorative în care vrei lumină caldă și un aspect elegant, fără risipă inutilă.',
+      'Da. Sunt complet fără parfum sintetic și fără fum negru, ideale pentru living, dormitor, dining sau baie fără risipă de borcane de unică folosință.',
   },
   {
     question: 'Care este avantajul față de o lumânare clasică?',
     answer:
-      'Principalul avantaj este reutilizarea recipientului și flexibilitatea. Poți reîmprospăta aranjamentul, poți schimba rapid fitilul și poți păstra mai ușor un decor premium.',
+      'Păstrezi vasul curat, nu arunci niciodată ceară neconsumată de pe fundul borcanului, reîmprospătezi suprafața în 10 secunde și beneficiezi de siguranță sporită la răsturnare.',
   },
 ];
 
@@ -29,15 +30,15 @@ const RefillableCandlesLandingPage = () => {
 
   const structuredData = `[${generateBreadcrumbStructuredData([
     { name: 'Acasă', url: getSiteUrl('/') },
-    { name: 'Lumânări refillabile', url: getSiteUrl('/lumanari-refillabile') },
+    { name: 'Lumânări reîncărcabile', url: getSiteUrl('/lumanari-refillabile') },
   ])},${generateFAQStructuredData(faqItems)}]`;
 
   return (
     <>
       <SEOHead
-        title="Lumânări refillabile în România | Atomra Home Romania"
-        description="Descoperă lumânările refillabile Atomra pentru acasă, cadouri și decor elegant. Ceară naturală, recipiente reutilizabile și un sistem premium ușor de reîmprospătat."
-        keywords="lumânări refillabile, lumanari refillabile romania, lumanari reutilizabile, lumanari premium, ceara naturala"
+        title="Lumânări Perlate Reîncărcabile în România | Atomra"
+        description="Lumânări perlate reîncărcabile din ceară naturală de soia. Refolosește recipientele preferate fără risipă, fără fum și fără parfum sintetic."
+        keywords="lumânări reîncărcabile, lumânări refillabile România, lumânări reutilizabile, ceară naturală din soia"
         url={getSiteUrl('/lumanari-refillabile')}
         structuredData={structuredData}
       />
@@ -48,12 +49,11 @@ const RefillableCandlesLandingPage = () => {
             <div className="mx-auto max-w-4xl text-center">
               <p className="mb-4 text-sm uppercase tracking-[0.3em] text-slate-500">Ghid de cumpărare</p>
               <h1 className="mb-6 text-4xl font-extralight tracking-tight text-slate-900 sm:text-5xl">
-                Lumânări refillabile pentru un decor elegant și ușor de întreținut
+                Lumânări perlate reîncărcabile pentru un decor elegant și fără risipă
               </h1>
               <p className="mx-auto max-w-3xl text-lg font-light leading-relaxed text-slate-600">
-                Dacă cauți lumânări refillabile în România, merită să alegi un sistem care arată premium,
-                se reîmprospătează ușor și reduce risipa. Atomra este construit exact pentru acest tip de
-                experiență.
+                Sistemul reîncărcabil Atomra din ceară 100% naturală de soia transformă orice vas termorezistent într-o
+                lumânare curată, fără fum și ușor de reîmprospătat ori de câte ori dorești.
               </p>
             </div>
           </div>
@@ -64,28 +64,38 @@ const RefillableCandlesLandingPage = () => {
             <article className="luxury-card rounded-lg p-8">
               <h2 className="mb-4 text-2xl font-light text-slate-900">1. Recipient reutilizabil</h2>
               <p className="font-light leading-7 text-slate-600">
-                În loc să înlocuiești toată lumânarea, păstrezi recipientul și refaci aranjamentul atunci când
-                ai nevoie. Este mai curat, mai coerent vizual și mai potrivit pentru decor pe termen lung.
+                În loc să arunci borcanul după consum, păstrezi recipientul preferat, scoți discul solidificat din jurul
+                fitilului și completezi cu perle proaspete de soia.
               </p>
             </article>
 
             <article className="luxury-card rounded-lg p-8">
               <h2 className="mb-4 text-2xl font-light text-slate-900">2. Stil flexibil</h2>
               <p className="font-light leading-7 text-slate-600">
-                Sistemul reincarcabil se potrivește atât în interioare minimaliste, cât și în setup-uri mai
-                festive. Poți adapta ușor recipientul, volumul și atmosfera în funcție de spațiu.
+                Sistemul reîncărcabil se potrivește atât în interioare minimaliste, cât și în aranjamente festive. Adaptezi
+                ușor vasul, volumul și grosimea fitilului în funcție de spațiu.
               </p>
             </article>
 
             <article className="luxury-card rounded-lg p-8">
-              <h2 className="mb-4 text-2xl font-light text-slate-900">3. Experiență premium</h2>
+              <h2 className="mb-4 text-2xl font-light text-slate-900">3. Ardere curată din soia</h2>
               <p className="font-light leading-7 text-slate-600">
-                O lumânare refillabilă bună nu înseamnă doar reutilizare. Înseamnă și estetică atentă,
-                materiale curate și o experiență plăcută de fiecare dată când o aprinzi.
+                100% ceară vegetală din soia, inodoră și hipoalergenică, cu fitile din bumbac fără plumb care ard curat 15–20
+                de ore fără fum negru.
               </p>
             </article>
           </div>
         </section>
+
+        <LandingProductShowcase
+          heading="Sistemul reîncărcabil Atomra — alege pachetul potrivit"
+          subtitle="Începe cu un set complet cu pahar decorativ sau alege cutia Granule Box 750g pentru toate recipientele tale."
+          productSlugs={['granule-box-750g', 'pachet-essenza-150g', 'pachet-splendore-250g']}
+          blogSlugs={[
+            'ce-este-ceara-perlata-din-soia-si-cum-functioneaza',
+            'cat-dureaza-750g-ceara-perlata-calcul-ore-ardere',
+          ]}
+        />
 
         <section className="luxury-section-light py-12 sm:py-16">
           <div className="mx-auto max-w-5xl px-6 sm:px-8 lg:px-12">
@@ -95,15 +105,15 @@ const RefillableCandlesLandingPage = () => {
                 <div>
                   <h3 className="mb-3 text-xl font-light text-slate-900">Pentru acasă</h3>
                   <p className="font-light leading-7 text-slate-600">
-                    Alege produse refillabile pentru zonele în care vrei atmosferă constantă: living, dining,
-                    baie sau dormitor. Sunt potrivite când vrei eleganță fără să schimbi mereu întregul decor.
+                    Granule Box 750g oferă 120–160 de ore de ardere și 10 fitile incluse — ideal pentru living, dining, baie
+                    sau dormitor.
                   </p>
                 </div>
                 <div>
                   <h3 className="mb-3 text-xl font-light text-slate-900">Pentru cadou sau eveniment</h3>
                   <p className="font-light leading-7 text-slate-600">
-                    Un sistem reincarcabil este ușor de prezentat premium și transmite mai multă grijă decât o
-                    lumânare clasică de consum. În plus, poate fi refolosit și după momentul special.
+                    Seturile Essenza și Splendore includ pahar decorativ reutilizabil, iar sacul de 4,5 kg este soluția
+                    eficientă pentru nunți și restaurante.
                   </p>
                 </div>
               </div>
@@ -116,7 +126,7 @@ const RefillableCandlesLandingPage = () => {
             <div className="mb-10 text-center">
               <h2 className="mb-4 text-3xl font-extralight text-slate-900">Întrebări frecvente</h2>
               <p className="mx-auto max-w-3xl font-light leading-7 text-slate-600">
-                Răspunsuri scurte pentru cele mai comune întrebări legate de lumânările refillabile.
+                Răspunsuri scurte pentru cele mai comune întrebări legate de lumânările reîncărcabile.
               </p>
             </div>
 
@@ -135,8 +145,7 @@ const RefillableCandlesLandingPage = () => {
           <div className="mx-auto max-w-4xl px-6 text-center sm:px-8 lg:px-12">
             <h2 className="mb-4 text-3xl font-extralight text-slate-900">Explorează colecția Atomra</h2>
             <p className="mb-8 font-light leading-7 text-slate-600">
-              Dacă vrei să vezi produse refillabile deja pregătite pentru decor interior, începe cu colecția
-              de casă sau răsfoiește toate produsele.
+              Începe cu colecția pentru acasă sau răsfoiește toate produsele disponibile în stoc.
             </p>
             <div className="flex flex-col justify-center gap-4 sm:flex-row">
               <Link

@@ -94,7 +94,7 @@ const HomeCollectionPage = () => {
     <>
       <SEOHead
         title="Colecția pentru Acasă | Lumânări Perlate din Soia | Atomra"
-        description="Ceară perlată 100% naturală din soia și seturi cu pahar decorativ (Essenza 150g, Splendore 250g, Granule Box 750g). Fără parfum, reîncărcabile, livrare rapidă în România."
+        description="Ceară perlată 100% din soia și seturi cu pahar (Essenza 150g, Splendore 250g, Granule Box 750g). Fără parfum, reîncărcabile, livrare rapidă."
         keywords="ceară perlată, ceară de nisip, lumânări perlate pentru casă, ceară naturală din soia, lumânări reîncărcabile, set cadou lumânare"
         url={getSiteUrl('/home-collection')}
         structuredData={structuredData}

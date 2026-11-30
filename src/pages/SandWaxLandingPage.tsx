@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import SEOHead from '../components/SEOHead';
+import LandingProductShowcase from '../components/LandingProductShowcase';
 import { getSiteUrl } from '../utils/siteConfig';
 import { generateBreadcrumbStructuredData, generateFAQStructuredData } from '../utils/seoUtils';
 
@@ -8,17 +9,17 @@ const faqItems = [
   {
     question: 'Ce este ceara de nisip?',
     answer:
-      'Ceara de nisip este o formă granulată de ceară care se toarnă direct într-un recipient, împreună cu un fitil. Aspectul este curat, modern și foarte flexibil pentru decor.',
+      'Ceara de nisip (ceara perlată) este ceară 100% naturală din soia în formă granulată care se toarnă direct într-un recipient termorezistent, împreună cu un fitil din bumbac. Oferă ardere curată, fără fum și fără parfum sintetic.',
   },
   {
     question: 'Este bună pentru decor de eveniment?',
     answer:
-      'Da. Ceara de nisip este foarte potrivită pentru mese festive, nunți, botezuri și setup-uri ample deoarece poate fi pregătită rapid și arată ordonat.',
+      'Da. Ceara de nisip din soia este ideală pentru mese festive, nunți, botezuri și setup-uri ample deoarece se pregătește rapid, nu scoate fum și poate fi reutilizată după eveniment.',
   },
   {
     question: 'Se poate folosi și acasă?',
     answer:
-      'Absolut. Pentru acasă oferă control vizual, întreținere mai simplă și libertatea de a folosi recipiente care se potrivesc perfect cu stilul interiorului.',
+      'Absolut. Pentru acasă oferă control vizual, întreținere simplă și libertatea de a folosi orice recipient termorezistent (cu diametrul de minimum 8 cm) care se potrivește cu interiorul tău.',
   },
 ];
 
@@ -35,9 +36,9 @@ const SandWaxLandingPage = () => {
   return (
     <>
       <SEOHead
-        title="Ceară de nisip pentru lumânări | Atomra Home Romania"
-        description="Află cum funcționează ceara de nisip pentru lumânări și de ce este o soluție elegantă pentru decor acasă, evenimente și aranjamente premium."
-        keywords="ceara de nisip, ceara de nisip pentru lumanari, wax pearls, lumanari evenimente, ceara perlata"
+        title="Ceară de Nisip pentru Lumânări | 100% Soia | Atomra"
+        description="Află ce este ceara de nisip (ceara perlată) din soia, cum se folosește în orice vas și de ce oferă o ardere curată și reutilizabilă."
+        keywords="ceara de nisip, ceara de nisip pentru lumanari, ceara perlata din soia, lumanari evenimente, ceara perlata"
         url={getSiteUrl('/ceara-de-nisip')}
         structuredData={structuredData}
       />
@@ -45,13 +46,13 @@ const SandWaxLandingPage = () => {
       <div className="luxury-page-bg min-h-screen pt-32 sm:pt-36 md:pt-40">
         <section className="luxury-section-light py-12 sm:py-16">
           <div className="mx-auto max-w-5xl px-6 sm:px-8 lg:px-12 text-center">
-            <p className="mb-4 text-sm uppercase tracking-[0.3em] text-slate-500">Intent principal</p>
+            <p className="mb-4 text-sm uppercase tracking-[0.3em] text-slate-500">Ceară de nisip 100% din soia</p>
             <h1 className="mb-6 text-4xl font-extralight tracking-tight text-slate-900 sm:text-5xl">
               Ceară de nisip pentru decor elegant, flexibil și ușor de refăcut
             </h1>
             <p className="mx-auto max-w-3xl text-lg font-light leading-relaxed text-slate-600">
-              Ceara de nisip este una dintre cele mai practice opțiuni dacă vrei lumânări cu aspect premium,
-              dar fără rigiditatea unui produs clasic turnat într-un singur recipient.
+              Ceara de nisip 100% naturală din soia este una dintre cele mai practice opțiuni dacă vrei lumânări cu aspect premium,
+              ardere curată fără fum și fără rigiditatea unui produs clasic turnat într-un singur borcan.
             </p>
           </div>
         </section>
@@ -61,21 +62,30 @@ const SandWaxLandingPage = () => {
             <article className="luxury-card rounded-lg p-8">
               <h2 className="mb-4 text-2xl font-light text-slate-900">De ce caută oamenii ceară de nisip</h2>
               <p className="font-light leading-7 text-slate-600">
-                Pentru că oferă libertate. Poți alege recipientul, poți controla volumul, poți înlocui fitilul și
-                poți reface rapid decorul fără să pornești de la zero. Este un format foarte bun pentru acasă și
-                excelent pentru zone de evenimente.
+                Pentru că oferă libertate deplină. Poți alege orice vas termorezistent, controlezi volumul, înlocuiești doar fitilul
+                și refaci rapid decorul fără să pornești de la zero. Este un format curat pentru acasă și excelent pentru evenimente.
               </p>
             </article>
 
             <article className="luxury-card rounded-lg p-8">
               <h2 className="mb-4 text-2xl font-light text-slate-900">Cum o folosești corect</h2>
               <p className="font-light leading-7 text-slate-600">
-                Torni granulele într-un vas potrivit, poziționezi fitilul și aprinzi. Când vrei să reîmprospătezi,
-                completezi sau refaci compoziția. Sistemul este intuitiv și nu cere un setup complicat.
+                Torni granulele într-un vas cu diametrul de cel puțin 8 cm, poziționezi fitilul din bumbac în centru și aprinzi.
+                După răcire, îndepărtezi discul solidificat din jurul fitilului, completezi cu câteva perle și ai o lumânare ca nouă.
               </p>
             </article>
           </div>
         </section>
+
+        <LandingProductShowcase
+          heading="Pachete de ceară de nisip 100% din soia"
+          subtitle="Alege gramajul potrivit — de la seturi gata de oferit cadou până la cutia Granule Box 750g sau sacul de 4,5 kg pentru evenimente."
+          productSlugs={['granule-box-750g', 'pachet-splendore-250g', 'ceara-nisip-4-5kg-evenimente']}
+          blogSlugs={[
+            'ce-este-ceara-perlata-din-soia-si-cum-functioneaza',
+            'cum-alegi-fitilul-si-vasul-potrivit-pentru-ceara-de-nisip',
+          ]}
+        />
 
         <section className="luxury-section-light py-12 sm:py-16">
           <div className="mx-auto max-w-5xl px-6 sm:px-8 lg:px-12">
@@ -85,7 +95,7 @@ const SandWaxLandingPage = () => {
                 <div>
                   <h3 className="mb-3 text-xl font-light text-slate-900">Evenimente</h3>
                   <p className="font-light leading-7 text-slate-600">
-                    Pentru mese lungi, decor repetitiv și setup-uri elegante unde ai nevoie de consistență vizuală.
+                    Pentru mese lungi, decor repetitiv și setup-uri elegante unde ai nevoie de consistență vizuală și zero fum.
                   </p>
                 </div>
                 <div>
@@ -97,7 +107,7 @@ const SandWaxLandingPage = () => {
                 <div>
                   <h3 className="mb-3 text-xl font-light text-slate-900">Cadouri premium</h3>
                   <p className="font-light leading-7 text-slate-600">
-                    Pentru că arată diferit, transmite grijă și oferă o experiență memorabilă, nu doar un obiect.
+                    Pentru că arată diferit, transmite grijă și oferă o experiență memorabilă, nu doar un obiect de unică folosință.
                   </p>
                 </div>
               </div>
@@ -110,7 +120,7 @@ const SandWaxLandingPage = () => {
             <div className="mb-10 text-center">
               <h2 className="mb-4 text-3xl font-extralight text-slate-900">Întrebări frecvente</h2>
               <p className="mx-auto max-w-3xl font-light leading-7 text-slate-600">
-                Ce trebuie să știi înainte să alegi ceară de nisip pentru lumânări.
+                Ce trebuie să știi înainte să alegi ceară de nisip din soia pentru lumânări.
               </p>
             </div>
 
@@ -129,7 +139,7 @@ const SandWaxLandingPage = () => {
           <div className="mx-auto max-w-4xl px-6 text-center sm:px-8 lg:px-12">
             <h2 className="mb-4 text-3xl font-extralight text-slate-900">Vezi varianta Atomra</h2>
             <p className="mb-8 font-light leading-7 text-slate-600">
-              Dacă vrei să vezi un exemplu concret de ceară de nisip pregătită pentru acasă sau eveniment, începe
+              Dacă vrei să vezi un exemplu concret de ceară de nisip din soia pregătită pentru acasă sau eveniment, începe
               cu produsul Granule Box sau cu colecția de evenimente.
             </p>
             <div className="flex flex-col justify-center gap-4 sm:flex-row">

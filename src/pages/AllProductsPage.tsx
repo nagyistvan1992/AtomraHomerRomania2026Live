@@ -219,7 +219,7 @@ const AllProductsPage = () => {
     <>
       <SEOHead
         title="Toate Produsele | Ceară Perlată din Soia & Fitile | Atomra"
-        description="Descoperă întreaga gamă Atomra Home Romania: ceară de nisip 100% naturală din soia, pachete cadou cu pahar decorativ, sac 4.5 kg pentru evenimente și fitile din bumbac."
+        description="Întreaga gamă Atomra: ceară de nisip 100% din soia, seturi cadou cu pahar, sac 4.5 kg pentru evenimente și fitile din bumbac. Livrare 1–2 zile."
         keywords="ceară perlată, ceară de nisip, lumânări perlate, ceară naturală din soia, lumânări reîncărcabile, fitile lumânări"
         url={getSiteUrl('/toate-produsele')}
         structuredData={catalogStructuredData}

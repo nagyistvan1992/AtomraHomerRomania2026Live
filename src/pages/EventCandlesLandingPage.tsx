@@ -1,24 +1,25 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import SEOHead from '../components/SEOHead';
+import LandingProductShowcase from '../components/LandingProductShowcase';
 import { getSiteUrl } from '../utils/siteConfig';
 import { generateBreadcrumbStructuredData, generateFAQStructuredData } from '../utils/seoUtils';
 
 const faqItems = [
   {
-    question: 'Ce tip de lumanari de nunta sunt potrivite pentru mese?',
+    question: 'Ce tip de lumânări de nuntă sunt potrivite pentru mese?',
     answer:
-      'Cele mai potrivite sunt lumanarile care arata elegant, se pot distribui usor pe mai multe mese si pastreaza un aspect coerent in tot decorul.',
+      'Cele mai potrivite sunt lumânările perlate din ceară naturală de soia fără parfum și fără fum: arată impecabil în cilindri de sticlă, ard 15–20 de ore per fitil și nu alterează aroma preparatelor culinare.',
   },
   {
-    question: 'Pot folosi aceste lumanari si pentru botez sau alte evenimente?',
+    question: 'Pot folosi aceste lumânări și pentru botez sau alte evenimente?',
     answer:
-      'Da. Acelasi sistem se potriveste foarte bine pentru botez, aniversari, mese festive si alte evenimente private sau corporate.',
+      'Da. Același sistem se potrivește perfect pentru botez, aniversări, mese festive, restaurante și evenimente corporate, iar granulele rămase pot fi refolosite la evenimente viitoare.',
   },
   {
     question: 'Cum aleg corect cantitatea pentru un eveniment?',
     answer:
-      'Conteaza numarul de mese, recipientele alese si efectul vizual dorit. Daca vrei o recomandare clara, cel mai bine este sa ne contactezi direct.',
+      'Un sac profesional de 4,5 kg (~8 litri + 60 fitile cadou) acoperă confortabil 9–10 mese cu câte 3 cilindri per masă. Pentru estimări personalizate sau comenzi HoReCa ne poți contacta direct.',
   },
 ];
 
@@ -29,15 +30,15 @@ const EventCandlesLandingPage = () => {
 
   const structuredData = `[${generateBreadcrumbStructuredData([
     { name: 'Acasă', url: getSiteUrl('/') },
-    { name: 'Lumanari nunta si evenimente', url: getSiteUrl('/lumanari-pentru-evenimente') },
+    { name: 'Lumânări nuntă și evenimente', url: getSiteUrl('/lumanari-pentru-evenimente') },
   ])},${generateFAQStructuredData(faqItems)}]`;
 
   return (
     <>
       <SEOHead
-        title="Lumanari nunta si evenimente | Atomra Home Romania"
-        description="Lumanari nunta si lumanari pentru evenimente, cu aspect premium si atmosfera coerenta. Descopera solutiile Atomra pentru mese elegante, decor rafinat si setup-uri reutilizabile."
-        keywords="lumanari nunta, lumanare nunta, lumanari pentru nunta, lumanari pentru evenimente, decor nunta lumanari, lumanari botez"
+        title="Decor Lumânări Nuntă și Evenimente | Ceară Perlată | Atomra"
+        description="Decor elegant pentru mese de nuntă, botez și evenimente corporate cu lumânări perlate fără fum și fără miros din ceară naturală de soia."
+        keywords="lumânări nuntă, lumânări pentru evenimente, decor nuntă lumânări, lumânări botez, ceară perlată evenimente"
         url={getSiteUrl('/lumanari-pentru-evenimente')}
         structuredData={structuredData}
       />
@@ -45,14 +46,13 @@ const EventCandlesLandingPage = () => {
       <div className="luxury-page-bg min-h-screen pt-32 sm:pt-36 md:pt-40">
         <section className="luxury-section-light py-12 sm:py-16">
           <div className="mx-auto max-w-5xl px-6 text-center sm:px-8 lg:px-12">
-            <p className="mb-4 text-sm uppercase tracking-[0.3em] text-slate-500">Decor pentru nunta si evenimente</p>
+            <p className="mb-4 text-sm uppercase tracking-[0.3em] text-slate-500">Decor pentru nuntă și evenimente</p>
             <h1 className="mb-6 text-4xl font-extralight tracking-tight text-slate-900 sm:text-5xl">
-              Lumanari nunta cu aspect premium si atmosfera coerenta pe fiecare masa
+              Lumânări de nuntă cu aspect premium și atmosferă coerentă pe fiecare masă
             </h1>
             <p className="mx-auto max-w-3xl text-lg font-light leading-relaxed text-slate-600">
-              Daca cineva cauta lumanari nunta, de obicei cauta de fapt un decor elegant, usor de pregatit si
-              potrivit cu stilul intregului eveniment. Atomra este construit exact pentru acest tip de rezultat,
-              fie ca vorbim de nunta, botez sau mese festive.
+              Ceara perlată 100% naturală din soia îți oferă un decor elegant, ușor de pregătit și complet fără fum sau miros,
+              ideal pentru nunți, botezuri, mese festive și restaurante.
             </p>
           </div>
         </section>
@@ -62,28 +62,38 @@ const EventCandlesLandingPage = () => {
             <article className="luxury-card rounded-lg p-8">
               <h2 className="mb-4 text-2xl font-light text-slate-900">Uniformitate pe mese</h2>
               <p className="font-light leading-7 text-slate-600">
-                Pentru lumanari de nunta conteaza mult consistenta vizuala. Sistemul cu perle de ceara ajuta la un
-                decor ordonat, rafinat si usor de repetat pe mai multe mese.
+                Pentru lumânările de nuntă contează consistența vizuală. Sistemul cu perle de ceară din soia creează un
+                decor ordonat, rafinat și ușor de repetat pe 10, 20 sau 30 de mese.
               </p>
             </article>
 
             <article className="luxury-card rounded-lg p-8">
               <h2 className="mb-4 text-2xl font-light text-slate-900">Flexibilitate de setup</h2>
               <p className="font-light leading-7 text-slate-600">
-                Poti adapta recipientele, volumele si stilul in functie de tema evenimentului fara sa pierzi
-                coerenta sau senzatia premium a ansamblului.
+                Poți adapta cilindrii din sticlă, înălțimile și volumele în funcție de tema evenimentului, iar după seară
+                recuperezi și refolosești granulele neconsumate.
               </p>
             </article>
 
             <article className="luxury-card rounded-lg p-8">
-              <h2 className="mb-4 text-2xl font-light text-slate-900">Impresie memorabila</h2>
+              <h2 className="mb-4 text-2xl font-light text-slate-900">Siguranță și zero fum</h2>
               <p className="font-light leading-7 text-slate-600">
-                O lumanare bine integrata nu este doar sursa de lumina, ci parte din identitatea vizuala a intregii
-                experiente pe care invitatii o tin minte.
+                Fără parafină și fără parfum sintetic, lumânările perlate nu afumă vasele, nu deranjează invitații, iar la
+                răsturnare accidentală granulele sting rapid flacăra.
               </p>
             </article>
           </div>
         </section>
+
+        <LandingProductShowcase
+          heading="Pachete recomandate pentru nunți, botezuri și HoReCa"
+          subtitle="Alege sacul profesional de 4,5 kg cu 60 fitile cadou și transport gratuit sau completează cu fitile medii și mari din bumbac."
+          productSlugs={['ceara-nisip-4-5kg-evenimente', 'fitile-medii-20-buc', 'fitile-mari-20-buc']}
+          blogSlugs={[
+            'cum-calculezi-ceara-perlata-pentru-mese-de-nunta-si-evenimente',
+            'de-ce-sa-alegi-lumanari-fara-parfum-pentru-mese-festive-si-restaurante',
+          ]}
+        />
 
         <section className="luxury-section-light py-12 sm:py-16">
           <div className="mx-auto max-w-5xl px-6 sm:px-8 lg:px-12">
@@ -91,17 +101,17 @@ const EventCandlesLandingPage = () => {
               <h2 className="mb-6 text-3xl font-extralight text-slate-900">Pentru ce tipuri de evenimente</h2>
               <div className="grid gap-6 md:grid-cols-2">
                 <div>
-                  <h3 className="mb-3 text-xl font-light text-slate-900">Nunta, botez, aniversari</h3>
+                  <h3 className="mb-3 text-xl font-light text-slate-900">Nuntă, botez, aniversări</h3>
                   <p className="font-light leading-7 text-slate-600">
-                    Pentru momente emotionale in care decorul trebuie sa ramana cald, elegant si coerent in toate
-                    zonele importante ale salii.
+                    Pentru momente emoționale în care decorul trebuie să rămână cald, elegant și coerent în toate
+                    zonele importante ale sălii.
                   </p>
                 </div>
                 <div>
-                  <h3 className="mb-3 text-xl font-light text-slate-900">Corporate si hospitality</h3>
+                  <h3 className="mb-3 text-xl font-light text-slate-900">Corporate și HoReCa</h3>
                   <p className="font-light leading-7 text-slate-600">
-                    Pentru cine, receptii si locatii care vor o prezentare mai rafinata si mai memorabila decat
-                    lumanarea clasica standard.
+                    Pentru cine festive, recepții, hoteluri și restaurante care vor o prezentare impecabilă și reîmprospătare
+                    în câteva secunde între servicii.
                   </p>
                 </div>
               </div>
@@ -112,9 +122,9 @@ const EventCandlesLandingPage = () => {
         <section className="luxury-section-dark py-12 sm:py-16">
           <div className="mx-auto max-w-5xl px-6 sm:px-8 lg:px-12">
             <div className="mb-10 text-center">
-              <h2 className="mb-4 text-3xl font-extralight text-slate-900">Intrebari frecvente</h2>
+              <h2 className="mb-4 text-3xl font-extralight text-slate-900">Întrebări frecvente</h2>
               <p className="mx-auto max-w-3xl font-light leading-7 text-slate-600">
-                Cateva clarificari utile daca alegi lumanari pentru nunta sau pentru un alt eveniment important.
+                Clarificări utile când alegi lumânări pentru nuntă sau pentru un alt eveniment important.
               </p>
             </div>
 
@@ -131,17 +141,16 @@ const EventCandlesLandingPage = () => {
 
         <section className="luxury-section-light py-12 sm:py-16">
           <div className="mx-auto max-w-4xl px-6 text-center sm:px-8 lg:px-12">
-            <h2 className="mb-4 text-3xl font-extralight text-slate-900">Vezi colectia pentru evenimente</h2>
+            <h2 className="mb-4 text-3xl font-extralight text-slate-900">Vezi colecția pentru evenimente</h2>
             <p className="mb-8 font-light leading-7 text-slate-600">
-              Daca vrei sa pornesti rapid, vezi colectia dedicata evenimentelor. Daca ai nevoie de recomandare, te
-              ajutam sa alegi setup-ul potrivit.
+              Explorează pachetul dedicat evenimentelor sau contactează-ne pentru o estimare exactă pe numărul tău de mese.
             </p>
             <div className="flex flex-col justify-center gap-4 sm:flex-row">
               <Link
                 to="/events-collection"
                 className="rounded-full bg-slate-900 px-8 py-3 text-sm font-medium text-white transition hover:bg-slate-800"
               >
-                Vezi colectia de evenimente
+                Vezi colecția de evenimente
               </Link>
               <Link
                 to="/contact"

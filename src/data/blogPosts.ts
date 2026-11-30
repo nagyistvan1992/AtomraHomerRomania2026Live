@@ -32,7 +32,7 @@ export const blogPosts: BlogPost[] = [
     title: 'Ce este ceara perlată din soia și cum funcționează lumânările reîncărcabile?',
     seoTitle: 'Ce este ceara perlată din soia și cum funcționează | Atomra',
     description:
-      'Ghid complet despre ceara perlată (ceară de nisip) 100% naturală din soia: cum se folosește în orice vas, de ce nu scoate fum și cum reîmprospătezi lumânarea în câteva secunde.',
+      'Ghid complet despre ceara perlată 100% din soia: cum se folosește în orice vas, de ce nu scoate fum și cum reîmprospătezi lumânarea rapid.',
     category: 'Ghid esențial',
     readTimeMinutes: 5,
     publishedAt: '2026-01-15',
@@ -164,9 +164,9 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'cum-calculezi-ceara-perlata-pentru-mese-de-nunta-si-evenimente',
     title: 'Cum calculezi cantitatea de ceară perlată pentru 10–30 de mese de nuntă și evenimente',
-    seoTitle: 'Calcul ceară perlată pentru mese de nuntă și evenimente | Atomra',
+    seoTitle: 'Calcul ceară perlată pentru mese de nuntă | Atomra',
     description:
-      'Ghid practic pentru miri, wedding planneri și restaurante: exact câte kilograme de ceară de nisip din soia și câte fitile îți trebuie pentru 10, 20 sau 30 de mese festive.',
+      'Ghid practic pentru miri și organizatori: exact câte kilograme de ceară perlată din soia și câte fitile îți trebuie pentru 10–30 mese festive.',
     category: 'Nunți & Evenimente',
     readTimeMinutes: 6,
     publishedAt: '2026-03-10',
@@ -229,7 +229,7 @@ export const blogPosts: BlogPost[] = [
     title: 'Cum alegi recipientul și grosimea fitilului (8 cm, 10 cm, 13 cm) pentru ceară de nisip',
     seoTitle: 'Cum alegi fitilul și vasul pentru ceară de nisip | Atomra',
     description:
-      'Ghid clar pentru alegerea fitilelor mici, medii sau mari și a recipientelor sigure (sticlă, ceramică, piatră) pentru lumânări perlate din ceară naturală de soia.',
+      'Ghid clar pentru alegerea fitilelor mici, medii sau mari și a vaselor sigure (sticlă, ceramică, piatră) pentru lumânări perlate din soia.',
     category: 'Instrucțiuni & Siguranță',
     readTimeMinutes: 4,
     publishedAt: '2026-04-08',
@@ -288,9 +288,9 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'de-ce-sa-alegi-lumanari-fara-parfum-pentru-mese-festive-si-restaurante',
     title: 'De ce să alegi lumânări fără parfum din ceară de soia pentru mese festive și restaurante',
-    seoTitle: 'Lumânări fără parfum din soia pentru mese și restaurante | Atomra',
+    seoTitle: 'Lumânări fără parfum din soia pentru mese | Atomra',
     description:
-      'Descoperă de ce lumânările perlate fără miros din ceară naturală de soia sunt standardul ideal pentru dining, cine romantice, restaurante și invitați sensibili.',
+      'De ce lumânările perlate fără miros din ceară naturală de soia sunt standardul ideal pentru dining, cine festive, restaurante și invitați sensibili.',
     category: 'Dining & HoReCa',
     readTimeMinutes: 4,
     publishedAt: '2026-05-18',

@@ -33,8 +33,8 @@ const BlogPage = () => {
   return (
     <>
       <SEOHead
-        title="Blog & Ghiduri Ceară Perlată din Soia | Atomra Home Romania"
-        description="Ghiduri practice despre ceara perlată 100% naturală din soia: calcul consum pe ore, cantități pentru mese de nuntă, alegerea fitilelor și idei de decor fără fum."
+        title="Blog & Ghiduri Ceară Perlată din Soia | Atomra"
+        description="Ghiduri despre ceara perlată 100% din soia: calcul ore de ardere, cantități pentru mese de nuntă, alegerea fitilelor și idei de decor fără fum."
         keywords="blog ceara perlata, ghid ceara de nisip, calcul lumanari nunta, fitile lumanari perlate, ceara naturala din soia"
         url={getSiteUrl('/blog')}
         structuredData={structuredData}

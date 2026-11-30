@@ -30,6 +30,8 @@ export interface CatalogProduct {
   updated_at: string;
   stripe_price_id?: string;
   stripe_mode?: 'payment' | 'subscription';
+  seo_title?: string;
+  seo_description?: string;
 }
 
 export const catalogCategories: CatalogCategory[] = [
@@ -73,6 +75,9 @@ export const catalogProducts: CatalogProduct[] = [
     id: 'granule-box-750g',
     name: 'Ceară de nisip „Granule Box” 750g + 10 fitile | Lumânare Perlată din Soia',
     slug: 'granule-box-750g',
+    seo_title: 'Ceară de Nisip Granule Box 750g + 10 Fitile | Atomra',
+    seo_description:
+      'Ceară perlată 100% naturală din soia, 750 g cu 10 fitile incluse. Inodoră, fără fum și reutilizabilă în orice vas. Livrare 1–2 zile în România.',
     price: 98,
     rating: 4.9,
     reviews: 85,
@@ -128,6 +133,9 @@ export const catalogProducts: CatalogProduct[] = [
     id: 'pachet-essenza-150g',
     name: 'Lumânare Perlată Pachet Essenza 150g + 3 fitile + Pahar Decorativ',
     slug: 'pachet-essenza-150g',
+    seo_title: 'Pachet Essenza 150g Ceară Perlată + Pahar | Atomra',
+    seo_description:
+      'Set complet Essenza: 150 g ceară perlată 100% naturală din soia, 3 fitile din bumbac și pahar decorativ. Fără fum și fără parfum. Ideal cadou.',
     price: 39,
     rating: 4.8,
     reviews: 67,
@@ -170,6 +178,9 @@ export const catalogProducts: CatalogProduct[] = [
     id: 'pachet-splendore-250g',
     name: 'Lumânare Perlată Pachet Splendore 250g + 5 fitile + Pahar Decorativ',
     slug: 'pachet-splendore-250g',
+    seo_title: 'Pachet Splendore 250g Ceară Perlată + Pahar | Atomra',
+    seo_description:
+      'Set cadou Splendore: 250 g ceară perlată 100% naturală din soia, 5 fitile și pahar decorativ. Ardere curată, fără parfum și reutilizabilă.',
     price: 59,
     rating: 4.9,
     reviews: 92,
@@ -212,6 +223,9 @@ export const catalogProducts: CatalogProduct[] = [
     id: 'ceara-nisip-4-5kg-evenimente',
     name: 'Ceară de nisip 4.5 kg + 60 fitile cadou | Lumânări Perlate Evenimente',
     slug: 'ceara-nisip-4-5kg-evenimente',
+    seo_title: 'Ceară de Nisip 4.5 kg + 60 Fitile Evenimente | Atomra',
+    seo_description:
+      'Sac 4,5 kg (~8 L) ceară perlată din soia + 60 fitile cadou pentru nunți, botezuri și restaurante. Fără fum, fără miros și transport gratuit.',
     price: 380,
     rating: 4.9,
     reviews: 124,
@@ -259,6 +273,9 @@ export const catalogProducts: CatalogProduct[] = [
     id: 'fitile-mici-20-buc',
     name: 'Fitile Mici din Bumbac Pre-cerate (20 buc) | Pentru Vase 8+ cm',
     slug: 'fitile-mici-20-buc',
+    seo_title: 'Fitile Mici Bumbac Pre-cerate (20 buc, 8+ cm) | Atomra',
+    seo_description:
+      'Set 20 fitile mici pre-cerate din bumbac (6 cm) pentru lumânări perlate din soia. Recomandate pentru vase de minimum 8 cm, ardere 15–20 ore.',
     price: 15,
     rating: 0,
     reviews: 0,
@@ -296,6 +313,9 @@ export const catalogProducts: CatalogProduct[] = [
     id: 'fitile-medii-20-buc',
     name: 'Fitile Medii din Bumbac Pre-cerate (20 buc) | Pentru Vase 10+ cm',
     slug: 'fitile-medii-20-buc',
+    seo_title: 'Fitile Medii Bumbac Pre-cerate (20 buc, 10+ cm) | Atomra',
+    seo_description:
+      'Set 20 fitile medii pre-cerate din bumbac (6 cm) pentru lumânări perlate din soia. Potrivite pentru vase de minimum 10 cm, ardere 15–20 ore.',
     price: 15,
     rating: 0,
     reviews: 0,
@@ -333,6 +353,9 @@ export const catalogProducts: CatalogProduct[] = [
     id: 'fitile-mari-20-buc',
     name: 'Fitile Mari din Bumbac Pre-cerate (20 buc) | Pentru Vase 13+ cm',
     slug: 'fitile-mari-20-buc',
+    seo_title: 'Fitile Mari Bumbac Pre-cerate (20 buc, 13+ cm) | Atomra',
+    seo_description:
+      'Set 20 fitile mari pre-cerate din bumbac (6 cm) pentru lumânări perlate din soia. Recomandate pentru boluri largi de 13+ cm, ardere 15–20 ore.',
     price: 15,
     rating: 0,
     reviews: 0,

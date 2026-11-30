@@ -281,10 +281,10 @@ const ProductPage = () => {
 
   const isAccessory = product?.category_slug === 'accessories';
 
-  // Get concise SEO title based on language
+  // Get concise SEO title (<= 62 chars)
   const getSeoTitle = () => {
     if (!product) return 'Atomra Home Romania';
-    return `${product.name} | Atomra Home`;
+    return product.seo_title || `${product.name} | Atomra Home`;
   };
 
   // Navigate through images
@@ -416,7 +416,7 @@ const ProductPage = () => {
     <>
       <SEOHead
         title={getSeoTitle()}
-        description={product.description}
+        description={product.seo_description || product.description}
         keywords={
           isAccessory
             ? `fitile lumanari perlate, fitile bumbac precerate, accesorii ceara perlata, ${product.name}`

@@ -30,9 +30,9 @@ const HomePage = () => {
   const getLocalizedSEO = () => {
     const seoData = {
       ro: {
-        title: 'Atomra Home Romania | Ceară Perlată din Soia & Lumânări Perlate',
+        title: 'Atomra Home | Ceară Perlată din Soia & Lumânări Perlate',
         description:
-          'Descoperă ceara perlată 100% naturală din soia Atomra. Lumânări perlate reîncărcabile, fără parfum și fără fum, pentru casă, cadouri și evenimente. Livrare rapidă în România.',
+          'Ceară perlată 100% naturală din soia Atomra. Lumânări perlate reîncărcabile, fără parfum și fără fum, pentru casă și evenimente. Livrare 1–2 zile RO.',
         keywords:
           'ceară perlată, ceară de nisip, lumânări perlate, ceară naturală din soia, lumânări reîncărcabile, rezerve ceară naturală, lumânări fără parfum, lumânări hipoalergenice, cadou lumânare naturală, decor mese nuntă lumânări, România',
       },

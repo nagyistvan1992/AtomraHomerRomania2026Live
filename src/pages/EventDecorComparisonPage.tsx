@@ -1,24 +1,25 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import SEOHead from '../components/SEOHead';
+import LandingProductShowcase from '../components/LandingProductShowcase';
 import { getSiteUrl } from '../utils/siteConfig';
 import { generateBreadcrumbStructuredData, generateFAQStructuredData } from '../utils/seoUtils';
 
 const faqItems = [
   {
-    question: 'De ce sunt lumânările refillabile potrivite pentru decor de eveniment?',
+    question: 'De ce sunt lumânările perlate reîncărcabile potrivite pentru decor de eveniment?',
     answer:
-      'Pentru că oferă uniformitate, flexibilitate și un aspect premium ușor de adaptat pe mai multe mese sau zone de decor.',
+      'Pentru că oferă uniformitate impecabilă pe toate mesele, ard 15–20 de ore fără fum și fără parfum sintetic, iar după eveniment recuperezi peste 70% din granulele de ceară de soia.',
   },
   {
-    question: 'Sunt mai bune decât lumânările standard pentru mese multe?',
+    question: 'Sunt mai eficiente decât lumânările stâlp clasice pentru mese multe?',
     answer:
-      'În multe cazuri, da. Mai ales când contează coerența vizuală și viteza cu care poți pregăti recipiente similare într-un număr mare.',
+      'Da — nu se scurg pe fețele de masă, nu necesită răzuirea cerii lipite din cilindri de sticlă și pot fi refolosite la evenimentele următoare, reducând costul per eveniment.',
   },
   {
     question: 'Pentru ce tipuri de evenimente au cel mai mult sens?',
     answer:
-      'Pentru nunți, botezuri, cine private, recepții și evenimente corporate în care atmosfera și prezentarea contează aproape la fel de mult ca funcția practică.',
+      'Pentru nunți, botezuri, cine private, recepții, hoteluri și restaurante în care atmosfera, curățenia și siguranța oaspeților sunt prioritare.',
   },
 ];
 
@@ -31,7 +32,7 @@ const EventDecorComparisonPage = () => {
     { name: 'Acasă', url: getSiteUrl('/') },
     { name: 'Comparație', url: getSiteUrl('/comparatie/decor-eveniment-cu-lumanari-refillabile') },
     {
-      name: 'Decor eveniment cu lumânări refillabile',
+      name: 'Decor eveniment cu lumânări perlate',
       url: getSiteUrl('/comparatie/decor-eveniment-cu-lumanari-refillabile'),
     },
   ])},${generateFAQStructuredData(faqItems)}]`;
@@ -39,9 +40,9 @@ const EventDecorComparisonPage = () => {
   return (
     <>
       <SEOHead
-        title="Decor de eveniment cu lumânări refillabile | Atomra"
-        description="Află de ce lumânările refillabile sunt o alegere puternică pentru decor de eveniment, nunți și mese elegante."
-        keywords="decor eveniment cu lumanari refillabile, lumanari eveniment premium, lumanari nunta decor"
+        title="Decor de Eveniment: Lumânări Perlate vs. Clasice | Atomra"
+        description="Analiză practică pentru organizatori de nunți și restaurante: timp de pregătire, curățarea vazelor și reutilizarea cerii perlate."
+        keywords="decor eveniment lumânări perlate, lumânări evenimente vs clasice, decor nuntă lumânări soia"
         url={getSiteUrl('/comparatie/decor-eveniment-cu-lumanari-refillabile')}
         structuredData={structuredData}
       />
@@ -49,13 +50,13 @@ const EventDecorComparisonPage = () => {
       <div className="luxury-page-bg min-h-screen pt-32 sm:pt-36 md:pt-40">
         <section className="luxury-section-light py-12 sm:py-16">
           <div className="mx-auto max-w-5xl px-6 text-center sm:px-8 lg:px-12">
-            <p className="mb-4 text-sm uppercase tracking-[0.3em] text-slate-500">Comparatie pentru evenimente</p>
+            <p className="mb-4 text-sm uppercase tracking-[0.3em] text-slate-500">Comparație pentru evenimente</p>
             <h1 className="mb-6 text-4xl font-extralight tracking-tight text-slate-900 sm:text-5xl">
-              Decor de eveniment cu lumânări refillabile
+              Decor de eveniment cu lumânări perlate reîncărcabile
             </h1>
             <p className="mx-auto max-w-3xl text-lg font-light leading-relaxed text-slate-600">
-              Pentru evenimente, lumânările refillabile au un avantaj clar atunci când vrei mese coerente, vase
-              multiple și un decor care arată premium fără să fie rigid.
+              Pentru nunți, botezuri și restaurante, lumânările perlate din ceară naturală de soia oferă mese coerente,
+              curățare în câteva secunde și zero fum sau scurgeri pe sticlă.
             </p>
           </div>
         </section>
@@ -63,27 +64,37 @@ const EventDecorComparisonPage = () => {
         <section className="luxury-section-dark py-12 sm:py-16">
           <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12 grid gap-8 md:grid-cols-3">
             <article className="luxury-card rounded-lg p-8">
-              <h2 className="mb-4 text-2xl font-light text-slate-900">Mai ușor de repetat</h2>
-              <p className="font-light leading-7 text-slate-600">Când ai mai multe mese, ai nevoie de o soluție care poate fi repetată elegant și rapid, fără diferențe vizuale majore.</p>
+              <h2 className="mb-4 text-2xl font-light text-slate-900">Montaj și curățare rapidă</h2>
+              <p className="font-light leading-7 text-slate-600">Torni granulele în cilindri în câteva minute, iar a doua zi scoți doar discul mic din jurul fitilului — fără ceară întărită pe sticlă.</p>
             </article>
             <article className="luxury-card rounded-lg p-8">
-              <h2 className="mb-4 text-2xl font-light text-slate-900">Mai adaptabile</h2>
-              <p className="font-light leading-7 text-slate-600">Se potrivesc mai bine în recipiente diferite și pot fi integrate atât în setup-uri minimaliste, cât și în decoruri bogate.</p>
+              <h2 className="mb-4 text-2xl font-light text-slate-900">Reutilizare reală</h2>
+              <p className="font-light leading-7 text-slate-600">Granulele neconsumate se toarnă înapoi în sac și se folosesc la următorul eveniment, amortizând rapid investiția inițială.</p>
             </article>
             <article className="luxury-card rounded-lg p-8">
-              <h2 className="mb-4 text-2xl font-light text-slate-900">Mai memorabile</h2>
-              <p className="font-light leading-7 text-slate-600">Rezultatul final are de multe ori o prezență mai sofisticată, ceea ce contează enorm în foto, video și experiența invitaților.</p>
+              <h2 className="mb-4 text-2xl font-light text-slate-900">Zero fum și zero parfum</h2>
+              <p className="font-light leading-7 text-slate-600">100% ceară de soia inodoră: nu interferează cu preparatele culinare și oferă o lumină impecabilă în foto și video.</p>
             </article>
           </div>
         </section>
+
+        <LandingProductShowcase
+          heading="Soluții Atomra pentru organizatori de evenimente și HoReCa"
+          subtitle="Un sac de 4,5 kg (~8 L + 60 fitile cadou) acoperă confortabil 9–10 mese cu câte 3 cilindri per masă."
+          productSlugs={['ceara-nisip-4-5kg-evenimente', 'fitile-medii-20-buc', 'fitile-mari-20-buc']}
+          blogSlugs={[
+            'cum-calculezi-ceara-perlata-pentru-mese-de-nunta-si-evenimente',
+            'de-ce-sa-alegi-lumanari-fara-parfum-pentru-mese-festive-si-restaurante',
+          ]}
+        />
 
         <section className="luxury-section-light py-12 sm:py-16">
           <div className="mx-auto max-w-5xl px-6 sm:px-8 lg:px-12">
             <div className="luxury-card rounded-lg p-8 sm:p-10">
               <h2 className="mb-6 text-3xl font-extralight text-slate-900">Când merită cel mai mult</h2>
               <p className="font-light leading-7 text-slate-600">
-                Pentru nunți, botezuri și recepții unde vrei decor aerisit, cald și coerent pe toate mesele. Este
-                o soluție foarte bună și pentru zone de welcome table, candy bar sau colțuri ambientale.
+                Pentru nunți, botezuri, recepții și restaurante unde vrei decor aerisit, cald și coerent pe toate mesele —
+                inclusiv pentru zone de welcome table, candy bar sau terase.
               </p>
             </div>
           </div>
