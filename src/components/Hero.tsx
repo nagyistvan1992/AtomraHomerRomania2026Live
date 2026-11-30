@@ -108,18 +108,19 @@ const Hero = () => {
   return (
     <section className="relative flex min-h-screen items-center justify-center overflow-hidden pb-16 pt-32 sm:pb-20 sm:pt-36 md:pt-40 lg:pb-24 lg:pt-44">
       <div className="absolute inset-0 z-0">
-        <img
-          src={getAssetPath('/hero-desktop.webp')}
-          srcSet={`${getAssetPath('/hero-mobile.webp')} 768w, ${getAssetPath('/hero-desktop.webp')} 1280w`}
-          sizes="100vw"
-          alt=""
-          aria-hidden="true"
-          fetchPriority="high"
-          decoding="async"
-          width={1280}
-          height={1280}
-          className="absolute inset-0 h-full w-full object-cover object-center"
-        />
+        <picture>
+          <source media="(max-width: 767px)" srcSet={getAssetPath('/hero-mobile.webp')} type="image/webp" />
+          <img
+            src={getAssetPath('/hero-desktop.webp')}
+            alt=""
+            aria-hidden="true"
+            fetchPriority="high"
+            decoding="async"
+            width={1280}
+            height={1280}
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+        </picture>
         <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/30 to-black/40"></div>
         <div className="absolute inset-0 bg-gradient-to-br from-amber-900/25 via-transparent to-orange-900/20"></div>
         <div className="absolute inset-0">

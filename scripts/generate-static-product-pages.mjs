@@ -323,6 +323,9 @@ const renderStaticEntryHtml = ({
     );
   }
 
+  // Strip homepage-only hero preloads from inner static pages
+  html = html.replace(/\s*<link[^>]*href="\/hero-(?:mobile|desktop)\.webp"[^>]*\/?>/gi, '');
+
   // Safely inject image preload WITHOUT touching Vite's stylesheet preload link
   if (preloadImageUrl) {
     const ext = preloadImageUrl.toLowerCase().endsWith('.webp') ? ' type="image/webp"' : '';
@@ -338,23 +341,27 @@ const renderStaticEntryHtml = ({
   return html;
 };
 
-// 0. Enrich root dist/index.html with semantic initial HTML for non-JS crawlers & AI search engines
-const homeBodyHtml = `<main style="max-width:1080px;margin:0 auto;padding:48px 24px;font-family:Inter,system-ui,sans-serif">
-  <h1>Lumânări Perlate &amp; Ceară de Nisip din Soia 100% Naturală — Atomra Home Romania</h1>
-  <p>Ceară perlată, ceară granulată și nisip pentru lumânări (candle sand) 100% naturală din soia, fără parfum sintetic și fără fum — de la 39 Lei, cu fitile incluse și livrare rapidă în 1–2 zile în România (transport gratuit peste 149 Lei).</p>
-  <h2>Produse populare</h2>
-  <ul>${catalogProducts
-    .filter((p) => p.in_stock)
-    .map(
-      (p) =>
-        `<li><a href="/product/${escapeHtml(p.slug)}">${escapeHtml(p.name)} — ${Number(p.price).toFixed(0)} Lei</a></li>`
-    )
-    .join('')}</ul>
-  <h2>Ghiduri despre ceara perlată din soia</h2>
-  <ul>${blogPosts
-    .map((post) => `<li><a href="/blog/${escapeHtml(post.slug)}">${escapeHtml(post.title)}</a></li>`)
-    .join('')}</ul>
-  <p><a href="/homokgyertya-romania">Homokgyertya &amp; gyöngygyertya Romániában (Magyar oldal)</a></p>
+// 0. Enrich root dist/index.html with zero-CLS hero shell + below-the-fold semantic links for crawlers & AI agents
+const homeBodyHtml = `<main>
+  <section style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:128px 24px 64px;text-align:center;background:#1e1b18;color:#ffffff">
+    <h1 style="font-size:2.25rem;line-height:1.1;font-weight:300;max-width:780px;margin-bottom:20px">Lumânări Perlate din Ceară Naturală de Soia</h1>
+    <p style="font-size:1.05rem;line-height:1.6;max-width:640px;color:rgba(255,255,255,0.88)">Ceară perlată, ceară de nisip și ceară granulată 100% naturală din soia, fără parfum și fără fum — de la 39 Lei, cu fitile incluse și livrare în 1–2 zile în România.</p>
+  </section>
+  <section style="max-width:1080px;margin:0 auto;padding:48px 24px">
+    <h2 style="font-size:1.5rem;font-weight:400;margin-bottom:12px">Produse populare Atomra Home Romania</h2>
+    <ul style="margin-bottom:24px">${catalogProducts
+      .filter((p) => p.in_stock)
+      .map(
+        (p) =>
+          `<li style="margin-bottom:6px"><a href="/product/${escapeHtml(p.slug)}">${escapeHtml(p.name)} — ${Number(p.price).toFixed(0)} Lei</a></li>`
+      )
+      .join('')}</ul>
+    <h2 style="font-size:1.5rem;font-weight:400;margin-bottom:12px">Ghiduri despre ceara perlată din soia</h2>
+    <ul style="margin-bottom:20px">${blogPosts
+      .map((post) => `<li style="margin-bottom:6px"><a href="/blog/${escapeHtml(post.slug)}">${escapeHtml(post.title)}</a></li>`)
+      .join('')}</ul>
+    <p><a href="/homokgyertya-romania">Homokgyertya &amp; gyöngygyertya Romániában (Magyar oldal)</a></p>
+  </section>
 </main>`;
 
 await writeFile(

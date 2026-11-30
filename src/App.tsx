@@ -6,8 +6,9 @@ import { CartProvider } from './context/CartContext';
 import MainLayout from './components/MainLayout';
 import ScrollToTop from './components/ScrollToTop';
 
-// Lazy load pages for better performance
-const HomePage = lazy(() => import('./pages/HomePage'));
+import HomePage from './pages/HomePage';
+
+// Lazy load secondary pages for better performance
 const AllProductsPage = lazy(() => import('./pages/AllProductsPage'));
 const HomeCollectionPage = lazy(() => import('./pages/HomeCollectionPage'));
 const EventsCollectionPage = lazy(() => import('./pages/EventsCollectionPage'));
